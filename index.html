@@ -43,8 +43,28 @@
         #race-btn:hover { background: #FFEB3B; color: #000; }
         #map-btn { position: absolute; top: 20px; left: calc(50% + 205px); padding: 10px 20px; background: rgba(0,0,0,0.7); color: #4FC3F7; border: 2px solid rgba(79,195,247,0.6); border-radius: 10px; cursor: pointer; font-size: 13px; letter-spacing: 2px; backdrop-filter: blur(10px); transition: all 0.2s; z-index: 100; }
         #map-btn:hover { border-color: #4FC3F7; color: #fff; }
+        #daily-btn { position: absolute; left: 20px; top: 42%; padding: 16px 18px; background: rgba(0,0,0,0.75); color: #00E676; border: 2px solid #00E676; border-radius: 12px; cursor: pointer; font-size: 13px; letter-spacing: 2px; backdrop-filter: blur(10px); z-index: 100; transition: all 0.2s; text-align: center; box-shadow: 0 0 18px rgba(0,230,118,0.35); line-height: 1.5; }
+        #daily-btn:hover { background: #00E676; color: #000; }
+        #daily-modal { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(5, 5, 15, 0.92); backdrop-filter: blur(15px); display: none; flex-direction: column; align-items: center; justify-content: center; z-index: 210; }
+        #daily-modal.open { display: flex; }
+        #daily-modal h2 { color: white; font-size: 40px; margin-bottom: 6px; letter-spacing: 6px; font-weight: 900; background: linear-gradient(90deg, #00E676, #FFEB3B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        #daily-sub { color: #888; font-size: 13px; letter-spacing: 2px; margin-bottom: 34px; text-transform: uppercase; }
+        .daily-line { color: white; font-size: 19px; margin: 7px 0; letter-spacing: 1px; }
+        .daily-line b { color: #00E676; font-size: 26px; font-weight: 800; }
+        #daily-status { color: #FFD54F; font-size: 14px; margin: 16px 0 32px; letter-spacing: 1px; }
+        .daily-actions button { padding: 14px 34px; font-size: 15px; letter-spacing: 2px; border-radius: 10px; cursor: pointer; margin: 0 8px; transition: all 0.2s; }
+        #daily-start { background: #00E676; color: #000; border: 2px solid #00E676; font-weight: 700; }
+        #daily-start:hover { background: #fff; border-color: #fff; }
+        #daily-close { background: transparent; color: #999; border: 2px solid #444; }
+        #daily-close:hover { color: #fff; border-color: #fff; }
+        #mode-btn { position: absolute; top: 20px; left: calc(50% - 235px); padding: 10px 20px; background: rgba(0,0,0,0.7); color: #FF9800; border: 2px solid rgba(255,152,0,0.6); border-radius: 10px; cursor: pointer; font-size: 13px; letter-spacing: 2px; backdrop-filter: blur(10px); transition: all 0.2s; z-index: 100; }
+        #mode-btn:hover { border-color: #FF9800; color: #fff; }
+        #minimap { position: absolute; right: 215px; bottom: 30px; width: 170px; height: 170px; background: rgba(0,0,0,0.7); border: 2px solid rgba(255,255,255,0.25); border-radius: 12px; z-index: 90; backdrop-filter: blur(10px); }
+        #home-btn { position: absolute; left: 20px; top: 58%; padding: 14px 16px; background: rgba(0,0,0,0.75); color: #FFEB3B; border: 2px solid #FFEB3B; border-radius: 12px; cursor: pointer; font-size: 13px; letter-spacing: 2px; backdrop-filter: blur(10px); z-index: 100; transition: all 0.2s; text-align: center; line-height: 1.4; }
+        #home-btn:hover { background: #FFEB3B; color: #000; }
         #race-hud { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); color: white; background: rgba(0,0,0,0.75); padding: 10px 26px; border-radius: 10px; backdrop-filter: blur(10px); border: 2px solid #FFEB3B; text-align: center; display: none; z-index: 90; }
         #race-hud.active { display: block; }
+        #race-nitro { font-size: 15px; margin-top: 4px; letter-spacing: 2px; color: #00E5FF; }
         #race-time { font-size: 30px; font-weight: bold; color: #FFEB3B; line-height: 1.1; }
         #race-cp { font-size: 13px; color: #fff; margin-top: 2px; }
         #race-best { font-size: 11px; color: #aaa; margin-top: 2px; }
@@ -61,13 +81,28 @@
     </div>
     <button id="garage-btn">ГАРАЖ</button>
     <button id="race-btn">ГОНКА</button>
+    <button id="mode-btn">РЕЖИМ: ГОНКА</button>
     <button id="map-btn">КАРТА: КОЛЬЦО</button>
+    <button id="daily-btn" style="display:none">ЕЖЕДНЕВНЫЙ<br>ВЫЗОВ</button>
+    <div id="daily-modal">
+        <h2>ЕЖЕДНЕВНЫЙ ВЫЗОВ</h2>
+        <div id="daily-sub">Пройди гонку сегодня — продолжи серию дней. Пропустил день — ряд сгорает</div>
+        <div class="daily-line">Текущий ряд: <b id="daily-streak">0 дней</b></div>
+        <div class="daily-line">Рекорд ряда: <b id="daily-best">0 дней</b></div>
+        <div id="daily-status"></div>
+        <div class="daily-actions">
+            <button id="daily-start">СТАРТ</button>
+            <button id="daily-close">ЗАКРЫТЬ</button>
+        </div>
+    </div>
+    <button id="home-btn" style="display:none">УСТАНОВИТЬ ДОМ</button>
     <div id="info">
         <h1>🏎️ DRIFT CITY — ULTRA REALISTIC</h1>
         <div><kbd>W</kbd>/<kbd>↑</kbd> газ &nbsp; <kbd>S</kbd>/<kbd>↓</kbd> тормоз / задний ход</div>
         <div><kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> руль &nbsp; <kbd>Пробел</kbd> ручник</div>
-        <div><kbd>Shift</kbd> ускорение &nbsp; <kbd>R</kbd> сброс &nbsp; <kbd>G</kbd> гараж</div>
-        <div>Кнопка <b>ГОНКА</b> — 3 карты, 12 меток, боты, бортики</div>
+        <div><kbd>Shift</kbd> ускорение / нитро в гонке &nbsp; <kbd>R</kbd> сброс &nbsp; <kbd>G</kbd> гараж</div>
+        <div>Кнопка <b>ГОНКА</b> — 4 карты: 3 городские + лесное <b>РАЛЛИ</b> в траншее (75 с)</div>
+        <div>Режим <b>ДРИФТ</b> — наберите очки за 90 секунд; каждое выполненное задание повышает цель на 1500</div>
     </div>
     <div id="gear-box">
         <div class="small">RPM</div>
@@ -75,6 +110,7 @@
         <div class="small">GEAR</div>
         <div class="gear-val" id="gear-value">N</div>
     </div>
+    <canvas id="minimap" width="340" height="340"></canvas>
     <div id="speedometer">
         <div id="speed-value">0</div>
         <div id="speed-unit">км/ч</div>
@@ -88,6 +124,7 @@
         <div id="race-time">90.0</div>
         <div id="race-cp">Отметка 0 / 12</div>
         <div id="race-best">Рекорд: —</div>
+        <div id="race-nitro"></div>
     </div>
     <div id="race-msg"></div>
 
@@ -131,15 +168,37 @@
         scene.add(sunLight);
         scene.add(new THREE.HemisphereLight(0x8899cc, 0x223344, 0.5));
         
-        // ===== ЗЕМЛЯ (с вырезом под озеро) =====
+        // ===== ЗЕМЛЯ (с вырезами под озеро и лесной ралли-сектор) =====
         const LAKE = { x: 100, z: 100, rSlope: 62, rBottom: 56, depth: 2.4 };
-        // высота земли в точке: 0 везде, кроме чаши озера — на дно можно заехать
+        // ралли: вытянутый овальной трассы в узкой траншее, накрывает оба западных сектора
+        const RALLY = { x0: -400, x1: -207, z0: -400, z1: -7, cx: -303.5, cz: -203.5, ax: 70, bz: 170, bed: 3.5, bank: 10, depth: 2.2 };
+        // расстояние до эллипса трассы в метрах (через градиент нормированного радиуса)
+        function rallyDist(x, z) {
+            const u = (x - RALLY.cx) / RALLY.ax, v = (z - RALLY.cz) / RALLY.bz;
+            const k = Math.hypot(u, v);
+            const g = Math.hypot(u / RALLY.ax, v / RALLY.bz);
+            return Math.abs(k - 1) / Math.max(g, 1e-6);
+        }
+        // глубина траншеи в точке: 0 вне трассы, на кромке — плавный склон, в колее — полное заглубление
+        function rallyDepth(x, z) {
+            const d = rallyDist(x, z);
+            if (d >= RALLY.bank) return 0;
+            if (d <= RALLY.bed) return RALLY.depth;
+            const t = (d - RALLY.bed) / (RALLY.bank - RALLY.bed);
+            return RALLY.depth * (1 - t * t * (3 - 2 * t));
+        }
+        // высота земли в точке: озеро и раллийная траншея — единственные углубления
         function getGroundY(x, z) {
             const r = Math.hypot(x - LAKE.x, z - LAKE.z);
-            if (r >= LAKE.rSlope) return 0;
-            if (r <= LAKE.rBottom) return -LAKE.depth;
-            const t = (LAKE.rSlope - r) / (LAKE.rSlope - LAKE.rBottom);
-            return -LAKE.depth * (t * t * (3 - 2 * t));
+            let y = 0;
+            if (r < LAKE.rSlope) {
+                if (r <= LAKE.rBottom) y = -LAKE.depth;
+                else {
+                    const t = (LAKE.rSlope - r) / (LAKE.rSlope - LAKE.rBottom);
+                    y = -LAKE.depth * (t * t * (3 - 2 * t));
+                }
+            }
+            return y - rallyDepth(x, z);
         }
         {
             const shape = new THREE.Shape();
@@ -147,6 +206,14 @@
             const hole = new THREE.Path();
             hole.absarc(LAKE.x, -LAKE.z, LAKE.rSlope, 0, Math.PI * 2, true);
             shape.holes.push(hole);
+            // вырез под лесной ралли-сектор (рельеф строится отдельным мешем)
+            const rallyHole = new THREE.Path();
+            rallyHole.moveTo(RALLY.x0, -RALLY.z1);
+            rallyHole.lineTo(RALLY.x0, -RALLY.z0);
+            rallyHole.lineTo(RALLY.x1, -RALLY.z0);
+            rallyHole.lineTo(RALLY.x1, -RALLY.z1);
+            rallyHole.closePath();
+            shape.holes.push(rallyHole);
             const g = new THREE.ShapeGeometry(shape, 32); g.rotateX(-Math.PI / 2);
             const m = new THREE.MeshStandardMaterial({ color: 0x1e2428, roughness: 0.98 });
             const ground = new THREE.Mesh(g, m); ground.receiveShadow = true; scene.add(ground);
@@ -190,6 +257,8 @@
         const roadPositions = [-200, 0, 200];
         const intersectionPositions = [];
         roadPositions.forEach(x => roadPositions.forEach(z => intersectionPositions.push({ x, z })));
+        // западный отрезок дороги z=-200 убран: он разрезал лесной ралли-сектор пополам
+        const roadCut = (z, from, to) => z === -200 && from >= -400.5 && to <= RALLY.x1 + 0.5;
         const roadMat = new THREE.MeshStandardMaterial({ color: 0x2a2a2e, roughness: 0.9 });
         function addRoadBox(cx, cz, w, l) {
             const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, l), roadMat);
@@ -197,7 +266,7 @@
         }
         roadPositions.forEach(z => {
             const xs = roadPositions.slice().sort((a, b) => a - b); let prev = -400;
-            xs.forEach(x => { if (x - roadHalf > prev) addRoadBox((prev + x - roadHalf) / 2, z, (x - roadHalf) - prev, roadWidth); prev = x + roadHalf; });
+            xs.forEach(x => { if (x - roadHalf > prev) { if (!roadCut(z, prev, x - roadHalf)) addRoadBox((prev + x - roadHalf) / 2, z, (x - roadHalf) - prev, roadWidth); } prev = x + roadHalf; });
             if (400 > prev) addRoadBox((prev + 400) / 2, z, 400 - prev, roadWidth);
         });
         roadPositions.forEach(x => {
@@ -216,10 +285,12 @@
             const xs = roadPositions.slice().sort((a, b) => a - b); let prev = -400;
             xs.forEach(x => {
                 if (x - roadHalf > prev) {
-                    const len = (x - roadHalf) - prev;
-                    tmpPos.set((prev + x - roadHalf) / 2, 0.05, z);
-                    tmpMat4.compose(tmpPos, new THREE.Quaternion(), new THREE.Vector3(len, 0.05, 0.2));
-                    yellowMatrices.push(tmpMat4.clone());
+                    if (!roadCut(z, prev, x - roadHalf)) {
+                        const len = (x - roadHalf) - prev;
+                        tmpPos.set((prev + x - roadHalf) / 2, 0.05, z);
+                        tmpMat4.compose(tmpPos, new THREE.Quaternion(), new THREE.Vector3(len, 0.05, 0.2));
+                        yellowMatrices.push(tmpMat4.clone());
+                    }
                 }
                 prev = x + roadHalf;
             });
@@ -248,7 +319,7 @@
                 yellowMatrices.push(tmpMat4.clone());
             }
         });
-        roadPositions.forEach(z => { for (let x = -390; x <= 390; x += 8) { [-roadWidth / 4, roadWidth / 4].forEach(off => { tmpPos.set(x, 0.05, z + off); tmpMat4.compose(tmpPos, new THREE.Quaternion(), new THREE.Vector3(3, 0.05, 0.15)); whiteMatrices.push(tmpMat4.clone()); }); } });
+        roadPositions.forEach(z => { for (let x = -390; x <= 390; x += 8) { if (roadCut(z, x - 1.5, x + 1.5)) continue; [-roadWidth / 4, roadWidth / 4].forEach(off => { tmpPos.set(x, 0.05, z + off); tmpMat4.compose(tmpPos, new THREE.Quaternion(), new THREE.Vector3(3, 0.05, 0.15)); whiteMatrices.push(tmpMat4.clone()); }); } });
         roadPositions.forEach(x => { for (let z = -390; z <= 390; z += 8) { [-roadWidth / 4, roadWidth / 4].forEach(off => { tmpPos.set(x + off, 0.05, z); tmpMat4.compose(tmpPos, new THREE.Quaternion(), new THREE.Vector3(0.15, 0.05, 3)); whiteMatrices.push(tmpMat4.clone()); }); } });
         const markGeo = new THREE.BoxGeometry(1, 1, 1);
         const yellowInst = new THREE.InstancedMesh(markGeo, yellowMarkMat, yellowMatrices.length);
@@ -260,6 +331,8 @@
         
         // ===== ЗДАНИЯ =====
         const buildingColliders = [];
+        // сектор карты, отданный под дрифт-площадку (без зданий и деревьев)
+        const DRIFT_PAD = { x0: 220, x1: 380, z0: -380, z1: -220 };
         {
             function makeFacadeTextures(base, winDark, litColor) {
                 const mapC = document.createElement('canvas'); mapC.width = 128; mapC.height = 256;
@@ -309,6 +382,10 @@
                             const bx = (cx0 + cx1) / 2 + (Math.random() - 0.5) * ((cx1 - cx0) - bw);
                             const bz = (cz0 + cz1) / 2 + (Math.random() - 0.5) * ((cz1 - cz0) - bd);
                             if (Math.hypot(bx - LAKE.x, bz - LAKE.z) < LAKE.rSlope + 8) continue; // не строим на озере
+                            if (bx + bw / 2 > DRIFT_PAD.x0 - 2 && bx - bw / 2 < DRIFT_PAD.x1 + 2 &&
+                                bz + bd / 2 > DRIFT_PAD.z0 - 2 && bz - bd / 2 < DRIFT_PAD.z1 + 2) continue; // сектор отдан под дрифт-площадку
+                            if (bx + bw / 2 > RALLY.x0 - 2 && bx - bw / 2 < RALLY.x1 + 2 &&
+                                bz + bd / 2 > RALLY.z0 - 2 && bz - bd / 2 < RALLY.z1 + 2) continue; // сектор отдан под лесное ралли
                             const bh = 7 + Math.random() * Math.random() * 36;
                             specs.push({ x: bx, z: bz, w: bw, d: bd, h: bh, v: Math.floor(Math.random() * facadeVariants.length) });
                         }
@@ -330,13 +407,264 @@
                     mat4.compose(pos, quat, scl); inst.setMatrixAt(i, mat4);
                     buildingColliders.push({ minX: s.x - s.w / 2, maxX: s.x + s.w / 2, minZ: s.z - s.d / 2, maxZ: s.z + s.d / 2 });
                 });
-                inst.instanceMatrix.needsUpdate = true;
-                inst.castShadow = true; inst.receiveShadow = true;
-                scene.add(inst);
-            });
+            inst.instanceMatrix.needsUpdate = true;
+            inst.castShadow = true; inst.receiveShadow = true;
+            scene.add(inst);
+        });
+    }
+
+    // ===== МЕСТО ЖИТЕЛЬСТВА: жёлтые метки и парковочные зоны у зданий =====
+    const homeSpots = []; // { bx, bz, x, z, hw, hh, spawnAngle } — bx/bz центр здания, x/z центр зоны
+    {
+        const bayCanvas = document.createElement('canvas'); bayCanvas.width = 128; bayCanvas.height = 72;
+        const bc = bayCanvas.getContext('2d');
+        bc.fillStyle = 'rgba(255,235,59,0.10)'; bc.fillRect(4, 4, 120, 64);
+        bc.strokeStyle = '#FFEB3B'; bc.lineWidth = 6;
+        bc.strokeRect(4, 4, 120, 64);
+        bc.strokeStyle = 'rgba(255,235,59,0.85)'; bc.lineWidth = 4;
+        bc.beginPath(); bc.moveTo(64, 4); bc.lineTo(64, 36); bc.stroke(); // разделитель места
+        const bayTex = new THREE.CanvasTexture(bayCanvas);
+        const bayGeo = new THREE.PlaneGeometry(6, 3.2);
+        const bayMat = new THREE.MeshBasicMaterial({ map: bayTex, transparent: true, depthWrite: false });
+        const poleGeo = new THREE.CylinderGeometry(0.14, 0.14, 4.2, 8);
+        const poleMat = new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xffeb3b, emissiveIntensity: 0.9 });
+        const beamGeo = new THREE.CylinderGeometry(0.55, 0.55, 22, 10, 1, true);
+        const beamMat = new THREE.MeshBasicMaterial({ color: 0xffeb3b, transparent: true, opacity: 0.32, depthWrite: false, side: THREE.DoubleSide });
+        const N = buildingColliders.length;
+        const bays = new THREE.InstancedMesh(bayGeo, bayMat, N);
+        const poles = new THREE.InstancedMesh(poleGeo, poleMat, N);
+        const beams = new THREE.InstancedMesh(beamGeo, beamMat, N);
+        const m4 = new THREE.Matrix4(), v = new THREE.Vector3(), sc = new THREE.Vector3(1, 1, 1);
+        const qIdent = new THREE.Quaternion();
+        const qFlat = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -Math.PI / 2);
+        const qSide = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.PI / 2).multiply(qFlat);
+        buildingColliders.forEach((b, i) => {
+            const cx = (b.minX + b.maxX) / 2, cz = (b.minZ + b.maxZ) / 2;
+            const distToRoads = (coord) => Math.min(...roadPositions.map(p => Math.abs(coord - p)));
+            // сторона здания, выходящая на дорогу: зоны перебираем от ближайшей к дороге
+            const sides = [
+                { d: distToRoads(b.minZ), x: cx, z: b.minZ - 3.2, hw: 3, hh: 1.6, ang: Math.PI },
+                { d: distToRoads(b.maxZ), x: cx, z: b.maxZ + 3.2, hw: 3, hh: 1.6, ang: 0 },
+                { d: distToRoads(b.minX), x: b.minX - 3.2, z: cz, hw: 1.6, hh: 3, ang: -Math.PI / 2 },
+                { d: distToRoads(b.maxX), x: b.maxX + 3.2, z: cz, hw: 1.6, hh: 3, ang: Math.PI / 2 }
+            ].sort((a, b2) => a.d - b2.d);
+            let spot = null;
+            for (const s of sides) {
+                let blocked = false;
+                for (const o of buildingColliders) {
+                    if (s.x > o.minX - 1.5 && s.x < o.maxX + 1.5 && s.z > o.minZ - 1.5 && s.z < o.maxZ + 1.5) { blocked = true; break; }
+                }
+                if (!blocked) { spot = s; break; }
+            }
+            if (!spot) spot = sides[0];
+            homeSpots.push({ bx: cx, bz: cz, x: spot.x, z: spot.z, hw: spot.hw, hh: spot.hh, spawnAngle: spot.ang });
+            // разметка парковочного места
+            v.set(spot.x, 0.04, spot.z);
+            m4.compose(v, spot.hw === 3 ? qFlat : qSide, sc);
+            bays.setMatrixAt(i, m4);
+            // жёлтый столбик-метка у зоны (световой столб виден издалека)
+            const px = spot.x + (spot.hw === 3 ? 3.3 : 2.2), pz = spot.z + (spot.hw === 3 ? 2.1 : 3.3);
+            v.set(px, 2.1, pz); m4.compose(v, qIdent, sc); poles.setMatrixAt(i, m4);
+            v.set(px, 10, pz); m4.compose(v, qIdent, sc); beams.setMatrixAt(i, m4);
+        });
+        bays.instanceMatrix.needsUpdate = true; poles.instanceMatrix.needsUpdate = true; beams.instanceMatrix.needsUpdate = true;
+        // InstancedMesh считает габариты по геометрии в нуле — без этого лучи исчезают на расстоянии
+        bays.frustumCulled = false; poles.frustumCulled = false; beams.frustumCulled = false;
+        bays.renderOrder = 1;
+        scene.add(bays); scene.add(poles); scene.add(beams);
+    }
+
+    // золотой маяк и кольцо — отметка «своего» дома
+    const homeBeacon = new THREE.Group();
+    {
+        const gBeam = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.75, 0.75, 26, 12, 1, true),
+            new THREE.MeshBasicMaterial({ color: 0xffc107, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }));
+        gBeam.position.y = 13;
+        const gRing = new THREE.Mesh(
+            new THREE.TorusGeometry(3.2, 0.18, 8, 32),
+            new THREE.MeshStandardMaterial({ color: 0xffc107, emissive: 0xffc107, emissiveIntensity: 1.1 }));
+        gRing.rotation.x = -Math.PI / 2; gRing.position.y = 0.25;
+        homeBeacon.add(gBeam); homeBeacon.add(gRing);
+        homeBeacon.visible = false;
+        scene.add(homeBeacon);
+    }
+
+    // ===== ДРИФТ-ПЛОЩАДКА с трибунами =====
+    {
+        const cx = (DRIFT_PAD.x0 + DRIFT_PAD.x1) / 2, cz = (DRIFT_PAD.z0 + DRIFT_PAD.z1) / 2;
+        const PW = DRIFT_PAD.x1 - DRIFT_PAD.x0, PD = DRIFT_PAD.z1 - DRIFT_PAD.z0;
+        // асфальт с разметкой колец
+        const pc = document.createElement('canvas'); pc.width = 512; pc.height = 512;
+        const pg = pc.getContext('2d');
+        pg.fillStyle = '#26262b'; pg.fillRect(0, 0, 512, 512);
+        for (let i = 0; i < 900; i++) { pg.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.25)'; pg.fillRect(Math.random() * 512, Math.random() * 512, 2, 2); }
+        pg.strokeStyle = 'rgba(255,255,255,0.5)'; pg.lineWidth = 5;
+        [90, 150, 210].forEach(r => { pg.beginPath(); pg.arc(256, 256, r, 0, Math.PI * 2); pg.stroke(); });
+        pg.strokeStyle = 'rgba(255,235,59,0.75)';
+        pg.beginPath(); pg.arc(256, 256, 30, 0, Math.PI * 2); pg.stroke();
+        const padMesh = new THREE.Mesh(new THREE.PlaneGeometry(PW, PD), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(pc), roughness: 0.95 }));
+        padMesh.rotation.x = -Math.PI / 2; padMesh.position.set(cx, 0.046, cz);
+        padMesh.receiveShadow = true;
+        scene.add(padMesh);
+        // бетонное ограждение по периметру (участвует в столкновениях), с проездами наружу
+        const wallMat = new THREE.MeshStandardMaterial({ color: 0x555a60, roughness: 0.8 });
+        const wallThick = 1.2, wallH = 1.5;
+        const GATE = 18; // ширина проездов: запад — к дороге x=200, юг — к дороге z=-200
+        const addWallRun = (axis, fixed, from, to) => { // отрезок ограждения: 'x' — стена тянется вдоль X
+            const len = to - from;
+            if (len < 1) return;
+            const mid = (from + to) / 2;
+            const ww = axis === 'x' ? len : wallThick;
+            const wd = axis === 'x' ? wallThick : len;
+            const wall = new THREE.Mesh(new THREE.BoxGeometry(ww, wallH, wd), wallMat);
+            wall.position.set(axis === 'x' ? mid : fixed, wallH / 2, axis === 'x' ? fixed : mid);
+            wall.castShadow = true; wall.receiveShadow = true;
+            scene.add(wall);
+            buildingColliders.push({ minX: wall.position.x - ww / 2, maxX: wall.position.x + ww / 2, minZ: wall.position.z - wd / 2, maxZ: wall.position.z + wd / 2, padWall: true });
+        };
+        addWallRun('x', DRIFT_PAD.z0, DRIFT_PAD.x0, DRIFT_PAD.x1);          // север — сплошная (за ней трибуна)
+        addWallRun('x', DRIFT_PAD.z1, DRIFT_PAD.x0, cx - GATE / 2);         // юг: два сегмента, в середине проезд к дороге z=-200
+        addWallRun('x', DRIFT_PAD.z1, cx + GATE / 2, DRIFT_PAD.x1);
+        addWallRun('z', DRIFT_PAD.x0, DRIFT_PAD.z0, cz - GATE / 2);         // запад: два сегмента, в середине проезд к дороге x=200
+        addWallRun('z', DRIFT_PAD.x0, cz + GATE / 2, DRIFT_PAD.z1);
+        addWallRun('z', DRIFT_PAD.x1, DRIFT_PAD.z0, DRIFT_PAD.z1);          // восток — сплошная
+        // жёлтые столбики у краёв проездов
+        const gatePostMat = new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xffeb3b, emissiveIntensity: 1.1 });
+        [[DRIFT_PAD.x0 - 1, cz - GATE / 2], [DRIFT_PAD.x0 - 1, cz + GATE / 2],
+         [cx - GATE / 2, DRIFT_PAD.z1 + 1], [cx + GATE / 2, DRIFT_PAD.z1 + 1]].forEach(([gpx, gpz]) => {
+            const post = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 2.2, 8), gatePostMat);
+            post.position.set(gpx, 1.1, gpz);
+            scene.add(post);
+        });
+        // трибуны вдоль северной и южной сторон + «публика» на рядах
+        // у южной трибуны в середине разрыв — там проезд с дороги z=-200
+        const standMat = new THREE.MeshStandardMaterial({ color: 0x3a3f46, roughness: 0.85 });
+        const crowdPts = [];
+        const addStandRow = (centerX, len, rowY, rowZ) => {
+            const row = new THREE.Mesh(new THREE.BoxGeometry(len, 1.2, 2.6), standMat);
+            row.position.set(centerX, rowY, rowZ);
+            row.castShadow = true; row.receiveShadow = true;
+            scene.add(row);
+        };
+        [DRIFT_PAD.z0, DRIFT_PAD.z1].forEach(sideZ => {
+            const dir = sideZ === DRIFT_PAD.z0 ? -1 : 1;
+            const hasGate = sideZ === DRIFT_PAD.z1; // южная сторона: в середине проезд
+            for (let r = 0; r < 5; r++) {
+                const rowZ = sideZ + dir * (3.5 + r * 2.6);
+                const rowY = r * 1.2 + 0.6;
+                if (!hasGate) {
+                    addStandRow(cx, PW + 10, rowY, rowZ);
+                } else {
+                    addStandRow((DRIFT_PAD.x0 + cx - GATE / 2 - 2) / 2, cx - GATE / 2 - 2 - DRIFT_PAD.x0, rowY, rowZ);
+                    addStandRow((DRIFT_PAD.x1 + cx + GATE / 2 + 2) / 2, DRIFT_PAD.x1 - cx - GATE / 2 - 2, rowY, rowZ);
+                }
+                const n = Math.floor((PW + 10) / 7);
+                for (let k = 0; k < n; k++) {
+                    const px3 = cx - (PW + 10) / 2 + 3.5 + k * 7 + Math.random() * 2;
+                    if (hasGate && Math.abs(px3 - cx) < GATE / 2 + 4) continue; // не сажаем публику в проезд
+                    crowdPts.push({ x: px3, y: r * 1.2 + 1.6, z: rowZ + (Math.random() - 0.5) * 1.2 });
+                }
+            }
+        });
+        const crowdInst = new THREE.InstancedMesh(
+            new THREE.BoxGeometry(0.55, 0.8, 0.45),
+            new THREE.MeshStandardMaterial({ roughness: 0.9 }),
+            crowdPts.length);
+        const cm4 = new THREE.Matrix4();
+        crowdPts.forEach((p, i) => {
+            cm4.makeTranslation(p.x, p.y, p.z);
+            crowdInst.setMatrixAt(i, cm4);
+            crowdInst.setColorAt(i, new THREE.Color().setHSL(Math.random(), 0.65, 0.55));
+        });
+        crowdInst.instanceMatrix.needsUpdate = true;
+        if (crowdInst.instanceColor) crowdInst.instanceColor.needsUpdate = true;
+        scene.add(crowdInst);
+        // табло «DRIFT AREA» лицом к площадке
+        const bb = document.createElement('canvas'); bb.width = 1024; bb.height = 256;
+        const bg2 = bb.getContext('2d');
+        bg2.fillStyle = '#101014'; bg2.fillRect(0, 0, 1024, 256);
+        bg2.strokeStyle = '#FFEB3B'; bg2.lineWidth = 10; bg2.strokeRect(10, 10, 1004, 236);
+        bg2.textAlign = 'center'; bg2.textBaseline = 'middle';
+        bg2.fillStyle = '#FFEB3B'; bg2.font = 'bold 130px Arial';
+        bg2.fillText('DRIFT AREA', 512, 110);
+        bg2.fillStyle = '#ffffff'; bg2.font = 'bold 56px Arial';
+        bg2.fillText('ДРИФТ-ПЛОЩАДКА', 512, 205);
+        const bbMesh = new THREE.Mesh(new THREE.PlaneGeometry(60, 15), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(bb) }));
+        bbMesh.position.set(cx, 17, DRIFT_PAD.z0 - 20);
+        scene.add(bbMesh);
+        // прожекторы по углам площадки
+        const poleMat3 = new THREE.MeshStandardMaterial({ color: 0x2b2f34, roughness: 0.7 });
+        const lampMat3 = new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xfffbe6, emissiveIntensity: 1.6 });
+        [[DRIFT_PAD.x0, DRIFT_PAD.z0], [DRIFT_PAD.x1, DRIFT_PAD.z0], [DRIFT_PAD.x0, DRIFT_PAD.z1], [DRIFT_PAD.x1, DRIFT_PAD.z1]].forEach(([lx, lz]) => {
+            const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.45, 18, 8), poleMat3);
+            pole.position.set(lx + 2 * Math.sign(lx - cx), 9, lz + 2 * Math.sign(lz - cz));
+            pole.castShadow = true;
+            scene.add(pole);
+            const head = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.1, 1.2), lampMat3);
+            head.position.set(pole.position.x, 18.5, pole.position.z);
+            head.lookAt(cx, 0, cz);
+            scene.add(head);
+        });
+    }
+
+    const HOME_KEY = 'driftCityHome';
+    const WEEK_MS = 7 * 86400000, DAY_MS = 86400000;
+    let homeData = (() => {
+        try {
+            const d = JSON.parse(localStorage.getItem(HOME_KEY));
+            if (d && typeof d === 'object') return { x: +d.x || 0, z: +d.z || 0, lastMove: +d.lastMove || 0, has: !!d.has };
+        } catch (e) { /* повреждённая запись — дома нет */ }
+        return { x: 0, z: 0, lastMove: 0, has: false };
+    })();
+    function saveHome() { localStorage.setItem(HOME_KEY, JSON.stringify(homeData)); }
+    // город генерируется заново при каждом заходе — привязываемся к зданию,
+    // ближайшему к сохранённым координатам
+    let homeIdx = null;
+    if (homeData.has) {
+        let bd = 18 * 18;
+        for (let i = 0; i < homeSpots.length; i++) {
+            const dx = homeSpots[i].bx - homeData.x, dz = homeSpots[i].bz - homeData.z;
+            const d2 = dx * dx + dz * dz;
+            if (d2 < bd) { bd = d2; homeIdx = i; }
         }
-        
-        // Столкновения игрока со зданиями (выталкивание по минимальной глубине)
+    }
+    function updateHomeBeacon() {
+        if (homeIdx === null) { homeBeacon.visible = false; return; }
+        const s = homeSpots[homeIdx];
+        homeBeacon.position.set(s.x, 0, s.z);
+        homeBeacon.visible = true;
+    }
+    updateHomeBeacon();
+    function moveWeeksLeft() {
+        return homeData.lastMove ? Math.max(0, WEEK_MS - (Date.now() - homeData.lastMove)) : 0;
+    }
+    function setHome(idx) {
+        homeIdx = idx;
+        homeData.has = true;
+        homeData.x = homeSpots[idx].bx; homeData.z = homeSpots[idx].bz;
+        homeData.lastMove = Date.now(); // с этого момента — не чаще раза в неделю
+        saveHome();
+        updateHomeBeacon();
+    }
+    function respawnAtHome() {
+        if (homeIdx !== null) {
+            const s = homeSpots[homeIdx];
+            carState.posX = s.x; carState.posZ = s.z;
+            carState.angle = s.spawnAngle; // носом к дороге
+        } else {
+            carState.posX = -100; carState.posZ = 3.5;
+            carState.angle = Math.PI / 2;
+        }
+        carState.angularVelocity = 0;
+    }
+    function atHomeZone() {
+        if (homeIdx === null) return false;
+        const s = homeSpots[homeIdx];
+        return Math.abs(carState.posX - s.x) < s.hw && Math.abs(carState.posZ - s.z) < s.hh;
+    }
+
+    // Столкновения игрока со зданиями (выталкивание по минимальной глубине)
         function collideWithBuildings() {
             const r = 1.3;
             for (const b of buildingColliders) {
@@ -354,7 +682,185 @@
             }
         }
         
-        // ===== ДЕРЕВЬЯ, ЗВЁЗДЫ И ЛУНА (уют) =====
+        // ===== ЛЕСНАЯ РАЛЛИ-ТРАССА: рельеф и лес (западные сектора) =====
+    {
+        // рельеф сектора: меш с траншеей по кольцу (колея + склоны-бермы)
+        const segW = 64, segH = 128;
+        const geo = new THREE.PlaneGeometry(RALLY.x1 - RALLY.x0, RALLY.z1 - RALLY.z0, segW, segH);
+        geo.rotateX(-Math.PI / 2);
+        const tcx = (RALLY.x0 + RALLY.x1) / 2, tcz = (RALLY.z0 + RALLY.z1) / 2;
+        const pos = geo.attributes.position;
+        const colors = [];
+        const cBed = new THREE.Color(0x63513b), cForest = new THREE.Color(0x2b3d22);
+        const tmpC = new THREE.Color();
+        for (let i = 0; i < pos.count; i++) {
+            const wx = pos.getX(i) + tcx, wz = pos.getZ(i) + tcz;
+            const d = rallyDist(wx, wz);
+            const n = Math.sin(wx * 12.9898 + wz * 78.233) * 43758.5453;
+            const noise = (n - Math.floor(n) - 0.5) * 0.24; // мелкие неровности лесного дна
+            const dep = rallyDepth(wx, wz);
+            pos.setY(i, 0.03 - dep + (d > RALLY.bed + 0.5 ? noise * Math.min(1, (d - RALLY.bed) / 4) : 0));
+            if (d <= RALLY.bed + 1) tmpC.copy(cBed); // колея — утоптанный грунт
+            else if (d <= RALLY.bank + 2) tmpC.copy(cBed).lerp(cForest, Math.min(1, (d - RALLY.bed - 1) / 6));
+            else tmpC.copy(cForest).offsetHSL(0, 0, noise * 0.05);
+            colors.push(tmpC.r, tmpC.g, tmpC.b);
+        }
+        geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+        const terrain = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1 }));
+        terrain.position.set(tcx, 0, tcz);
+        terrain.receiveShadow = true;
+        scene.add(terrain);
+
+        // лес: у траншеи — плотной стеной вдоль склонов, дальше — реже
+        const treeSpots = [];
+        let ttries = 0;
+        const canPlaceTree = (x, z, spacing) => {
+            if (x < RALLY.x0 + 4 || x > RALLY.x1 - 4 || z < RALLY.z0 + 4 || z > RALLY.z1 - 4) return false;
+            if (Math.abs(x + 200) < roadHalf + 3.5) return false; // вертикальная дорога у края сектора
+            for (const b of buildingColliders) {
+                if (x > b.minX - 2.5 && x < b.maxX + 2.5 && z > b.minZ - 2.5 && z < b.maxZ + 2.5) return false;
+            }
+            for (const t of treeSpots) {
+                if (Math.hypot(x - t.x, z - t.z) < spacing) return false;
+            }
+            return true;
+        };
+        // ===== ОФОРМЛЕНИЕ РАЛЛИ: ТРИБУНЫ, ПРОЖЕКТОРЫ, АРКА «RALLY AREA» =====
+        {
+            const tribuneMat = new THREE.MeshStandardMaterial({ color: 0x9aa0a6, roughness: 0.9 });
+            const roofMat = new THREE.MeshStandardMaterial({ color: 0x37474f, roughness: 0.8 });
+            const poleMat = new THREE.MeshStandardMaterial({ color: 0x333840, roughness: 0.7 });
+            const seatMats = [0xd32f2f, 0xf5f5f5, 0x1976d2].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 }));
+            // трибуна: длина вдоль локальной X, ряды поднимаются к +Z, зрители смотрят в -Z
+            function addTribune(tx, tz, rotY, len) {
+                const g = new THREE.Group();
+                const rows = 4;
+                for (let i = 0; i < rows; i++) {
+                    const step = new THREE.Mesh(new THREE.BoxGeometry(len, 0.55 + i * 0.55, 1.35), tribuneMat);
+                    step.position.set(0, (0.55 + i * 0.55) / 2, 0.9 + i * 1.45);
+                    step.castShadow = true; g.add(step);
+                    const seat = new THREE.Mesh(new THREE.BoxGeometry(len - 0.6, 0.18, 1.1), seatMats[i % seatMats.length]);
+                    seat.position.set(0, 0.55 + i * 0.55 + 0.09, 0.9 + i * 1.45);
+                    g.add(seat);
+                }
+                const back = new THREE.Mesh(new THREE.BoxGeometry(len, 4.4, 0.3), tribuneMat);
+                back.position.set(0, 2.2, 0.9 + rows * 1.45); back.castShadow = true; g.add(back);
+                const roof = new THREE.Mesh(new THREE.BoxGeometry(len + 1, 0.22, 8.4), roofMat);
+                roof.position.set(0, 5.1, 3.2); roof.rotation.x = -0.09; roof.castShadow = true; g.add(roof);
+                [[-len / 2 + 0.6, 0.5], [len / 2 - 0.6, 0.5], [-len / 2 + 0.6, 6.1], [len / 2 - 0.6, 6.1]].forEach(([px, pz]) => {
+                    const p = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 5, 8), poleMat);
+                    p.position.set(px, 2.5, pz); g.add(p);
+                });
+                g.position.set(tx, 0, tz); g.rotation.y = rotY; scene.add(g);
+                // след коллайдера (повороты кратны 90°, след остаётся осево-выровненным)
+                const alongX = Math.abs(Math.sin(rotY)) < 0.5;
+                const ex = alongX ? len : 8, ez = alongX ? 8 : len;
+                buildingColliders.push({ minX: tx - ex / 2, maxX: tx + ex / 2, minZ: tz - ez / 2, maxZ: tz + ez / 2 });
+            }
+            // восточная трибуна у стартовой прямой, западная и южная — у противоположных дуг
+            addTribune(-219.5, -176, Math.PI / 2, 28); // лицом к трассе (на запад)
+            addTribune(-390.5, -203.5, -Math.PI / 2, 28); // лицом к трассе (на восток)
+            addTribune(-303.5, -19.5, Math.PI, 24); // лицом к трассе (на север)
+            // мачты прожекторов по внешнему периметру лесной стены
+            const headMat = new THREE.MeshStandardMaterial({ color: 0x22262b, roughness: 0.6, emissive: 0xfff3d6, emissiveIntensity: 0.9 });
+            const tribuneAngles = [0, Math.PI, Math.PI * 1.5]; // сектора, занятые трибунами
+            for (let k = 0; k < 12; k++) {
+                const th = k / 12 * Math.PI * 2 + 0.26;
+                const norm = Math.atan2(Math.sin(th), Math.cos(th));
+                if (tribuneAngles.some(ta => Math.abs(Math.atan2(Math.sin(norm - ta), Math.cos(norm - ta))) < 0.24)) continue;
+                const dOut = 23.5; // наружу по лучу из центра, для любой дуги овала
+                const px = RALLY.cx + Math.cos(th) * (RALLY.ax + dOut);
+                const pz = RALLY.cz + Math.sin(th) * (RALLY.bz + dOut);
+                const g = new THREE.Group();
+                const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.22, 10, 10), poleMat);
+                mast.position.y = 5; mast.castShadow = true; g.add(mast);
+                const head = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.75, 0.45), headMat);
+                head.position.set(0, 10, 0); head.rotation.x = 0.45; head.castShadow = true; g.add(head);
+                const lamp = new THREE.PointLight(0xfff3d6, 0.85, 65);
+                lamp.position.set(0, 9.6, 1.2); g.add(lamp);
+                g.position.set(px, 0, pz);
+                g.lookAt(RALLY.cx, 0, RALLY.cz); // +z группы смотрит на центр трассы
+                scene.add(g);
+                buildingColliders.push({ minX: px - 0.35, maxX: px + 0.35, minZ: pz - 0.35, maxZ: pz + 0.35 });
+            }
+            // арка «RALLY AREA» над стартовой прямой
+            const bC = document.createElement('canvas'); bC.width = 1536; bC.height = 128;
+            const bc = bC.getContext('2d');
+            bc.fillStyle = '#7f1d1d'; bc.fillRect(0, 0, 1536, 128);
+            for (let i = 0; i < 96; i++) { // клетчатая кайма сверху и снизу
+                bc.fillStyle = i % 2 ? '#111111' : '#f5f5f5';
+                bc.fillRect(i * 16, 0, 16, 14); bc.fillRect((95 - i) * 16, 114, 16, 14);
+            }
+            bc.fillStyle = '#ffffff'; bc.font = 'bold 76px Arial'; bc.textAlign = 'center'; bc.textBaseline = 'middle';
+            bc.fillText('RALLY AREA', 768, 66);
+            const bannerTex = new THREE.CanvasTexture(bC);
+            const bannerMat = new THREE.MeshStandardMaterial({ map: bannerTex, emissiveMap: bannerTex, emissive: 0xffffff, emissiveIntensity: 0.55, roughness: 0.7 });
+            const archZ = RALLY.cz - 7; // чуть южнее стартовой линии, чтобы машина стартовала перед аркой
+            const bannerGeo = new THREE.PlaneGeometry(23, 2);
+            const bannerF = new THREE.Mesh(bannerGeo, bannerMat); // лицом к югу (на подъезжающих)
+            bannerF.position.set(RALLY.cx + RALLY.ax, 5.9, archZ - 0.02); bannerF.rotation.y = Math.PI;
+            const bannerB = new THREE.Mesh(bannerGeo, bannerMat); // лицом к северу
+            bannerB.position.set(RALLY.cx + RALLY.ax, 5.9, archZ + 0.02);
+            scene.add(bannerF); scene.add(bannerB);
+            [-11.5, 11.5].forEach(off => {
+                const px = RALLY.cx + RALLY.ax + off;
+                const p = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.24, 7.2, 10), poleMat);
+                p.position.set(px, 3.6, archZ); p.castShadow = true; scene.add(p);
+                buildingColliders.push({ minX: px - 0.4, maxX: px + 0.4, minZ: archZ - 0.4, maxZ: archZ + 0.4 });
+            });
+        }
+        // фаза 1: непроходимая стена леса вдоль обоих склонов траншеи —
+        // детерминированная посадка рядами по дуге эллипса (без брешей)
+        for (let th = 0; th < Math.PI * 2; th += 0.036) {
+            const thJ = th + (Math.random() - 0.5) * 0.018;
+            [15.5, 19.5, 23.5].forEach(dist => {
+                [1, -1].forEach(dirOut => {
+                    const px = RALLY.cx + Math.cos(thJ) * (RALLY.ax + (dist + (Math.random() - 0.5) * 2.4) * dirOut);
+                    const pz = RALLY.cz + Math.sin(thJ) * (RALLY.bz + (dist + (Math.random() - 0.5) * 2.4) * dirOut);
+                    if (rallyDist(px, pz) < 15) return; // не сажаем в траншею
+                    if (canPlaceTree(px, pz, 2.6)) treeSpots.push({ x: px, z: pz, s: 0.75 + Math.random() * 0.9, tint: Math.random() });
+                });
+            });
+        }
+        // фаза 2: остальной лес сектора — реже
+        while (treeSpots.length < 1200 && ttries < 60000) {
+            ttries++;
+            const px = RALLY.x0 + 4 + Math.random() * (RALLY.x1 - RALLY.x0 - 8);
+            const pz = RALLY.z0 + 4 + Math.random() * (RALLY.z1 - RALLY.z0 - 8);
+            const dRoute = rallyDist(px, pz);
+            if (dRoute < 15) continue;
+            if (canPlaceTree(px, pz, 5)) treeSpots.push({ x: px, z: pz, s: 0.75 + Math.random() * 0.9, tint: Math.random() });
+        }
+        const rTrunkGeo = new THREE.CylinderGeometry(0.16, 0.26, 2.2, 6);
+        const rTrunkMat = new THREE.MeshStandardMaterial({ color: 0x5a4030, roughness: 1 });
+        const rCone1Geo = new THREE.ConeGeometry(1.7, 3.2, 8);
+        const rCone2Geo = new THREE.ConeGeometry(1.15, 2.4, 8);
+        const rFolMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 1 });
+        const rTrunks = new THREE.InstancedMesh(rTrunkGeo, rTrunkMat, treeSpots.length);
+        const rc1 = new THREE.InstancedMesh(rCone1Geo, rFolMat, treeSpots.length);
+        const rc2 = new THREE.InstancedMesh(rCone2Geo, rFolMat.clone(), treeSpots.length);
+        const rm4 = new THREE.Matrix4(), rp3 = new THREE.Vector3(), rq3 = new THREE.Quaternion(), rs3 = new THREE.Vector3();
+        const rGreens = [new THREE.Color(0x2e7d32), new THREE.Color(0x388e3c), new THREE.Color(0x1b5e20), new THREE.Color(0x33691e)];
+        treeSpots.forEach((sp, i) => {
+            const gy = getGroundY(sp.x, sp.z);
+            rq3.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.random() * Math.PI * 2);
+            rp3.set(sp.x, gy + 1.1 * sp.s, sp.z); rs3.set(sp.s, sp.s, sp.s);
+            rm4.compose(rp3, rq3, rs3); rTrunks.setMatrixAt(i, rm4);
+            rp3.set(sp.x, gy + 3.8 * sp.s, sp.z);
+            rm4.compose(rp3, rq3, rs3); rc1.setMatrixAt(i, rm4);
+            rp3.set(sp.x, gy + 6.6 * sp.s, sp.z);
+            rm4.compose(rp3, rq3, rs3); rc2.setMatrixAt(i, rm4);
+            const col = rGreens[Math.floor(sp.tint * rGreens.length)];
+            rc1.setColorAt(i, col); rc2.setColorAt(i, col.clone().multiplyScalar(1.2));
+            // деревья здесь твёрдые: в них можно врезаться
+            buildingColliders.push({ minX: sp.x - 0.7 * sp.s, maxX: sp.x + 0.7 * sp.s, minZ: sp.z - 0.7 * sp.s, maxZ: sp.z + 0.7 * sp.s, tree: true });
+        });
+        [rTrunks, rc1, rc2].forEach(mm => { mm.instanceMatrix.needsUpdate = true; mm.castShadow = true; scene.add(mm); });
+        if (rc1.instanceColor) rc1.instanceColor.needsUpdate = true;
+        if (rc2.instanceColor) rc2.instanceColor.needsUpdate = true;
+    }
+
+    // ===== ДЕРЕВЬЯ, ЗВЁЗДЫ И ЛУНА (уют) =====
         {
             const spots = [];
             let tries = 0;
@@ -363,6 +869,8 @@
                 const x = (Math.random() * 2 - 1) * 385, z = (Math.random() * 2 - 1) * 385;
                 if (roadPositions.some(p => Math.abs(x - p) < roadHalf + 3.5 || Math.abs(z - p) < roadHalf + 3.5)) continue;
                 if (Math.hypot(x - LAKE.x, z - LAKE.z) < LAKE.rSlope + 6) continue;
+                if (x > DRIFT_PAD.x0 - 4 && x < DRIFT_PAD.x1 + 4 && z > DRIFT_PAD.z0 - 4 && z < DRIFT_PAD.z1 + 4) continue; // дрифт-площадка
+                if (x > RALLY.x0 && x < RALLY.x1 && z > RALLY.z0 && z < RALLY.z1) continue; // лес сектора ралли строится отдельно
                 let bad = false;
                 for (const b of buildingColliders) {
                     if (x > b.minX - 2.5 && x < b.maxX + 2.5 && z > b.minZ - 2.5 && z < b.maxZ + 2.5) { bad = true; break; }
@@ -635,8 +1143,7 @@
         // ===== СЛЕДЫ ШИН =====
         const MAX_SKID = 2000;
         const skidPositions = new Float32Array(MAX_SKID * 4 * 3);
-        const skidIndices = new Uint32Array(MAX_SKID * 6);
-        for (let i = 0; i < MAX_SKID; i++) {
+        const skidIndices = new Uint32Array(MAX_SKID * 6);        for (let i = 0; i < MAX_SKID; i++) {
             const v = i * 4;
             skidIndices[i * 6] = v; skidIndices[i * 6 + 1] = v + 1; skidIndices[i * 6 + 2] = v + 2;
             skidIndices[i * 6 + 3] = v; skidIndices[i * 6 + 4] = v + 2; skidIndices[i * 6 + 5] = v + 3;
@@ -653,10 +1160,12 @@
             const cos = Math.cos(angle), sin = Math.sin(angle);
             const fx = sin * halfLen, fz = cos * halfLen, rx = cos * halfWid, rz = -sin * halfWid;
             const i = skidHead * 12;
-            skidPositions[i] = x - fx - rx; skidPositions[i+1] = 0.03; skidPositions[i+2] = z - fz - rz;
-            skidPositions[i+3] = x - fx + rx; skidPositions[i+4] = 0.03; skidPositions[i+5] = z - fz + rz;
-            skidPositions[i+6] = x + fx + rx; skidPositions[i+7] = 0.03; skidPositions[i+8] = z + fz + rz;
-            skidPositions[i+9] = x + fx - rx; skidPositions[i+10] = 0.03; skidPositions[i+11] = z + fz - rz;
+            // высота по рельефу: выше полотна дороги и видна в траншее ралли
+            const skidY = getGroundY(x, z) + 0.06;
+            skidPositions[i] = x - fx - rx; skidPositions[i+1] = skidY; skidPositions[i+2] = z - fz - rz;
+            skidPositions[i+3] = x - fx + rx; skidPositions[i+4] = skidY; skidPositions[i+5] = z - fz + rz;
+            skidPositions[i+6] = x + fx + rx; skidPositions[i+7] = skidY; skidPositions[i+8] = z + fz + rz;
+            skidPositions[i+9] = x + fx - rx; skidPositions[i+10] = skidY; skidPositions[i+11] = z + fz - rz;
             skidHead = (skidHead + 1) % MAX_SKID;
             skidCount = Math.min(skidCount + 1, MAX_SKID);
             skidGeo.attributes.position.needsUpdate = true;
@@ -717,9 +1226,8 @@
             carState.maxSpeedKmh = carDef.maxSpeedKmh;
             carState.isAWD = carDef.isAWD || false;
             
-            carState.posX = -100; carState.posZ = 3.5;
+            respawnAtHome(); // у своего дома, если он установлен
             carState.velocityX = 0; carState.velocityZ = 0;
-            carState.angle = Math.PI / 2; carState.angularVelocity = 0;
             carState.rpm = carDef.idleRpm; carState.gear = 0;
             carState.driftScore = 0; carState.driftCombo = 1; carState.isDrifting = false;
             car.position.set(carState.posX, 0, carState.posZ);
@@ -748,13 +1256,14 @@
             const model = await buildCarModel(def); scene.add(model);
             const roadChoice = Math.floor(Math.random() * roadPositions.length * 2);
             let dirIdx, posX, posZ;
-            if (roadChoice < roadPositions.length) {
-                const roadCoord = roadPositions[roadChoice];
-                dirIdx = Math.random() < 0.5 ? 0 : 2;
-                const dir = DIRS[dirIdx];
-                posX = dirIdx === 0 ? -380 : 380;
-                posZ = computeLanePos(roadCoord, dir);
-            } else {
+                if (roadChoice < roadPositions.length) {
+                    const roadCoord = roadPositions[roadChoice];
+                    dirIdx = Math.random() < 0.5 ? 0 : 2;
+                    const dir = DIRS[dirIdx];
+                    posX = dirIdx === 0 ? -380 : 380;
+                    if (roadCoord === -200 && posX < RALLY.x1 + 4) posX = -190; // запад дороги убран под ралли-сектор
+                    posZ = computeLanePos(roadCoord, dir);
+                } else {
                 const roadCoord = roadPositions[roadChoice - roadPositions.length];
                 dirIdx = Math.random() < 0.5 ? 1 : 3;
                 const dir = DIRS[dirIdx];
@@ -841,6 +1350,15 @@
                     if (npc.dir.dx !== 0) npc.posX = npc.dir.dx > 0 ? -380 : 380;
                     else npc.posZ = npc.dir.dz > 0 ? -380 : 380;
                 }
+                // дорога z=-200 западнее ралли-сектора нет — разворачиваем западный трафик
+                if (npc.axis === 'x' && npc.dir.dx === -1 && Math.abs(npc.posZ + 200) < roadHalf && npc.posX < RALLY.x1 + 6 && !npc.turning) {
+                    npc.posX = RALLY.x1 + 6;
+                    npc.targetDirIdx = 0; npc.turning = true;
+                    let diff = DIRS[0].angle - npc.angle;
+                    while (diff > Math.PI) diff -= Math.PI * 2;
+                    while (diff < -Math.PI) diff += Math.PI * 2;
+                    npc.targetAngle = npc.angle + diff;
+                }
                 npc.model.position.set(npc.posX, 0, npc.posZ);
                 npc.model.rotation.y = npc.angle;
             }
@@ -851,16 +1369,26 @@
         window.addEventListener('keydown', e => {
             keys[e.code] = true;
             if (e.code === 'KeyR') resetCar();
-            if (e.code === 'KeyG') garageEl.classList.toggle('hidden');
+            if (e.code === 'KeyG') {
+                if (garageEl.classList.contains('hidden')) garageGate();
+                else garageEl.classList.add('hidden');
+            }
+            // нитро: Shift тратит один заряд (только в активной гонке)
+            if ((e.code === 'ShiftLeft' || e.code === 'ShiftRight') && !e.repeat &&
+                raceState.active && raceState.phase === 'run' &&
+                raceState.nitro > 0 && raceState.nitroActive <= 0) {
+                raceState.nitro--;
+                raceState.nitroActive = 2.5;
+                showRaceMsg('НИТРО!', 1);
+            }
             if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
         });
         window.addEventListener('keyup', e => keys[e.code] = false);
         
         function resetCar() {
             if (!car) return;
-            carState.posX = -100; carState.posZ = 3.5;
+            respawnAtHome(); // у своего дома, если он установлен
             carState.velocityX = 0; carState.velocityZ = 0;
-            carState.angle = Math.PI / 2; carState.angularVelocity = 0;
             carState.rpm = carState.idleRpm; carState.gear = 0;
             carState.driftScore = 0; carState.driftCombo = 1; carState.isDrifting = false;
         }
@@ -887,6 +1415,7 @@
             carState.brake = (keys['KeyS'] || keys['ArrowDown']) ? 1 : 0;
             carState.handbrake = keys['Space'] === true;
             carState.boost = keys['ShiftLeft'] === true || keys['ShiftRight'] === true;
+            if (raceState.nitroActive > 0) raceState.nitroActive -= dt; // таймер нитро тикает всегда
             
             let targetSteer = 0;
             if (keys['KeyA'] || keys['ArrowLeft']) targetSteer = 1;
@@ -968,6 +1497,12 @@
             if (carState.isDrifting && carState.throttle > 0 && carState.gear > 0) {
                 wheelForce += carState.mass * 2.2;
             }
+
+            // Нитро: дополнительная тяга поверх двигателя — не зависит от передач,
+            // поэтому не съедается графиком переключений
+            if (raceState.nitroActive > 0 && carState.throttle > 0 && carState.gear > 0) {
+                wheelForce += carState.mass * 3.5;
+            }
             
             // ===== ТОРМОЗА =====
             let brakeForce = 0;
@@ -989,7 +1524,7 @@
             // машина катится долго и почти не теряет скорость
             const coasting = carState.throttle === 0 && carState.brake === 0 && !carState.handbrake;
             const coastFactor = coasting ? 0.35 : 1;
-            const dragForce = 0.5 * carState.airDensity * carState.cd * carState.frontalArea * speed * speed * coastFactor;
+            const dragForce = 0.5 * carState.airDensity * carState.cd * carState.frontalArea * speed * speed * coastFactor * (raceState.nitroActive > 0 ? 0.6 : 1); // нитро снижает аэродинамику → выше максималка
             const dragForceSigned = -Math.sign(vForward) * dragForce;
             const rollingForce = -Math.sign(vForward) * carState.rollingResistance * carState.mass * 9.81 * coastFactor;
             
@@ -1000,8 +1535,8 @@
             carState.velocityX += forwardX * acceleration * dt;
             carState.velocityZ += forwardZ * acceleration * dt;
             
-            // Ограничение максимальной скорости
-            const maxSpeedMs = carState.maxSpeedKmh / 3.6;
+            // Ограничение максимальной скорости (нитро приподнимает потолок)
+            const maxSpeedMs = (carState.maxSpeedKmh + (raceState.nitroActive > 0 ? 30 : 0)) / 3.6;
             const newSpeed = Math.sqrt(carState.velocityX ** 2 + carState.velocityZ ** 2);
             if (newSpeed > maxSpeedMs) {
                 const s = maxSpeedMs / newSpeed;
@@ -1260,6 +1795,28 @@
                     { x: -150, z: 0 }, { x: 200, z: 0 }, { x: 200, z: 200 }, { x: 0, z: 200 },
                     { x: 0, z: -200 }, { x: 200, z: -200 }, { x: 200, z: 0 }, { x: -150, z: 0 }
                 ]
+            },
+            {
+                // лесное ралли: овальная трасса через оба сектора, соло против времени
+                name: 'РАЛЛИ', time: 75, rally: true,
+                start: { x: RALLY.cx + RALLY.ax, z: RALLY.cz, angle: 0 },
+                gates: (() => {
+                    const gs = [];
+                    for (let i = 1; i <= 12; i++) {
+                        const th = i / 12 * Math.PI * 2;
+                        gs.push({
+                            x: RALLY.cx + Math.cos(th) * RALLY.ax,
+                            z: RALLY.cz + Math.sin(th) * RALLY.bz,
+                            axis: Math.abs(RALLY.bz * Math.cos(th)) > Math.abs(RALLY.ax * Math.sin(th)) ? 'z' : 'x',
+                            finish: i === 12,
+                            y: -RALLY.depth // метки стоят на дне траншеи
+                        });
+                    }
+                    return gs;
+                })(),
+                corridor: [], // без невидимых бортиков: вылет с траншеи наказывают деревья
+                spans: [],
+                wps: []
             }
         ];
         let currentMapIdx = 0;
@@ -1270,7 +1827,8 @@
         const raceBestEl = document.getElementById('race-best');
         const raceMsgEl = document.getElementById('race-msg');
         const raceBtn = document.getElementById('race-btn');
-        const raceState = { active: false, phase: 'idle', countdown: 0, timeLeft: 0, totalTime: 90, cp: 0, best: null };
+        const raceState = { active: false, phase: 'idle', countdown: 0, timeLeft: 0, totalTime: 90, cp: 0, best: null, mapIdx: 0, nitro: 0, nitroActive: 0, mode: 'race' };
+        let raceLockUntil = 0; // время (Date.now), до которого ГОНКА недоступна после непервого места
         
         // Ворота-метки: строим отдельный набор для каждой карты
         function buildGateSet(gates) {
@@ -1291,7 +1849,7 @@
                     p1.position.z = -6.5; p2.position.z = 6.5;
                 }
                 grp.add(p1, p2, beam);
-                grp.position.set(g.x, 0, g.z);
+                grp.position.set(g.x, g.y || 0, g.z);
                 grp.visible = false;
                 scene.add(grp);
                 list.push({ ...g, group: grp, beamMat });
@@ -1311,7 +1869,8 @@
         // ограничение — вылететь за трассу во время гонки невозможно
         function clampToRoute() {
             const R = 7.8; // радиус коридора (полуширина дороги + запас)
-            const corridor = raceMap().corridor;
+            const corridor = RACE_MAPS[raceState.mapIdx].corridor;
+            if (!corridor.length) return; // у ралли коридора нет: границы — только деревья
             let best = null, bestD = Infinity;
             for (const s of corridor) {
                 const dx = s.x2 - s.x1, dz = s.z2 - s.z1;
@@ -1424,7 +1983,8 @@
         }
         function updateRaceBots(dt) {
             if (!raceState.active || raceState.phase !== 'run') return;
-            const wps = raceMap().wps;
+            const wps = RACE_MAPS[raceState.mapIdx].wps;
+            if (!wps.length) return; // у ралли нет ботов и маршрута
             const elapsed = raceState.totalTime - raceState.timeLeft;
             for (const b of raceBots) {
                 const wp = wps[b.wp];
@@ -1467,6 +2027,14 @@
             clearTimeout(showRaceMsg._t);
             showRaceMsg._t = setTimeout(() => raceMsgEl.classList.remove('active'), dur * 1000);
         }
+
+        const raceNitroEl = document.getElementById('race-nitro');
+        function updateNitroHud() {
+            const n = raceState.nitro;
+            raceNitroEl.textContent = (n > 0 || raceState.nitroActive > 0)
+                ? 'НИТРО ' + '● '.repeat(n) + '○ '.repeat(3 - n) + (raceState.nitroActive > 0 ? ' АКТИВНО!' : '')
+                : '';
+        }
         
         function updateGateVisuals() {
             raceGates.forEach((g, i) => {
@@ -1478,8 +2046,11 @@
             });
         }
         
-        function startRace() {
+        function startRace(daily = false) {
             if (!car) return;
+            raceState.mapIdx = currentMapIdx; // карта фиксируется на всю гонку
+            raceState.isDaily = daily; // заезд из «Ежедневного вызова»
+            raceState.mode = 'race';
             const map = raceMap();
             const st = map.start;
             const sx = Math.cos(st.angle), sz = -Math.sin(st.angle);
@@ -1493,42 +2064,110 @@
             raceState.active = true; raceState.phase = 'countdown';
             raceState.countdown = 3.0; raceState.cp = 0;
             raceState.totalTime = map.time; raceState.timeLeft = map.time;
+            raceState.nitro = 0; raceState.nitroActive = 0; // нитро копится заново каждую гонку
             raceGates = raceGateSets[currentMapIdx];
             raceGateSets.forEach(set => set.forEach(g => g.group.visible = false));
             raceGates.forEach(g => g.group.visible = true);
             barrierSets.forEach(g => g.visible = false);
             barrierSets[currentMapIdx].visible = true;
             resetRaceBots(map);
+            if (map.rally) raceBots.forEach(b => b.model.visible = false); // ралли — соло-заезд
             updateGateVisuals();
             raceHudEl.classList.add('active');
             raceTimeEl.textContent = map.time.toFixed(1);
             raceTimeEl.style.color = '#FFEB3B';
             raceCpEl.textContent = 'Отметка 0 / ' + (raceGates.length - 1);
+            updateNitroHud();
             showRaceMsg('ГОНКА! Карта: ' + map.name, 2);
+        }
+
+        function startDriftRace() {
+            if (!car) return;
+            raceState.mapIdx = currentMapIdx;
+            raceState.isDaily = false; // вызов проходится только обычной гонкой
+            raceState.mode = 'drift';
+            raceState.active = true; raceState.phase = 'countdown';
+            raceState.countdown = 3.0; raceState.cp = 0;
+            raceState.totalTime = DRIFT_TIME; raceState.timeLeft = DRIFT_TIME;
+            raceState.nitro = 0; raceState.nitroActive = 0;
+            // машина — в центр дрифт-площадки
+            carState.posX = (DRIFT_PAD.x0 + DRIFT_PAD.x1) / 2;
+            carState.posZ = (DRIFT_PAD.z0 + DRIFT_PAD.z1) / 2;
+            carState.velocityX = 0; carState.velocityZ = 0;
+            carState.angle = 0; carState.angularVelocity = 0;
+            carState.gear = 0; carState.rpm = carState.idleRpm;
+            carState.driftScore = 0; carState.driftCombo = 1; carState.isDrifting = false;
+            clearSkidMarks(); lastSkidPositions[0] = null; lastSkidPositions[1] = null;
+            raceGateSets.forEach(set => set.forEach(g => g.group.visible = false));
+            barrierSets.forEach(g => g.visible = false);
+            raceBots.forEach(b => b.model.visible = false);
+            raceArrow.visible = false;
+            raceHudEl.classList.add('active');
+            raceTimeEl.textContent = DRIFT_TIME.toFixed(1);
+            raceTimeEl.style.color = '#FFEB3B';
+            const target = currentDriftTarget();
+            raceCpEl.textContent = 'Очки: 0 / ' + target;
+            raceBestEl.textContent = 'Цель: ' + target + ' · выполнено: ' + driftWins;
+            updateNitroHud();
+            showRaceMsg('ДРИФТ! Наберите ' + target + ' очков' + (driftWins > 0 ? ' (цель повышена!)' : ''), 2.5);
         }
         
         function finishRace(success) {
             raceState.active = false; raceState.phase = 'idle';
+            raceState.nitroActive = 0; // досиживание нитро не переносится между гонками
             raceGateSets.forEach(set => set.forEach(g => g.group.visible = false));
             barrierSets.forEach(g => g.visible = false);
             raceBots.forEach(b => b.model.visible = false);
             raceArrow.visible = false;
             raceHudEl.classList.remove('active');
+            // ежедневный вызов: успешный финиш продлевает серию дней
+            let dailyNote = '';
+            if (success && raceState.isDaily) {
+                const key = dailyDateKey(0);
+                if (dailyData.lastDone !== key) {
+                    dailyData.streak = (dailyData.lastDone === dailyDateKey(-1)) ? dailyData.streak + 1 : 1;
+                    dailyData.lastDone = key;
+                    dailyData.best = Math.max(dailyData.best, dailyData.streak);
+                    saveDaily();
+                    updateDailyUI();
+                }
+                dailyNote = ' | Вызов пройден: ряд ' + dailyData.streak + ' ' + pluralDays(dailyData.streak) + '!';
+            }
+            if (raceState.mode === 'drift') {
+                const pts = Math.round(carState.driftScore);
+                if (success) {
+                    driftWins++; // зачтённое задание повышает следующую цель
+                    try { localStorage.setItem(DRIFT_KEY, String(driftWins)); } catch (e) {}
+                    showRaceMsg('ДРИФТ ЗАЧТЁН! ' + pts + ' очков! Следующая цель: ' + currentDriftTarget() + dailyNote, 4);
+                } else {
+                    raceLockUntil = Date.now() + 60000; // цель не набрана — заезд закрыт на минуту
+                    showRaceMsg('Набрано ' + pts + ' из ' + currentDriftTarget() + '. Заезд закрыт на минуту', 4);
+                }
+                return;
+            }
             if (success) {
                 const t = raceState.totalTime - raceState.timeLeft;
                 if (raceState.best === null || t < raceState.best) {
                     raceState.best = t;
                     raceBestEl.textContent = 'Рекорд: ' + t.toFixed(1) + ' c';
                 }
-                showRaceMsg('ФИНИШ! Время: ' + t.toFixed(1) + ' c', 4);
+                // игрок финишировал — но приехал ли он первым?
+                const lost = raceBots.some(b => b.finished && b.finishTime !== null && b.finishTime < t);
+                if (lost) {
+                    raceLockUntil = Date.now() + 60000; // не первый — гонка закрыта на минуту
+                    showRaceMsg('ФИНИШ! Время: ' + t.toFixed(1) + ' c — ВЫ НЕ ПЕРВЫЙ. Гонка закрыта на минуту' + dailyNote, 4);
+                } else {
+                    showRaceMsg('ФИНИШ! Время: ' + t.toFixed(1) + ' c — ПОБЕДА!' + dailyNote, 4);
+                }
             } else {
-                showRaceMsg('ВРЕМЯ ВЫШЛО!', 4);
+                raceLockUntil = Date.now() + 60000; // не доехал до финиша — тоже не первый
+                showRaceMsg('ВРЕМЯ ВЫШЛО! Гонка закрыта на минуту', 4);
             }
         }
         
         function updateRace(dt) {
             if (!raceState.active) return;
-            clampToRoute(); // бортики: не даём вылететь за трассу
+            if (raceState.mode !== 'drift') clampToRoute(); // бортики: не даём вылететь за трассу (на площадке — свобода)
             if (raceState.phase === 'countdown') {
                 raceState.countdown -= dt;
                 if (raceState.countdown <= 0) {
@@ -1539,6 +2178,23 @@
                     raceMsgEl.classList.add('active');
                 }
                 return;
+            }
+            // фаза run: режим ДРИФТ — очки вместо меток
+            if (raceState.mode === 'drift') {
+                const target = currentDriftTarget();
+                raceState.timeLeft -= dt;
+                if (raceState.timeLeft <= 0) {
+                    raceState.timeLeft = 0;
+                    raceTimeEl.textContent = '0.0';
+                    finishRace(Math.round(carState.driftScore) >= target);
+                    return;
+                }
+                raceTimeEl.textContent = raceState.timeLeft.toFixed(1);
+                raceTimeEl.style.color = raceState.timeLeft < 10 ? '#FF1744' : '#FFEB3B';
+                const pts = Math.round(carState.driftScore);
+                raceCpEl.textContent = 'Очки: ' + pts + ' / ' + target;
+                if (pts >= target) { finishRace(true); return; } // цель набрана — зачёт сразу
+                return; // без меток, ботов и стрелки — чистый дрифт на площадке
             }
             // фаза run
             raceState.timeLeft -= dt;
@@ -1559,24 +2215,237 @@
                 raceCpEl.textContent = 'Отметка ' + raceState.cp + ' / ' + (raceGates.length - 1);
                 showRaceMsg(gate.finish ? 'ФИНИШ!' : 'Отметка ' + raceState.cp + ' / ' + (raceGates.length - 1), 1.2);
             }
+            // near-miss: близкий проезд мимо NPC на скорости > 150 км/ч даёт заряд нитро
+            const kmh = Math.sqrt(carState.velocityX ** 2 + carState.velocityZ ** 2) * 3.6;
+            for (const npc of npcs) {
+                const ndx = npc.posX - carState.posX, ndz = npc.posZ - carState.posZ;
+                const nd = Math.sqrt(ndx * ndx + ndz * ndz);
+                if (nd > 8) npc._nmArmed = true; // отошли далеко — NPC снова «заряжен»
+                else if (nd < 3.2 && kmh > 150 && npc._nmArmed !== false) {
+                    npc._nmArmed = false;
+                    if (raceState.nitro < 3) {
+                        raceState.nitro++;
+                        showRaceMsg('+НИТРО! Близкий проезд', 1.2);
+                    }
+                }
+            }
+            updateNitroHud();
             // стрелка над машиной указывает на следующую метку
             const next = raceGates[raceState.cp];
             raceArrow.visible = true;
-            raceArrow.position.set(carState.posX, 3.4, carState.posZ);
+            raceArrow.position.set(carState.posX, 3.4 + getGroundY(carState.posX, carState.posZ), carState.posZ);
             raceArrow.lookAt(next.x, 3.4, next.z);
             updateRaceBots(dt);
         }
         
         raceBtn.addEventListener('click', async () => {
+            const left = raceLockUntil - Date.now();
+            if (left > 0) {
+                showRaceMsg('Гонка закрыта: следующая попытка через ' + Math.ceil(left / 1000) + ' с', 2.5);
+                return;
+            }
             garageEl.classList.add('hidden');
+            if (raceMode === 'drift') { startDriftRace(); return; } // дрифт-заезд на площадке
             await buildRaceBots(); // боты строятся из текущей машины игрока
             startRace();
         });
         
+        // обратный отсчёт блокировки прямо на кнопке
+        setInterval(() => {
+            const left = raceLockUntil - Date.now();
+            if (left > 0) raceBtn.textContent = 'ЗАКРЫТО: ' + Math.ceil(left / 1000);
+            else if (raceBtn.textContent !== 'ГОНКА') raceBtn.textContent = 'ГОНКА';
+        }, 300);
+        
         const mapBtn = document.getElementById('map-btn');
+        // ===== РЕЖИМ: ГОНКА / ДРИФТ =====
+        let raceMode = 'race';
+        const DRIFT_TARGET = 3000; // базовая цель дрифт-заезда
+        const DRIFT_STEP = 1500;   // каждое выполненное задание повышает следующую цель
+        const DRIFT_TIME = 90;     // секунд на дрифт-заезд
+        const DRIFT_KEY = 'driftCityDriftWins';
+        let driftWins = (() => { try { return Math.max(0, parseInt(localStorage.getItem(DRIFT_KEY), 10) || 0); } catch (e) { return 0; } })();
+        const currentDriftTarget = () => DRIFT_TARGET + driftWins * DRIFT_STEP;
+        const modeBtn = document.getElementById('mode-btn');
+        modeBtn.addEventListener('click', () => {
+            if (raceState.active) return; // смена режима только между заездами
+            raceMode = raceMode === 'race' ? 'drift' : 'race';
+            modeBtn.textContent = 'РЕЖИМ: ' + (raceMode === 'race' ? 'ГОНКА' : 'ДРИФТ');
+            mapBtn.style.opacity = raceMode === 'race' ? '1' : '0.35'; // в дрифте карта не используется
+        });
         mapBtn.addEventListener('click', () => {
+            if (raceState.active) return; // смена карты только между гонками
+            if (raceMode === 'drift') { showRaceMsg('В режиме ДРИФТ карта не используется', 2.5); return; }
             currentMapIdx = (currentMapIdx + 1) % RACE_MAPS.length;
             mapBtn.textContent = 'КАРТА: ' + raceMap().name;
+        });
+
+        // ===== МИНИКАРТА: город, дрифт-площадка, дом, метки, игрок =====
+        const minimapEl = document.getElementById('minimap');
+        const mmCtx = minimapEl.getContext('2d');
+        const MM = minimapEl.width, MM_WORLD = 800; // границы города ±400
+        const mmXY = (x, z) => [(x + 400) / MM_WORLD * MM, (z + 400) / MM_WORLD * MM];
+        function drawMinimap() {
+            mmCtx.fillStyle = '#14171b';
+            mmCtx.fillRect(0, 0, MM, MM);
+            // озеро
+            const [lx, lz] = mmXY(LAKE.x, LAKE.z);
+            mmCtx.fillStyle = '#1b3a4a';
+            mmCtx.beginPath(); mmCtx.arc(lx, lz, LAKE.rSlope / MM_WORLD * MM, 0, Math.PI * 2); mmCtx.fill();
+            // дороги
+            mmCtx.strokeStyle = '#4a5058';
+            mmCtx.lineWidth = Math.max(4, roadWidth / MM_WORLD * MM);
+            roadPositions.forEach(p => {
+                const [, ry] = mmXY(0, p);
+                const x0m = (p === -200) ? (RALLY.x1 + 400) / 800 * MM : 0; // запад дороги убран под ралли
+                mmCtx.beginPath(); mmCtx.moveTo(x0m, ry); mmCtx.lineTo(MM, ry); mmCtx.stroke();
+            });
+            roadPositions.forEach(p => {
+                const [px] = mmXY(p, 0);
+                mmCtx.beginPath(); mmCtx.moveTo(px, 0); mmCtx.lineTo(px, MM); mmCtx.stroke();
+            });
+            // дрифт-площадка
+            const [px0, pz0] = mmXY(DRIFT_PAD.x0, DRIFT_PAD.z0);
+            const [px1, pz1] = mmXY(DRIFT_PAD.x1, DRIFT_PAD.z1);
+            mmCtx.fillStyle = '#26262b';
+            mmCtx.fillRect(px0, pz0, px1 - px0, pz1 - pz0);
+            mmCtx.strokeStyle = '#FFEB3B';
+            mmCtx.lineWidth = 3;
+            mmCtx.strokeRect(px0, pz0, px1 - px0, pz1 - pz0);
+            mmCtx.fillStyle = '#FFEB3B';
+            mmCtx.font = 'bold 18px Arial'; mmCtx.textAlign = 'center';
+            mmCtx.fillText('DRIFT', (px0 + px1) / 2, (pz0 + pz1) / 2 + 6);
+            // лесной сектор с ралли-трассой
+            const [rlx, rlz] = mmXY(RALLY.x0, RALLY.z0);
+            const [rlx1, rlz1] = mmXY(RALLY.x1, RALLY.z1);
+            mmCtx.fillStyle = '#1d2b18';
+            mmCtx.fillRect(rlx, rlz, rlx1 - rlx, rlz1 - rlz);
+            const [rcxm, rczm] = mmXY(RALLY.cx, RALLY.cz);
+            mmCtx.strokeStyle = '#4caf50';
+            mmCtx.lineWidth = 3;
+            mmCtx.beginPath(); // овальная трасса через оба сектора
+            mmCtx.ellipse(rcxm, rczm, RALLY.ax / MM_WORLD * MM, RALLY.bz / MM_WORLD * MM, 0, 0, Math.PI * 2);
+            mmCtx.stroke();
+            mmCtx.fillStyle = '#8bc34a';
+            mmCtx.font = 'bold 16px Arial';
+            mmCtx.fillText('РАЛЛИ', rcxm, rczm + RALLY.bz / MM_WORLD * MM + 14);
+            // свой дом
+            if (homeIdx !== null) {
+                const [hx, hz] = mmXY(homeSpots[homeIdx].x, homeSpots[homeIdx].z);
+                mmCtx.fillStyle = '#FFC107';
+                mmCtx.beginPath(); mmCtx.arc(hx, hz, 6, 0, Math.PI * 2); mmCtx.fill();
+                mmCtx.strokeStyle = '#fff'; mmCtx.lineWidth = 2;
+                mmCtx.beginPath(); mmCtx.arc(hx, hz, 6, 0, Math.PI * 2); mmCtx.stroke();
+            }
+            // метки активной гонки
+            if (raceState.active && raceState.mode === 'race') {
+                raceGates.forEach((g, i) => {
+                    const [gx, gz] = mmXY(g.x, g.z);
+                    mmCtx.fillStyle = i < raceState.cp ? '#666a70' : (i === raceState.cp ? (g.finish ? '#ff2222' : '#ffee00') : '#00e676');
+                    mmCtx.beginPath(); mmCtx.arc(gx, gz, 5, 0, Math.PI * 2); mmCtx.fill();
+                });
+            }
+            // игрок (стрелка по курсу)
+            const [cxm, czm] = mmXY(carState.posX, carState.posZ);
+            mmCtx.save();
+            mmCtx.translate(cxm, czm);
+            mmCtx.rotate(Math.PI - carState.angle);
+            mmCtx.fillStyle = '#ffffff';
+            mmCtx.beginPath(); mmCtx.moveTo(0, -11); mmCtx.lineTo(7, 8); mmCtx.lineTo(-7, 8); mmCtx.closePath(); mmCtx.fill();
+            mmCtx.restore();
+        }
+
+        // ===== ЕЖЕДНЕВНЫЙ ВЫЗОВ =====
+        const DAILY_KEY = 'driftCityDaily';
+        function dailyDateKey(offsetDays = 0) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+        }
+        function pluralDays(n) {
+            const m10 = n % 10, m100 = n % 100;
+            if (m10 === 1 && m100 !== 11) return 'день';
+            if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'дня';
+            return 'дней';
+        }
+        let dailyData = (() => {
+            try {
+                const d = JSON.parse(localStorage.getItem(DAILY_KEY));
+                if (d && typeof d === 'object') return { lastDone: d.lastDone || null, streak: d.streak || 0, best: d.best || 0 };
+            } catch (e) { /* повреждённая запись — начинаем с нуля */ }
+            return { lastDone: null, streak: 0, best: 0 };
+        })();
+        function saveDaily() { localStorage.setItem(DAILY_KEY, JSON.stringify(dailyData)); }
+        // пропуск хотя бы дня — ряд аннулируется, проходим заново с первого дня
+        if (dailyData.lastDone && dailyData.lastDone !== dailyDateKey(0) && dailyData.lastDone !== dailyDateKey(-1)) {
+            dailyData.streak = 0;
+            saveDaily();
+        }
+        const dailyBtn = document.getElementById('daily-btn');
+        const dailyModalEl = document.getElementById('daily-modal');
+        function updateDailyUI() {
+            const doneToday = dailyData.lastDone === dailyDateKey(0);
+            dailyBtn.style.display = doneToday ? 'none' : 'block'; // кнопка видна, пока вызов сегодня не пройден
+            document.getElementById('daily-streak').textContent = dailyData.streak + ' ' + pluralDays(dailyData.streak);
+            document.getElementById('daily-best').textContent = dailyData.best + ' ' + pluralDays(dailyData.best);
+            document.getElementById('daily-status').textContent = doneToday ? 'Сегодня пройдено — возвращайся завтра' : 'Сегодня ещё не пройдено';
+        }
+        dailyBtn.addEventListener('click', () => {
+            updateDailyUI();
+            dailyModalEl.classList.add('open');
+        });
+        document.getElementById('daily-close').addEventListener('click', () => dailyModalEl.classList.remove('open'));
+        document.getElementById('daily-start').addEventListener('click', async () => {
+            const left = raceLockUntil - Date.now();
+            if (left > 0) {
+                showRaceMsg('Гонка закрыта: следующая попытка через ' + Math.ceil(left / 1000) + ' с', 2.5);
+                dailyModalEl.classList.remove('open');
+                return;
+            }
+            if (!car) return;
+            dailyModalEl.classList.remove('open');
+            await buildRaceBots(); // боты строятся из текущей машины игрока
+            startRace(true);
+        });
+        updateDailyUI();
+
+        // ===== МЕСТО ЖИТЕЛЬСТВА: кнопка у парковочной зоны =====
+        const homeBtn = document.getElementById('home-btn');
+        function garageGate() {
+            if (homeIdx === null || atHomeZone()) garageEl.classList.remove('hidden');
+            else showRaceMsg('Смена машины — только у вашего дома (золотой маяк на карте)', 2.5);
+        }
+        let homeNearIdx = null;
+        function updateHomeProximity() {
+            homeNearIdx = null;
+            for (let i = 0; i < homeSpots.length; i++) {
+                const s = homeSpots[i];
+                if (Math.abs(carState.posX - s.x) < s.hw && Math.abs(carState.posZ - s.z) < s.hh) { homeNearIdx = i; break; }
+            }
+            if (homeNearIdx === null) {
+                if (homeBtn.style.display !== 'none') homeBtn.style.display = 'none';
+                return;
+            }
+            homeBtn.style.display = 'block';
+            if (homeNearIdx === homeIdx) {
+                homeBtn.textContent = 'ЭТО ВАШ ДОМ';
+            } else {
+                const left = moveWeeksLeft();
+                if (left > 0) homeBtn.textContent = 'ПЕРЕЕЗД: ЕЩЁ ' + Math.ceil(left / DAY_MS) + ' ДН.';
+                else homeBtn.textContent = homeIdx === null ? 'УСТАНОВИТЬ ДОМ' : 'ПЕРЕЕХАТЬ СЮДА';
+            }
+        }
+        homeBtn.addEventListener('click', () => {
+            if (homeNearIdx === null) return;
+            if (homeNearIdx === homeIdx) { showRaceMsg('Это уже ваш дом', 2); return; }
+            const left = moveWeeksLeft();
+            if (left > 0) {
+                showRaceMsg('Переезд доступен через ' + Math.ceil(left / DAY_MS) + ' дн.', 2.5);
+                return;
+            }
+            setHome(homeNearIdx);
+            showRaceMsg('Новое место жительства установлено!', 3);
+            updateHomeProximity();
         });
         
         // ===== HUD =====
@@ -1589,6 +2458,8 @@
         function updateHUD(dt) {
             if (!car) return;
             hudTimer += dt; if (hudTimer < 0.05) return; hudTimer = 0;
+            updateHomeProximity(); // мы у парковочной зоны дома?
+            drawMinimap(); // миникарта обновляется вместе с HUD
             const speed = Math.sqrt(carState.velocityX ** 2 + carState.velocityZ ** 2);
             const kmh = speed * 3.6;
             speedValueEl.textContent = Math.round(kmh);
@@ -1608,7 +2479,7 @@
             clearSkidMarks();
             lastSkidPositions[0] = null; lastSkidPositions[1] = null;
         });
-        garageBtn.addEventListener('click', () => garageEl.classList.remove('hidden'));
+        garageBtn.addEventListener('click', garageGate);
         
         // ===== ФОНАРИ =====
         {
