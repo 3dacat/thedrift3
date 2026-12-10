@@ -8,9 +8,6 @@
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { overflow: hidden; font-family: 'Arial', sans-serif; background: #000; }
         canvas { display: block; }
-        #info { position: absolute; top: 20px; left: 20px; color: white; background: rgba(0,0,0,0.65); padding: 14px 18px; border-radius: 10px; backdrop-filter: blur(10px); font-size: 13px; line-height: 1.6; border: 1px solid rgba(255,255,255,0.15); pointer-events: none; }
-        #info h1 { font-size: 16px; margin-bottom: 6px; color: #FF5252; }
-        #info kbd { background: rgba(255,255,255,0.2); padding: 1px 6px; border-radius: 4px; font-family: monospace; font-size: 12px; }
         #speedometer { position: absolute; bottom: 30px; right: 30px; width: 170px; height: 170px; background: rgba(0,0,0,0.7); border-radius: 50%; border: 3px solid #FF5252; display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; backdrop-filter: blur(10px); box-shadow: 0 0 30px rgba(255, 82, 82, 0.4); }
         #speed-value { font-size: 42px; font-weight: bold; color: #FF5252; line-height: 1; }
         #speed-unit { font-size: 12px; color: #aaa; margin-top: 3px; }
@@ -27,7 +24,11 @@
         #garage.hidden { opacity: 0; pointer-events: none; }
         #garage h2 { color: white; font-size: 42px; margin-bottom: 8px; letter-spacing: 8px; font-weight: 900; background: linear-gradient(90deg, #FF1744, #FFEB3B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         #garage-subtitle { color: #888; font-size: 14px; letter-spacing: 3px; margin-bottom: 40px; text-transform: uppercase; }
-        #car-list { display: flex; gap: 25px; margin-bottom: 40px; flex-wrap: wrap; justify-content: center; max-width: 1100px; }
+        #car-list { display: flex; gap: 25px; margin-bottom: 40px; flex-wrap: wrap; justify-content: center; max-width: 1100px; max-height: min(56vh, 620px); overflow-y: auto; padding: 12px; scrollbar-width: thin; scrollbar-color: #FF5252 rgba(255,255,255,0.06); }
+        #car-list::-webkit-scrollbar { width: 10px; }
+        #car-list::-webkit-scrollbar-track { background: rgba(255,255,255,0.06); border-radius: 5px; }
+        #car-list::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FF1744, #FF5252); border-radius: 5px; }
+        #car-list::-webkit-scrollbar-thumb:hover { background: #FFEB3B; }
         .car-card { width: 200px; background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 20px; cursor: pointer; transition: all 0.25s; text-align: center; }
         .car-card:hover { border-color: #FF5252; transform: translateY(-8px); background: rgba(255,255,255,0.08); box-shadow: 0 15px 40px rgba(255, 82, 82, 0.3); }
         .car-card.selected { border-color: #FFEB3B; background: rgba(255, 235, 59, 0.1); box-shadow: 0 0 30px rgba(255, 235, 59, 0.4); }
@@ -96,14 +97,6 @@
         </div>
     </div>
     <button id="home-btn" style="display:none">УСТАНОВИТЬ ДОМ</button>
-    <div id="info">
-        <h1>🏎️ DRIFT CITY — ULTRA REALISTIC</h1>
-        <div><kbd>W</kbd>/<kbd>↑</kbd> газ &nbsp; <kbd>S</kbd>/<kbd>↓</kbd> тормоз / задний ход</div>
-        <div><kbd>A</kbd><kbd>D</kbd>/<kbd>←</kbd><kbd>→</kbd> руль &nbsp; <kbd>Пробел</kbd> ручник</div>
-        <div><kbd>Shift</kbd> ускорение / нитро в гонке &nbsp; <kbd>R</kbd> сброс &nbsp; <kbd>G</kbd> гараж</div>
-        <div>Кнопка <b>ГОНКА</b> — 4 карты: 3 городские + лесное <b>РАЛЛИ</b> в траншее (75 с)</div>
-        <div>Режим <b>ДРИФТ</b> — наберите очки за 90 секунд; каждое выполненное задание повышает цель на 1500</div>
-    </div>
     <div id="gear-box">
         <div class="small">RPM</div>
         <div class="rpm-val" id="rpm-value">800</div>
@@ -860,6 +853,186 @@
         if (rc2.instanceColor) rc2.instanceColor.needsUpdate = true;
     }
 
+    // ===== ОЗЕРО: ПРИСТАНЬ, КИОСКИ, БУТИК «PEREPELKA & LAMUR» =====
+    {
+        // след повёрнутого прямоугольника в buildingColliders (осево-выровненный охват)
+        const addRotBox = (cx, cz, rotY, w, d) => {
+            const ex = Math.abs(Math.cos(rotY)) * w / 2 + Math.abs(Math.sin(rotY)) * d / 2;
+            const ez = Math.abs(Math.sin(rotY)) * w / 2 + Math.abs(Math.cos(rotY)) * d / 2;
+            buildingColliders.push({ minX: cx - ex, maxX: cx + ex, minZ: cz - ez, maxZ: cz + ez });
+        };
+        const textTex = (w, h, draw) => {
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            draw(c.getContext('2d'));
+            return new THREE.CanvasTexture(c);
+        };
+        const woodMat = new THREE.MeshStandardMaterial({ color: 0x8a6238, roughness: 0.85 });
+        const woodDark = new THREE.MeshStandardMaterial({ color: 0x5e4126, roughness: 0.9 });
+        const metalMat = new THREE.MeshStandardMaterial({ color: 0x3a3f45, roughness: 0.5, metalness: 0.6 });
+        const lanternMat = new THREE.MeshStandardMaterial({ color: 0xffe0a0, emissive: 0xffd9a0, emissiveIntensity: 2.2 });
+
+        // === ПРИСТАНЬ: деревянный пирс с перилами, навесом, табличкой и лодкой ===
+        const pierAz = 0.35; // азимут луча пирса из центра озера (восточный берег, между фонарями)
+        const pr = LAKE.rSlope + 6; // начало пирса на берегу, r=68
+        const shoreX = LAKE.x + Math.cos(pierAz) * pr, shoreZ = LAKE.z + Math.sin(pierAz) * pr;
+        const pier = new THREE.Group();
+        pier.position.set(shoreX, 0, shoreZ);
+        pier.rotation.y = Math.PI / 2 - pierAz; // локальная -z смотрит к центру озера
+        const pierAdd = (geo, mat, x, y, z, rx = 0) => {
+            const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.rotation.x = rx;
+            m.castShadow = true; pier.add(m); return m;
+        };
+        pierAdd(new THREE.BoxGeometry(5, 0.1, 2.6), woodMat, 0, 0.02, 5.6); // входная доска от берега
+        pierAdd(new THREE.BoxGeometry(5, 0.14, 9), woodMat, 0, -0.14, 0, -0.035); // сходня к воде
+        pierAdd(new THREE.BoxGeometry(5, 0.14, 28), woodMat, 0, -0.5, -18.5); // настил над водой
+        for (const pz of [1.5, -5, -11, -17, -23, -29]) for (const px of [-2.2, 2.2]) {
+            pierAdd(new THREE.CylinderGeometry(0.16, 0.18, 2.4, 8), woodDark, px, -1.6, pz);
+        }
+        for (const px of [-2.35, 2.35]) {
+            pierAdd(new THREE.BoxGeometry(0.09, 0.09, 38), woodDark, px, 0.42, -14.3); // поручень
+            for (const pz of [-2, -8, -14, -20, -26, -31]) pierAdd(new THREE.CylinderGeometry(0.05, 0.05, 0.85, 6), woodDark, px, 0, pz);
+        }
+        for (const pz of [-6, -16, -26]) for (const px of [-2.35, 2.35]) {
+            pierAdd(new THREE.SphereGeometry(0.14, 8, 8), lanternMat, px, 0.6, pz); // фонарики на перилах
+        }
+        for (const px of [-1.9, 1.9]) for (const pz of [-27.5, -30.5]) {
+            pierAdd(new THREE.CylinderGeometry(0.09, 0.09, 2.6, 6), woodDark, px, 1.4, pz);
+        }
+        pierAdd(new THREE.BoxGeometry(5.6, 0.14, 5.4), woodDark, 0, 2.75, -29); // навес над концом пирса
+        // табличка «ПРИСТАНЬ» у входа (читается с обеих сторон)
+        const pierSignTex = textTex(512, 128, g => {
+            g.fillStyle = '#6b4a2a'; g.fillRect(0, 0, 512, 128);
+            g.strokeStyle = '#d9b98a'; g.lineWidth = 8; g.strokeRect(10, 10, 492, 108);
+            g.fillStyle = '#ffffff'; g.font = 'bold 74px Arial'; g.textAlign = 'center'; g.textBaseline = 'middle';
+            g.fillText('ПРИСТАНЬ', 256, 68);
+        });
+        const pierSignMat = new THREE.MeshStandardMaterial({ map: pierSignTex, emissiveMap: pierSignTex, emissive: 0xffffff, emissiveIntensity: 0.45, roughness: 0.7 });
+        for (const px of [-2, 2]) pierAdd(new THREE.CylinderGeometry(0.09, 0.09, 3, 6), woodDark, px, 1.5, 3.8);
+        const pierSignGeo = new THREE.PlaneGeometry(4.6, 1.15);
+        const ps1 = new THREE.Mesh(pierSignGeo, pierSignMat); ps1.position.set(0, 2.6, 3.86); pier.add(ps1);
+        const ps2 = new THREE.Mesh(pierSignGeo, pierSignMat); ps2.position.set(0, 2.6, 3.74); ps2.rotation.y = Math.PI; pier.add(ps2);
+        // лодка у борта
+        const boat = new THREE.Group();
+        const hullMat = new THREE.MeshStandardMaterial({ color: 0x9c5a30, roughness: 0.7 });
+        const bAdd = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; boat.add(m); };
+        bAdd(new THREE.BoxGeometry(1.7, 0.4, 4.3), hullMat, 0, -1.02, 0);
+        bAdd(new THREE.BoxGeometry(0.14, 0.55, 4.3), woodDark, -0.85, -0.78, 0);
+        bAdd(new THREE.BoxGeometry(0.14, 0.55, 4.3), woodDark, 0.85, -0.78, 0);
+        bAdd(new THREE.BoxGeometry(1.84, 0.55, 0.14), woodDark, 0, -0.78, -2.15);
+        bAdd(new THREE.BoxGeometry(1.84, 0.55, 0.14), woodDark, 0, -0.78, 2.15);
+        bAdd(new THREE.BoxGeometry(1.6, 0.1, 0.45), woodMat, 0, -0.5, -1.2);
+        bAdd(new THREE.BoxGeometry(1.6, 0.1, 0.45), woodMat, 0, -0.5, 1.2);
+        boat.position.set(6.2, 0, -12); boat.rotation.y = 0.12; pier.add(boat);
+        scene.add(pier);
+        addRotBox(shoreX - Math.cos(pierAz) * 14, shoreZ - Math.sin(pierAz) * 14, pier.rotation.y, 6.4, 38);
+
+        // === КИОСКИ ===
+        function addKiosk(kx, kz, baseColor, stripeColor, signText) {
+            const g = new THREE.Group();
+            g.position.set(kx, 0, kz); g.rotation.y = -Math.PI / 2; // фасад смотрит на озеро (-x)
+            const baseMat = new THREE.MeshStandardMaterial({ color: baseColor, roughness: 0.8 });
+            const body = new THREE.Mesh(new THREE.BoxGeometry(4, 2.6, 3), baseMat);
+            body.position.y = 1.3; body.castShadow = true; g.add(body);
+            const roof = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.18, 3.5), woodDark);
+            roof.position.y = 2.78; roof.castShadow = true; g.add(roof);
+            const stripes = textTex(128, 32, gg => {
+                for (let i = 0; i < 8; i++) { gg.fillStyle = i % 2 ? '#f5f0e6' : stripeColor; gg.fillRect(i * 16, 0, 16, 32); }
+            });
+            const awn = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 1.3),
+                new THREE.MeshStandardMaterial({ map: stripes, side: THREE.DoubleSide, roughness: 0.9 }));
+            awn.position.set(0, 2.5, 1.95); awn.rotation.x = -0.55; g.add(awn);
+            const signTex = textTex(512, 96, gg => {
+                gg.fillStyle = '#' + new THREE.Color(baseColor).getHexString(); gg.fillRect(0, 0, 512, 96);
+                gg.strokeStyle = '#ffffff'; gg.lineWidth = 6; gg.strokeRect(8, 8, 496, 80);
+                gg.fillStyle = '#ffffff'; gg.font = 'bold 46px Arial'; gg.textAlign = 'center'; gg.textBaseline = 'middle';
+                gg.fillText(signText, 256, 50);
+            });
+            const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 0.62),
+                new THREE.MeshStandardMaterial({ map: signTex, emissiveMap: signTex, emissive: 0xffffff, emissiveIntensity: 0.5, roughness: 0.8 }));
+            sign.position.set(0, 2.42, 1.62); g.add(sign);
+            const win = new THREE.Mesh(new THREE.PlaneGeometry(3, 1),
+                new THREE.MeshStandardMaterial({ color: 0x2b2118, emissive: 0xffca6b, emissiveIntensity: 0.55 }));
+            win.position.set(0, 1.35, 1.51); g.add(win);
+            const counter = new THREE.Mesh(new THREE.BoxGeometry(3.2, 0.5, 0.3), woodMat);
+            counter.position.set(0, 0.62, 1.62); g.add(counter);
+            const kl = new THREE.PointLight(0xffe0b0, 0.7, 15); kl.position.set(0, 2.6, 2.2); g.add(kl);
+            scene.add(g);
+            addRotBox(kx, kz, -Math.PI / 2, 4.6, 3.8);
+        }
+        addKiosk(164, 106, 0x0e7c86, '#0e7c86', 'КИОСК «У ОЗЕРА»');
+        addKiosk(164, 78, 0xd95f43, '#d95f43', 'КОФЕ • МОРОЖЕНОЕ');
+
+        // === БУТИК «PEREPELKA & LAMUR» ===
+        {
+            const bx = 166, bz = 95;
+            const g = new THREE.Group();
+            g.position.set(bx, 0, bz); g.rotation.y = -Math.PI / 2; // витрина смотрит на озеро (-x)
+            const facadeMat = new THREE.MeshStandardMaterial({ color: 0x2a2f36, roughness: 0.55, metalness: 0.15 });
+            const goldMat = new THREE.MeshStandardMaterial({ color: 0xb98a2f, roughness: 0.35, metalness: 0.7 });
+            const body = new THREE.Mesh(new THREE.BoxGeometry(12, 5, 10), facadeMat);
+            body.position.y = 2.5; body.castShadow = true; body.receiveShadow = true; g.add(body);
+            const lip = new THREE.Mesh(new THREE.BoxGeometry(12.6, 0.35, 10.6), goldMat);
+            lip.position.y = 5.15; g.add(lip);
+            for (const cx of [-5.9, 5.9]) { // золотые пилястры по углам фасада
+                const p = new THREE.Mesh(new THREE.BoxGeometry(0.22, 5, 0.22), goldMat);
+                p.position.set(cx, 2.5, 4.95); g.add(p);
+            }
+            const band = new THREE.Mesh(new THREE.BoxGeometry(12.2, 0.14, 0.14), goldMat);
+            band.position.set(0, 3.18, 5.02); g.add(band);
+            // витрины с тёплой подсветкой «изнутри»
+            const displayTex = textTex(512, 384, gg => {
+                gg.fillStyle = '#221a12'; gg.fillRect(0, 0, 512, 384);
+                const grad = gg.createLinearGradient(0, 0, 0, 384);
+                grad.addColorStop(0, '#4a3520'); grad.addColorStop(1, '#241a10');
+                gg.fillStyle = grad; gg.fillRect(20, 20, 472, 344);
+                gg.fillStyle = '#e8d9b8';
+                gg.beginPath(); gg.arc(160, 130, 42, 0, Math.PI * 2); gg.fill(); // силуэт манекена
+                gg.fillRect(130, 170, 60, 120);
+                gg.beginPath(); gg.arc(352, 130, 42, 0, Math.PI * 2); gg.fill();
+                gg.fillRect(322, 170, 60, 120);
+                gg.fillStyle = '#8a6a3a';
+                for (const sy of [230, 280, 330]) gg.fillRect(40, sy, 432, 10); // полки
+                gg.fillStyle = '#c9a55a';
+                gg.fillRect(60, 200, 50, 26); gg.fillRect(140, 200, 50, 26); gg.fillRect(400, 200, 60, 26);
+            });
+            for (const wx of [-3.2, 3.2]) {
+                const win = new THREE.Mesh(new THREE.PlaneGeometry(3.4, 2.55),
+                    new THREE.MeshStandardMaterial({ map: displayTex, emissiveMap: displayTex, emissive: 0xffffff, emissiveIntensity: 0.75, roughness: 0.4, metalness: 0.1 }));
+                win.position.set(wx, 1.55, 5.04); g.add(win);
+                const frame = new THREE.Mesh(new THREE.BoxGeometry(3.7, 2.85, 0.12), goldMat);
+                frame.position.set(wx, 1.55, 4.98); g.add(frame);
+            }
+            const door = new THREE.Mesh(new THREE.PlaneGeometry(2, 2.9),
+                new THREE.MeshStandardMaterial({ color: 0x10141a, emissive: 0x66441e, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.4 }));
+            door.position.set(0, 1.45, 5.05); g.add(door);
+            // вывеска бренда
+            const brandTex = textTex(1024, 144, gg => {
+                gg.fillStyle = '#14161a'; gg.fillRect(0, 0, 1024, 144);
+                gg.strokeStyle = '#e6c26a'; gg.lineWidth = 6; gg.strokeRect(12, 12, 1000, 120);
+                gg.fillStyle = '#e6c26a'; gg.font = 'bold 78px Georgia, serif';
+                gg.textAlign = 'center'; gg.textBaseline = 'middle';
+                gg.fillText('PEREPELKA & LAMUR', 512, 76);
+            });
+            const brand = new THREE.Mesh(new THREE.PlaneGeometry(10.6, 1.5),
+                new THREE.MeshStandardMaterial({ map: brandTex, emissiveMap: brandTex, emissive: 0xffffff, emissiveIntensity: 0.6, roughness: 0.5 }));
+            brand.position.set(0, 4.1, 5.06); g.add(brand);
+            const brandBack = new THREE.Mesh(new THREE.PlaneGeometry(10.6, 1.5), brand.material);
+            brandBack.position.set(0, 4.1, 4.94); brandBack.rotation.y = Math.PI; g.add(brandBack);
+            // ступени и кованые светильники у входа
+            const step = new THREE.Mesh(new THREE.BoxGeometry(4.6, 0.25, 2), facadeMat);
+            step.position.set(0, 0.125, 6); g.add(step);
+            for (const px of [-4.7, 4.7]) {
+                const post = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 1, 8), metalMat);
+                post.position.set(px, 0.5, 6.6); g.add(post);
+                const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), lanternMat);
+                bulb.position.set(px, 1.1, 6.6); g.add(bulb);
+            }
+            const bl = new THREE.PointLight(0xffd9a0, 0.9, 28); bl.position.set(0, 3.4, 7.5); g.add(bl);
+            scene.add(g);
+            addRotBox(bx, bz, -Math.PI / 2, 12.6, 13.4);
+        }
+    }
+
     // ===== ДЕРЕВЬЯ, ЗВЁЗДЫ И ЛУНА (уют) =====
         {
             const spots = [];
@@ -998,28 +1171,128 @@
                 isAWD: true
             },
             {
-                id: 'drift', name: 'DRIFT KING', color: 0xFFC400, cabinColor: 0x222222,
-                stats: { speed: 70, accel: 65, handling: 95 },
-                bodyW: 2.2, bodyH: 0.5, bodyL: 4.4,
-                maxSpeedKmh: 200, mass: 1300, wheelRadius: 0.31,
-                gearRatios: [3.5, 2.2, 1.6, 1.2, 0.95, 0.8], finalDrive: 3.7,
-                drivetrainEfficiency: 0.89,
-                torqueCurve: [{ rpm: 800, torque: 180 }, { rpm: 3000, torque: 350 }, { rpm: 5000, torque: 380 }, { rpm: 6000, torque: 320 }, { rpm: 6800, torque: 0 }],
-                idleRpm: 900, redlineRpm: 6800, maxRpm: 7000, shiftUpRpm: 6300, shiftDownRpm: 2600,
-                cd: 0.34, frontalArea: 1.9, rollingResistance: 0.015, airDensity: 1.225,
-                handbrakeDecel: 4000, handbrakeGrip: 0.985, handbrakeDriftMult: 2.0,
+                id: 'pego602', name: 'PEGO 602 (Peugeot 206)', color: 0x1E88E5, cabinColor: 0x0D47A1,
+                modelUrl: 'vehicle_-_peugeot_206.glb',
+                stats: { speed: 45, accel: 40, handling: 65 },
+                bodyW: 1.650, bodyH: 1.420, bodyL: 3.870,
+                maxSpeedKmh: 190, mass: 1035, wheelRadius: 0.295,
+                gearRatios: [3.417, 2.053, 1.408, 1.029, 0.818],
+                finalDrive: 4.050, drivetrainEfficiency: 0.90,
+                torqueCurve: [
+                    { rpm: 800, torque: 90 }, { rpm: 1500, torque: 120 }, { rpm: 2500, torque: 132 },
+                    { rpm: 3500, torque: 145 }, { rpm: 4500, torque: 143 }, { rpm: 5200, torque: 135 },
+                    { rpm: 6000, torque: 120 }, { rpm: 6600, torque: 100 }, { rpm: 6800, torque: 0 }
+                ],
+                idleRpm: 800, redlineRpm: 6600, maxRpm: 6800, shiftUpRpm: 6300, shiftDownRpm: 2200,
+                cd: 0.34, frontalArea: 2.00, rollingResistance: 0.016, airDensity: 1.225,
+                handbrakeDecel: 3800, handbrakeGrip: 0.980, handbrakeDriftMult: 2.1,
                 isAWD: false
             },
             {
-                id: 'super', name: 'HYPER X', color: 0x00E676, cabinColor: 0x004D40,
-                stats: { speed: 100, accel: 85, handling: 70 },
-                bodyW: 2.2, bodyH: 0.45, bodyL: 4.5,
-                maxSpeedKmh: 280, mass: 1450, wheelRadius: 0.33,
-                gearRatios: [3.1, 2.0, 1.5, 1.15, 0.9, 0.75], finalDrive: 3.4,
-                drivetrainEfficiency: 0.91,
-                torqueCurve: [{ rpm: 800, torque: 220 }, { rpm: 3000, torque: 420 }, { rpm: 5000, torque: 480 }, { rpm: 6000, torque: 450 }, { rpm: 7000, torque: 350 }, { rpm: 7500, torque: 0 }],
-                idleRpm: 900, redlineRpm: 7500, maxRpm: 7800, shiftUpRpm: 7200, shiftDownRpm: 2800,
-                cd: 0.30, frontalArea: 1.85, rollingResistance: 0.014, airDensity: 1.225,
+                id: 'neasun730z', name: 'NEASUN 730Z (Nissan 370Z Rocket Bunny)', color: 0xB71C1C, cabinColor: 0x7F0000,
+                modelUrl: 'vehicle_-_nissan_370z_rocket_bunny_pandem_2012.glb',
+                stats: { speed: 78, accel: 82, handling: 84 },
+                bodyW: 1.895, bodyH: 1.315, bodyL: 4.245,
+                maxSpeedKmh: 250, mass: 1526, wheelRadius: 0.330,
+                gearRatios: [3.626, 2.202, 1.542, 1.175, 0.942, 0.780],
+                finalDrive: 3.354, drivetrainEfficiency: 0.89,
+                torqueCurve: [
+                    { rpm: 800, torque: 190 }, { rpm: 1500, torque: 270 }, { rpm: 2500, torque: 330 },
+                    { rpm: 3600, torque: 355 }, { rpm: 4400, torque: 363 }, { rpm: 5200, torque: 360 },
+                    { rpm: 6200, torque: 330 }, { rpm: 7000, torque: 290 }, { rpm: 7500, torque: 0 }
+                ],
+                idleRpm: 850, redlineRpm: 7500, maxRpm: 7700, shiftUpRpm: 7200, shiftDownRpm: 2600,
+                cd: 0.36, frontalArea: 1.98, rollingResistance: 0.015, airDensity: 1.225,
+                handbrakeDecel: 4200, handbrakeGrip: 0.985, handbrakeDriftMult: 2.0,
+                isAWD: false
+            },
+            {
+                id: 'lantsetm', name: 'MITSUBISI LANTSET M (Lancer Evo X Varis)', color: 0xF5F5F5, cabinColor: 0x212121,
+                modelUrl: 'vehicle_-_mitsubishi_lancer_evolution_x_varis.glb',
+                stats: { speed: 80, accel: 92, handling: 93 },
+                bodyW: 1.810, bodyH: 1.480, bodyL: 4.505,
+                maxSpeedKmh: 260, mass: 1405, wheelRadius: 0.315,
+                gearRatios: [3.807, 2.260, 1.645, 1.235, 1.000, 0.832],
+                finalDrive: 4.111, drivetrainEfficiency: 0.88,
+                torqueCurve: [
+                    { rpm: 800, torque: 220 }, { rpm: 1500, torque: 330 }, { rpm: 2500, torque: 400 },
+                    { rpm: 3000, torque: 422 }, { rpm: 4000, torque: 422 }, { rpm: 5000, torque: 400 },
+                    { rpm: 6000, torque: 360 }, { rpm: 6800, torque: 310 }, { rpm: 7200, torque: 0 }
+                ],
+                idleRpm: 850, redlineRpm: 7000, maxRpm: 7300, shiftUpRpm: 6800, shiftDownRpm: 2600,
+                cd: 0.36, frontalArea: 2.02, rollingResistance: 0.016, airDensity: 1.225,
+                handbrakeDecel: 4300, handbrakeGrip: 0.990, handbrakeDriftMult: 1.9,
+                isAWD: true
+            },
+            {
+                id: 'sitivies', name: 'KUDILAK SITIVIES (Cadillac CTS-V)', color: 0x212121, cabinColor: 0x111111,
+                modelUrl: 'vehicle_-_cadillac_cts-v.glb',
+                stats: { speed: 94, accel: 90, handling: 72 },
+                bodyW: 1.885, bodyH: 1.445, bodyL: 4.995,
+                maxSpeedKmh: 296, mass: 1870, wheelRadius: 0.335,
+                gearRatios: [2.660, 1.780, 1.300, 1.000, 0.740, 0.500],
+                finalDrive: 3.360, drivetrainEfficiency: 0.90,
+                torqueCurve: [
+                    { rpm: 800, torque: 320 }, { rpm: 1500, torque: 520 }, { rpm: 2500, torque: 690 },
+                    { rpm: 3200, torque: 747 }, { rpm: 4000, torque: 740 }, { rpm: 4800, torque: 700 },
+                    { rpm: 5600, torque: 620 }, { rpm: 6200, torque: 540 }, { rpm: 6500, torque: 0 }
+                ],
+                idleRpm: 750, redlineRpm: 6300, maxRpm: 6600, shiftUpRpm: 6000, shiftDownRpm: 2200,
+                cd: 0.35, frontalArea: 2.18, rollingResistance: 0.015, airDensity: 1.225,
+                handbrakeDecel: 4000, handbrakeGrip: 0.985, handbrakeDriftMult: 1.8,
+                isAWD: false
+            },
+            {
+                id: 'korvet', name: 'KORVET TSE7 (Corvette C7 ZR1)', color: 0xFFD600, cabinColor: 0x263238,
+                modelUrl: 'vehicle_-_c7_corvette_zr1.glb',
+                stats: { speed: 100, accel: 98, handling: 88 },
+                bodyW: 1.930, bodyH: 1.250, bodyL: 4.660,
+                maxSpeedKmh: 346, mass: 1520, wheelRadius: 0.335,
+                gearRatios: [2.970, 2.070, 1.430, 1.000, 0.710, 0.480],
+                finalDrive: 3.420, drivetrainEfficiency: 0.92,
+                torqueCurve: [
+                    { rpm: 800, torque: 400 }, { rpm: 1500, torque: 680 }, { rpm: 2500, torque: 880 },
+                    { rpm: 3000, torque: 940 }, { rpm: 3500, torque: 969 }, { rpm: 4500, torque: 950 },
+                    { rpm: 5500, torque: 860 }, { rpm: 6200, torque: 780 }, { rpm: 6800, torque: 0 }
+                ],
+                idleRpm: 800, redlineRpm: 6800, maxRpm: 7200, shiftUpRpm: 6500, shiftDownRpm: 2400,
+                cd: 0.32, frontalArea: 1.92, rollingResistance: 0.014, airDensity: 1.225,
+                handbrakeDecel: 4200, handbrakeGrip: 0.990, handbrakeDriftMult: 1.8,
+                isAWD: false
+            },
+            {
+                id: 'ferurie884', name: 'FERURIE 884 (Ferrari 488 Liberty Walk)', color: 0xD50000, cabinColor: 0x1B1B1B,
+                modelUrl: 'vehicle_-_ferrari_488_liberty_walk.glb',
+                stats: { speed: 98, accel: 96, handling: 92 },
+                bodyW: 1.975, bodyH: 1.210, bodyL: 4.565,
+                maxSpeedKmh: 330, mass: 1470, wheelRadius: 0.330,
+                gearRatios: [2.917, 2.077, 1.615, 1.263, 1.000, 0.822],
+                finalDrive: 3.900, drivetrainEfficiency: 0.92,
+                torqueCurve: [
+                    { rpm: 800, torque: 380 }, { rpm: 1500, torque: 620 }, { rpm: 2000, torque: 730 },
+                    { rpm: 3000, torque: 760 }, { rpm: 4000, torque: 750 }, { rpm: 5000, torque: 730 },
+                    { rpm: 6000, torque: 700 }, { rpm: 6800, torque: 620 }, { rpm: 8000, torque: 0 }
+                ],
+                idleRpm: 900, redlineRpm: 8000, maxRpm: 8300, shiftUpRpm: 7700, shiftDownRpm: 2600,
+                cd: 0.33, frontalArea: 1.95, rollingResistance: 0.013, airDensity: 1.225,
+                handbrakeDecel: 4000, handbrakeGrip: 0.990, handbrakeDriftMult: 1.9,
+                isAWD: false
+            },
+            {
+                id: 'komar', name: 'CHEVY KOMAR (Chevrolet Camaro ZL1)', color: 0x1565C0, cabinColor: 0x0D2538,
+                modelUrl: 'vehicle_-_chevrolet_camaro.glb',
+                stats: { speed: 95, accel: 94, handling: 78 },
+                bodyW: 1.925, bodyH: 1.355, bodyL: 4.840,
+                maxSpeedKmh: 318, mass: 1830, wheelRadius: 0.335,
+                gearRatios: [2.660, 1.780, 1.300, 1.000, 0.740, 0.500],
+                finalDrive: 3.360, drivetrainEfficiency: 0.90,
+                torqueCurve: [
+                    { rpm: 800, torque: 350 }, { rpm: 1500, torque: 600 }, { rpm: 2500, torque: 830 },
+                    { rpm: 3500, torque: 881 }, { rpm: 4200, torque: 870 }, { rpm: 5000, torque: 820 },
+                    { rpm: 5800, torque: 720 }, { rpm: 6200, torque: 640 }, { rpm: 6500, torque: 0 }
+                ],
+                idleRpm: 750, redlineRpm: 6300, maxRpm: 6600, shiftUpRpm: 6000, shiftDownRpm: 2200,
+                cd: 0.36, frontalArea: 2.12, rollingResistance: 0.015, airDensity: 1.225,
                 handbrakeDecel: 4000, handbrakeGrip: 0.985, handbrakeDriftMult: 1.8,
                 isAWD: false
             }
@@ -1238,7 +1511,7 @@
         const npcs = [];
         const NPC_COUNT = 25;
         const NPC_COLORS = [0x9E9E9E, 0x607D8B, 0x795548, 0x455A64, 0x8D6E63];
-        const npcDef = { color: 0x888888, cabinColor: 0x111111, bodyW: 2.2, bodyH: 0.6, bodyL: 4.5, cabinH: 0.55, cabinL: 2.1 };
+        const npcDef = { color: 0x888888, cabinColor: 0x111111, bodyW: 1.610, bodyH: 0.6, bodyL: 4.360, cabinH: 0.55, cabinL: 2.1, modelUrl: 'vehicle_-_renault_12.glb' };
         const DIRS = [
             { dx: 1, dz: 0, angle: Math.PI / 2 }, { dx: 0, dz: 1, angle: 0 },
             { dx: -1, dz: 0, angle: -Math.PI / 2 }, { dx: 0, dz: -1, angle: Math.PI }
@@ -1379,7 +1652,6 @@
                 raceState.nitro > 0 && raceState.nitroActive <= 0) {
                 raceState.nitro--;
                 raceState.nitroActive = 2.5;
-                showRaceMsg('НИТРО!', 1);
             }
             if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
         });
@@ -1938,7 +2210,7 @@
         const raceBots = [];
         async function buildRaceBots() {
             // база — текущая машина игрока; скорости ботов масштабируются под неё
-            const base = carDef || CAR_DEFS.find(c => c.id === 'super');
+            const base = carDef || CAR_DEFS.find(c => c.id === 'supra');
             const botDefs = [
                 { name: 'БОТ-1', color: 0xFF9800, cabinColor: 0xE65100, mult: 0.78 },
                 { name: 'БОТ-2', color: 0x9C27B0, cabinColor: 0x4A148C, mult: 0.71 },
@@ -1994,7 +2266,7 @@
                     b.speed *= (1 - Math.min(dt * 2, 1));
                 } else if (b.wp === wps.length - 1 && dist < 10) {
                     b.finished = true; b.finishTime = elapsed;
-                    showRaceMsg(b.name + ' финишировал: ' + elapsed.toFixed(1) + ' c', 2.5);
+                    raceCpEl.textContent = b.name + ' финишировал: ' + elapsed.toFixed(1) + ' c';
                 } else {
                     if (dist < 12 && b.wp < wps.length - 1) b.wp++;
                     const targetAngle = Math.atan2(dx, dz);
@@ -2029,7 +2301,9 @@
         }
 
         const raceNitroEl = document.getElementById('race-nitro');
+        let nitroFlashUntil = 0; // компактная вспышка «+НИТРО» вместо полноэкранного сообщения
         function updateNitroHud() {
+            if (performance.now() < nitroFlashUntil) { raceNitroEl.textContent = '+НИТРО! Близкий проезд'; return; }
             const n = raceState.nitro;
             raceNitroEl.textContent = (n > 0 || raceState.nitroActive > 0)
                 ? 'НИТРО ' + '● '.repeat(n) + '○ '.repeat(3 - n) + (raceState.nitroActive > 0 ? ' АКТИВНО!' : '')
@@ -2078,7 +2352,6 @@
             raceTimeEl.style.color = '#FFEB3B';
             raceCpEl.textContent = 'Отметка 0 / ' + (raceGates.length - 1);
             updateNitroHud();
-            showRaceMsg('ГОНКА! Карта: ' + map.name, 2);
         }
 
         function startDriftRace() {
@@ -2155,13 +2428,13 @@
                 const lost = raceBots.some(b => b.finished && b.finishTime !== null && b.finishTime < t);
                 if (lost) {
                     raceLockUntil = Date.now() + 60000; // не первый — гонка закрыта на минуту
-                    showRaceMsg('ФИНИШ! Время: ' + t.toFixed(1) + ' c — ВЫ НЕ ПЕРВЫЙ. Гонка закрыта на минуту' + dailyNote, 4);
+                    raceCpEl.textContent = 'ФИНИШ! ' + t.toFixed(1) + ' c — ВЫ НЕ ПЕРВЫЙ, гонка закрыта на минуту' + dailyNote;
                 } else {
-                    showRaceMsg('ФИНИШ! Время: ' + t.toFixed(1) + ' c — ПОБЕДА!' + dailyNote, 4);
+                    raceCpEl.textContent = 'ФИНИШ! ' + t.toFixed(1) + ' c — ПОБЕДА!' + dailyNote;
                 }
             } else {
                 raceLockUntil = Date.now() + 60000; // не доехал до финиша — тоже не первый
-                showRaceMsg('ВРЕМЯ ВЫШЛО! Гонка закрыта на минуту', 4);
+                raceCpEl.textContent = 'ВРЕМЯ ВЫШЛО! Гонка закрыта на минуту';
             }
         }
         
@@ -2172,10 +2445,9 @@
                 raceState.countdown -= dt;
                 if (raceState.countdown <= 0) {
                     raceState.phase = 'run';
-                    showRaceMsg('ПОЕХАЛИ!', 1.2);
+                    raceTimeEl.textContent = raceState.timeLeft.toFixed(1);
                 } else {
-                    raceMsgEl.textContent = Math.ceil(raceState.countdown);
-                    raceMsgEl.classList.add('active');
+                    raceTimeEl.textContent = Math.ceil(raceState.countdown); // компактный отсчёт в блоке гонки
                 }
                 return;
             }
@@ -2213,7 +2485,6 @@
                 if (raceState.cp >= raceGates.length) { finishRace(true); return; }
                 updateGateVisuals();
                 raceCpEl.textContent = 'Отметка ' + raceState.cp + ' / ' + (raceGates.length - 1);
-                showRaceMsg(gate.finish ? 'ФИНИШ!' : 'Отметка ' + raceState.cp + ' / ' + (raceGates.length - 1), 1.2);
             }
             // near-miss: близкий проезд мимо NPC на скорости > 150 км/ч даёт заряд нитро
             const kmh = Math.sqrt(carState.velocityX ** 2 + carState.velocityZ ** 2) * 3.6;
@@ -2225,7 +2496,7 @@
                     npc._nmArmed = false;
                     if (raceState.nitro < 3) {
                         raceState.nitro++;
-                        showRaceMsg('+НИТРО! Близкий проезд', 1.2);
+                        nitroFlashUntil = performance.now() + 1200; // компактная вспышка в блоке гонки
                     }
                 }
             }
