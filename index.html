@@ -1527,14 +1527,29 @@
             return car;
         }
         
+        // один общий WebGL-рендерер на все превью: каждый новый WebGLRenderer
+        // занимает контекст, браузер держит ~16 контекстов на страницу —
+        // при большом гараже терялся контекст ОСНОВНОГО рендера и карта
+        // переставала отображаться (белый экран без ошибок в консоли)
+        let previewRenderer = null;
         async function createCarPreview(def) {
             const ps = new THREE.Scene(); ps.background = new THREE.Color(0x0a0a14);
             const pc = new THREE.PerspectiveCamera(40, 1, 0.1, 100); pc.position.set(5, 3, 6); pc.lookAt(0, 0.8, 0);
             ps.add(new THREE.AmbientLight(0xffffff, 0.7));
             const pDir = new THREE.DirectionalLight(0xffffff, 1.5); pDir.position.set(5, 10, 5); ps.add(pDir);
             const model = await buildCarModel(def); ps.add(model);
-            const pr = new THREE.WebGLRenderer({ antialias: true }); pr.setSize(160, 160); pr.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
-            pr.render(ps, pc); return pr.domElement;
+            if (!previewRenderer) {
+                previewRenderer = new THREE.WebGLRenderer({ antialias: true });
+                previewRenderer.setSize(160, 160);
+                previewRenderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+            }
+            previewRenderer.render(ps, pc);
+            // кадр копируется в 2D-канвас — превью больше не нужно жить в WebGL
+            const out = document.createElement('canvas');
+            out.width = 160; out.height = 160;
+            out.style.width = '160px'; out.style.height = '160px';
+            out.getContext('2d').drawImage(previewRenderer.domElement, 0, 0, 160, 160);
+            return out;
         }
         
         const garageEl = document.getElementById('garage'), carListEl = document.getElementById('car-list');
