@@ -1258,7 +1258,8 @@
                 idleRpm: 800, redlineRpm: 6800, maxRpm: 7200, shiftUpRpm: 6500, shiftDownRpm: 2400,
                 cd: 0.32, frontalArea: 1.92, rollingResistance: 0.014, airDensity: 1.225,
                 handbrakeDecel: 4200, handbrakeGrip: 0.990, handbrakeDriftMult: 1.8,
-                isAWD: false
+                isAWD: false,
+                botSpeedMult: 0.85
             },
             {
                 id: 'ferurie884', name: 'FERURIE 884 (Ferrari 488 Liberty Walk)', color: 0xD50000, cabinColor: 0x1B1B1B,
@@ -1276,7 +1277,8 @@
                 idleRpm: 900, redlineRpm: 8000, maxRpm: 8300, shiftUpRpm: 7700, shiftDownRpm: 2600,
                 cd: 0.33, frontalArea: 1.95, rollingResistance: 0.013, airDensity: 1.225,
                 handbrakeDecel: 4000, handbrakeGrip: 0.990, handbrakeDriftMult: 1.9,
-                isAWD: false
+                isAWD: false,
+                botSpeedMult: 0.85
             },
             {
                 id: 'komar', name: 'CHEVY KOMAR (Chevrolet Camaro ZL1)', color: 0x1565C0, cabinColor: 0x0D2538,
@@ -1295,6 +1297,151 @@
                 cd: 0.36, frontalArea: 2.12, rollingResistance: 0.015, airDensity: 1.225,
                 handbrakeDecel: 4000, handbrakeGrip: 0.985, handbrakeDriftMult: 1.8,
                 isAWD: false
+            },
+            {
+                id: 'porsh999', name: 'PORSH 999 (Porsche 911 Turbo RWB Hoonigan)', color: 0x4FC3F7, cabinColor: 0x0D2538,
+                modelUrl: 'vehicle_-_porsche_911_turbo_rwb_hoonigan_965.glb',
+                stats: { speed: 88, accel: 86, handling: 94 },
+                bodyW: 1.780, bodyH: 1.320, bodyL: 4.290,
+                maxSpeedKmh: 290, mass: 1300, wheelRadius: 0.320,
+                gearRatios: [3.500, 2.060, 1.400, 1.000, 0.800],
+                finalDrive: 3.875, drivetrainEfficiency: 0.90,
+                torqueCurve: [
+                    { rpm: 800, torque: 200 }, { rpm: 1500, torque: 320 }, { rpm: 2500, torque: 400 },
+                    { rpm: 3500, torque: 432 }, { rpm: 4000, torque: 432 }, { rpm: 4800, torque: 410 },
+                    { rpm: 5600, torque: 360 }, { rpm: 6000, torque: 320 }, { rpm: 6200, torque: 0 }
+                ],
+                idleRpm: 900, redlineRpm: 6200, maxRpm: 6500, shiftUpRpm: 6000, shiftDownRpm: 2400,
+                cd: 0.34, frontalArea: 1.90, rollingResistance: 0.015, airDensity: 1.225,
+                handbrakeDecel: 4000, handbrakeGrip: 0.985, handbrakeDriftMult: 2.0,
+                isAWD: false
+            },
+            {
+                id: 'giti', name: 'FORT GITI (Ford GT)', color: 0x1976D2, cabinColor: 0xECEFF1,
+                modelUrl: 'vehicle_-_ford_gt.glb',
+                stats: { speed: 99, accel: 95, handling: 91 },
+                bodyW: 1.990, bodyH: 1.110, bodyL: 4.760,
+                maxSpeedKmh: 348, mass: 1385, wheelRadius: 0.330,
+                gearRatios: [3.310, 2.040, 1.500, 1.160, 0.900, 0.700],
+                finalDrive: 3.500, drivetrainEfficiency: 0.92,
+                torqueCurve: [
+                    { rpm: 800, torque: 360 }, { rpm: 1500, torque: 600 }, { rpm: 2000, torque: 720 },
+                    { rpm: 3000, torque: 746 }, { rpm: 4000, torque: 746 }, { rpm: 5000, torque: 700 },
+                    { rpm: 6000, torque: 640 }, { rpm: 6500, torque: 580 }, { rpm: 7000, torque: 0 }
+                ],
+                idleRpm: 850, redlineRpm: 7000, maxRpm: 7200, shiftUpRpm: 6700, shiftDownRpm: 2500,
+                cd: 0.31, frontalArea: 1.88, rollingResistance: 0.013, airDensity: 1.225,
+                handbrakeDecel: 4000, handbrakeGrip: 0.990, handbrakeDriftMult: 1.8,
+                isAWD: false,
+                botSpeedMult: 0.85
+            },
+            {
+                id: 'vaiper', name: 'DODJE VAIPER (Dodge Viper)', color: 0xC62828, cabinColor: 0x262626,
+                modelUrl: 'vehicle_-_dodge_viper.glb',
+                stats: { speed: 96, accel: 93, handling: 75 },
+                bodyW: 1.940, bodyH: 1.210, bodyL: 4.470,
+                maxSpeedKmh: 330, mass: 1495, wheelRadius: 0.335,
+                gearRatios: [2.660, 1.780, 1.300, 1.000, 0.740, 0.500],
+                finalDrive: 3.550, drivetrainEfficiency: 0.91,
+                torqueCurve: [
+                    { rpm: 800, torque: 420 }, { rpm: 1500, torque: 620 }, { rpm: 2500, torque: 750 },
+                    { rpm: 3700, torque: 813 }, { rpm: 4500, torque: 800 }, { rpm: 5000, torque: 760 },
+                    { rpm: 5800, torque: 680 }, { rpm: 6000, torque: 620 }, { rpm: 6200, torque: 0 }
+                ],
+                idleRpm: 750, redlineRpm: 6200, maxRpm: 6500, shiftUpRpm: 5900, shiftDownRpm: 2200,
+                cd: 0.38, frontalArea: 2.00, rollingResistance: 0.016, airDensity: 1.225,
+                handbrakeDecel: 4200, handbrakeGrip: 0.985, handbrakeDriftMult: 2.0,
+                isAWD: false
+            },
+            {
+                id: 'beemwa3', name: 'BEEMWA 3 (BMW M3 E36 Horizon Edition)', color: 0x7B1FA2, cabinColor: 0x263238,
+                modelUrl: 'vehicle_-_bmw_m3_e36_horizon_edition_1997.glb',
+                stats: { speed: 72, accel: 78, handling: 90 },
+                bodyW: 1.780, bodyH: 1.370, bodyL: 4.430,
+                maxSpeedKmh: 270, mass: 1435, wheelRadius: 0.310,
+                gearRatios: [4.200, 2.510, 1.880, 1.370, 1.120, 0.900],
+                finalDrive: 3.150, drivetrainEfficiency: 0.89,
+                torqueCurve: [
+                    { rpm: 800, torque: 180 }, { rpm: 2000, torque: 280 }, { rpm: 3500, torque: 330 },
+                    { rpm: 4500, torque: 350 }, { rpm: 5600, torque: 340 }, { rpm: 6400, torque: 310 },
+                    { rpm: 7000, torque: 280 }, { rpm: 7400, torque: 240 }, { rpm: 7600, torque: 0 }
+                ],
+                idleRpm: 900, redlineRpm: 7400, maxRpm: 7800, shiftUpRpm: 7000, shiftDownRpm: 2800,
+                cd: 0.34, frontalArea: 1.94, rollingResistance: 0.015, airDensity: 1.225,
+                handbrakeDecel: 4200, handbrakeGrip: 0.985, handbrakeDriftMult: 2.0,
+                isAWD: false
+            },
+            {
+                id: 'beemwa4f', name: 'BEEMWA 4FLASH (BMW Z4 G29 Widebody)', color: 0x00BFA5, cabinColor: 0x1B1B1B,
+                modelUrl: 'vehicle_-_bmw_z4_g29_widebody.glb',
+                stats: { speed: 76, accel: 80, handling: 86 },
+                bodyW: 1.920, bodyH: 1.300, bodyL: 4.320,
+                maxSpeedKmh: 250, mass: 1540, wheelRadius: 0.320,
+                gearRatios: [5.000, 3.200, 2.140, 1.720, 1.310, 1.000, 0.820],
+                finalDrive: 3.460, drivetrainEfficiency: 0.90,
+                torqueCurve: [
+                    { rpm: 800, torque: 240 }, { rpm: 1500, torque: 420 }, { rpm: 2500, torque: 490 },
+                    { rpm: 3000, torque: 500 }, { rpm: 4000, torque: 500 }, { rpm: 5000, torque: 480 },
+                    { rpm: 5500, torque: 440 }, { rpm: 6200, torque: 380 }, { rpm: 6800, torque: 0 }
+                ],
+                idleRpm: 800, redlineRpm: 6800, maxRpm: 7000, shiftUpRpm: 6500, shiftDownRpm: 2400,
+                cd: 0.35, frontalArea: 1.96, rollingResistance: 0.015, airDensity: 1.225,
+                handbrakeDecel: 4000, handbrakeGrip: 0.985, handbrakeDriftMult: 1.9,
+                isAWD: false
+            },
+            {
+                id: 'rigal', name: 'BYOUIK RIGAL (Buick Regal GNX 1987)', color: 0x111111, cabinColor: 0x333333,
+                modelUrl: 'vehicle_-_buick_regal_gnx_1987.glb',
+                stats: { speed: 58, accel: 88, handling: 55 },
+                bodyW: 1.850, bodyH: 1.360, bodyL: 4.890,
+                maxSpeedKmh: 200, mass: 1590, wheelRadius: 0.330,
+                gearRatios: [2.920, 1.620, 1.000, 0.700],
+                finalDrive: 3.420, drivetrainEfficiency: 0.88,
+                torqueCurve: [
+                    { rpm: 800, torque: 260 }, { rpm: 1500, torque: 380 }, { rpm: 2400, torque: 447 },
+                    { rpm: 3000, torque: 440 }, { rpm: 3600, torque: 410 }, { rpm: 4400, torque: 370 },
+                    { rpm: 5000, torque: 320 }, { rpm: 5600, torque: 270 }, { rpm: 5800, torque: 0 }
+                ],
+                idleRpm: 750, redlineRpm: 5600, maxRpm: 5900, shiftUpRpm: 5300, shiftDownRpm: 1800,
+                cd: 0.42, frontalArea: 2.10, rollingResistance: 0.017, airDensity: 1.225,
+                handbrakeDecel: 4000, handbrakeGrip: 0.980, handbrakeDriftMult: 2.1,
+                isAWD: false
+            },
+            {
+                id: 'neasun810x', name: 'NEASUN 810X (Nissan 180SX S13)', color: 0xE65100, cabinColor: 0x1B1B1B,
+                modelUrl: 'vehicle_-_nissan_180sx_s13_1992.glb',
+                stats: { speed: 55, accel: 72, handling: 92 },
+                bodyW: 1.690, bodyH: 1.290, bodyL: 4.520,
+                maxSpeedKmh: 180, mass: 1160, wheelRadius: 0.300,
+                gearRatios: [3.321, 1.902, 1.309, 1.000, 0.802],
+                finalDrive: 4.083, drivetrainEfficiency: 0.89,
+                torqueCurve: [
+                    { rpm: 800, torque: 140 }, { rpm: 2000, torque: 210 }, { rpm: 3000, torque: 255 },
+                    { rpm: 4000, torque: 275 }, { rpm: 4800, torque: 265 }, { rpm: 5600, torque: 240 },
+                    { rpm: 6400, torque: 210 }, { rpm: 7000, torque: 180 }, { rpm: 7200, torque: 0 }
+                ],
+                idleRpm: 850, redlineRpm: 7000, maxRpm: 7300, shiftUpRpm: 6800, shiftDownRpm: 2600,
+                cd: 0.33, frontalArea: 1.86, rollingResistance: 0.015, airDensity: 1.225,
+                handbrakeDecel: 4400, handbrakeGrip: 0.985, handbrakeDriftMult: 2.3,
+                isAWD: false
+            },
+            {
+                id: 'djmc1', name: 'DJMC 1 (GMC Syclone)', color: 0x263238, cabinColor: 0x111111,
+                modelUrl: 'vehicle_-_gmc_syclone.glb',
+                stats: { speed: 60, accel: 90, handling: 62 },
+                bodyW: 1.960, bodyH: 1.580, bodyL: 4.570,
+                maxSpeedKmh: 200, mass: 1700, wheelRadius: 0.340,
+                gearRatios: [2.920, 1.570, 1.000, 0.700],
+                finalDrive: 3.420, drivetrainEfficiency: 0.87,
+                torqueCurve: [
+                    { rpm: 800, torque: 300 }, { rpm: 1500, torque: 430 }, { rpm: 2400, torque: 500 },
+                    { rpm: 3600, torque: 542 }, { rpm: 4000, torque: 530 }, { rpm: 4400, torque: 470 },
+                    { rpm: 5000, torque: 400 }, { rpm: 5600, torque: 330 }, { rpm: 5800, torque: 0 }
+                ],
+                idleRpm: 750, redlineRpm: 5600, maxRpm: 5900, shiftUpRpm: 5300, shiftDownRpm: 1800,
+                cd: 0.45, frontalArea: 2.60, rollingResistance: 0.018, airDensity: 1.225,
+                handbrakeDecel: 3800, handbrakeGrip: 0.980, handbrakeDriftMult: 1.9,
+                isAWD: true
             }
         ];
         
@@ -2219,7 +2366,10 @@
             // пересоздаём модели под выбранную игроком машину
             raceBots.forEach(b => scene.remove(b.model));
             raceBots.length = 0;
-            const maxMs = (carState.maxSpeedKmh || 250) / 3.6;
+            // для слишком быстрых машин (Corvette, Ferrari) боты замедляются,
+            // чтобы заезд оставался конкурентным
+            const botSpeedMult = base.botSpeedMult || 1;
+            const maxMs = (carState.maxSpeedKmh || 250) / 3.6 * botSpeedMult;
             for (const bd of botDefs) {
                 const model = await buildCarModel({ ...base, color: bd.color, cabinColor: bd.cabinColor });
                 if (model.userData.isGLB) {
