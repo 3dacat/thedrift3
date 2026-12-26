@@ -187,7 +187,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
     <span class="keyhint">[ESC]</span>
   </div>
   <div class="gcount">
-    <div class="panel" style="font-size:15px"><span class="chip win">🚗</span><span class="val win" id="gCount">1/19</span></div>
+    <div class="panel" style="font-size:15px"><span class="chip win">🚗</span><span class="val win" id="gCount">1/24</span></div>
     <span class="keyhint">[A,D / ←,→] — ЛИСТАТЬ</span>
   </div>
 </div>
@@ -245,7 +245,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <div class="statline"><span>ОЧКИ ПОБЕДЫ</span><b id="stWins">0</b></div>
   <div class="statline"><span>ЗАЕЗДОВ</span><b id="stRaces">0</b></div>
   <div class="statline"><span>ВСЕГО ЗАРАБОТАНО</span><b id="stEarn">0 $</b></div>
-  <div class="statline"><span>МАШИН В ГАРАЖЕ</span><b id="stCars">1/19</b></div>
+  <div class="statline"><span>МАШИН В ГАРАЖЕ</span><b id="stCars">1/24</b></div>
   <div class="statline"><span>РЕКОРД СЕРИИ ДНЕЙ</span><b id="stStreak">0</b></div>
 </div></div>
 
@@ -938,7 +938,7 @@ poleInst.instanceMatrix.needsUpdate=true;lampInst.instanceMatrix.needsUpdate=tru
 scene.add(poleInst);scene.add(lampInst);
 }
 
-/* ═════════ МАШИНЫ (19) ═════════ */
+/* ═════════ МАШИНЫ (24) ═════════ */
 const CAR_DEFS=[
 {id:'supra',name:'TANTOYA STUPA (Supra A80)',color:0xFF1744,cabinColor:0xD50000,modelUrl:'tantoya-stupa.glb',stats:{speed:85,accel:75,handling:60},bodyW:1.810,bodyH:1.270,bodyL:4.520,maxSpeedKmh:250,mass:1570,wheelRadius:0.315,gearRatios:[3.827,2.360,1.685,1.312,1.000,0.793],finalDrive:3.133,drivetrainEfficiency:0.90,torqueCurve:[{rpm:800,torque:180},{rpm:1500,torque:280},{rpm:2500,torque:380},{rpm:3600,torque:440},{rpm:4800,torque:430},{rpm:5600,torque:380},{rpm:6500,torque:310},{rpm:7000,torque:250},{rpm:7200,torque:0}],idleRpm:800,redlineRpm:7000,maxRpm:7200,shiftUpRpm:6500,shiftDownRpm:2500,cd:0.32,frontalArea:1.95,rollingResistance:0.015,airDensity:1.225,handbrakeDecel:4000,handbrakeGrip:0.985,handbrakeDriftMult:1.8,isAWD:false},
 {id:'neasun',name:'NEASUN SLIDE (Skyline R34 GT-R)',color:0x1565C0,cabinColor:0x0D47A1,modelUrl:'neasun-slide.glb',stats:{speed:82,accel:88,handling:85},bodyW:1.785,bodyH:1.360,bodyL:4.600,maxSpeedKmh:250,mass:1560,wheelRadius:0.320,gearRatios:[3.827,2.360,1.685,1.312,1.000,0.793],finalDrive:3.545,drivetrainEfficiency:0.88,torqueCurve:[{rpm:800,torque:200},{rpm:1500,torque:300},{rpm:2500,torque:380},{rpm:3500,torque:400},{rpm:4500,torque:390},{rpm:5500,torque:350},{rpm:6500,torque:300},{rpm:7000,torque:250},{rpm:7600,torque:0}],idleRpm:850,redlineRpm:7600,maxRpm:7800,shiftUpRpm:7000,shiftDownRpm:2800,cd:0.34,frontalArea:1.98,rollingResistance:0.015,airDensity:1.225,handbrakeDecel:4500,handbrakeGrip:0.990,handbrakeDriftMult:1.9,isAWD:true},
@@ -959,7 +959,12 @@ const CAR_DEFS=[
 {id:'hunda20',name:'HUNDA 20-00X (Honda S2000 CR)',color:0xFFEB3B,cabinColor:0x111111,modelUrl:'vehicle_-_honda_s2000_cr_2009.glb',stats:{speed:68,accel:76,handling:96},bodyW:1.750,bodyH:1.260,bodyL:4.120,maxSpeedKmh:240,mass:1270,wheelRadius:0.305,gearRatios:[3.133,2.045,1.481,1.161,0.970,0.818],finalDrive:4.100,drivetrainEfficiency:0.89,torqueCurve:[{rpm:800,torque:150},{rpm:2000,torque:190},{rpm:3500,torque:220},{rpm:5000,torque:230},{rpm:6500,torque:225},{rpm:7500,torque:210},{rpm:8200,torque:190},{rpm:8800,torque:160},{rpm:9000,torque:0}],idleRpm:950,redlineRpm:8800,maxRpm:9000,shiftUpRpm:8500,shiftDownRpm:3000,cd:0.33,frontalArea:1.80,rollingResistance:0.014,airDensity:1.225,handbrakeDecel:4100,handbrakeGrip:0.982,handbrakeDriftMult:2.2,isAWD:false},
 {id:'hendikoup',name:'HENDI KOUP (Hyundai Genesis Coupe 3.8)',color:0x9E9E9E,cabinColor:0x212121,modelUrl:'vehicle_-_hyundai_genesis_coupe_3.8.glb',stats:{speed:74,accel:80,handling:82},bodyW:1.865,bodyH:1.380,bodyL:4.630,maxSpeedKmh:260,mass:1540,wheelRadius:0.320,gearRatios:[3.795,2.324,1.624,1.281,1.000,0.794],finalDrive:3.727,drivetrainEfficiency:0.88,torqueCurve:[{rpm:800,torque:240},{rpm:1500,torque:310},{rpm:2500,torque:370},{rpm:3500,torque:400},{rpm:4500,torque:395},{rpm:5500,torque:370},{rpm:6000,torque:340},{rpm:6500,torque:300},{rpm:6800,torque:0}],idleRpm:800,redlineRpm:6600,maxRpm:6800,shiftUpRpm:6400,shiftDownRpm:2400,cd:0.34,frontalArea:1.95,rollingResistance:0.015,airDensity:1.225,handbrakeDecel:4000,handbrakeGrip:0.984,handbrakeDriftMult:2.0,isAWD:false},
 {id:'beemwa40',name:'BEEMWA 40DASH (BMW M4 GTS)',color:0xFF9800,cabinColor:0x111111,modelUrl:'vehicle_-_bmw_m4_gts_2015.glb',stats:{speed:86,accel:91,handling:90},bodyW:1.870,bodyH:1.360,bodyL:4.670,maxSpeedKmh:305,mass:1510,wheelRadius:0.325,gearRatios:[4.110,2.320,1.540,1.180,1.000,0.850],finalDrive:3.460,drivetrainEfficiency:0.91,torqueCurve:[{rpm:800,torque:300},{rpm:1500,torque:450},{rpm:2500,torque:550},{rpm:3500,torque:600},{rpm:4500,torque:590},{rpm:5500,torque:550},{rpm:6200,torque:480},{rpm:7000,torque:400},{rpm:7300,torque:0}],idleRpm:850,redlineRpm:7100,maxRpm:7300,shiftUpRpm:6900,shiftDownRpm:2600,cd:0.33,frontalArea:1.92,rollingResistance:0.014,airDensity:1.225,handbrakeDecel:4300,handbrakeGrip:0.988,handbrakeDriftMult:1.9,isAWD:false},
-{id:'korvetc8',name:'KORVET TSE8 (Corvette C8 Stingray)',color:0x212121,cabinColor:0x111111,modelUrl:'vehicle_-_chrevolet_corvette_c8_stingray.glb',stats:{speed:102,accel:99,handling:93},bodyW:1.935,bodyH:1.220,bodyL:4.630,maxSpeedKmh:355,mass:1530,wheelRadius:0.335,gearRatios:[2.970,2.070,1.430,1.000,0.710,0.480],finalDrive:3.420,drivetrainEfficiency:0.93,torqueCurve:[{rpm:800,torque:420},{rpm:1500,torque:700},{rpm:2500,torque:900},{rpm:3000,torque:960},{rpm:3500,torque:980},{rpm:4500,torque:970},{rpm:5500,torque:880},{rpm:6200,torque:800},{rpm:6800,torque:0}],idleRpm:800,redlineRpm:6800,maxRpm:7200,shiftUpRpm:6500,shiftDownRpm:2400,cd:0.31,frontalArea:1.90,rollingResistance:0.013,airDensity:1.225,handbrakeDecel:4300,handbrakeGrip:0.992,handbrakeDriftMult:1.8,isAWD:false,botSpeedMult:0.85}
+{id:'korvetc8',name:'KORVET TSE8 (Corvette C8 Stingray)',color:0x212121,cabinColor:0x111111,modelUrl:'vehicle_-_chrevolet_corvette_c8_stingray.glb',stats:{speed:102,accel:99,handling:93},bodyW:1.935,bodyH:1.220,bodyL:4.630,maxSpeedKmh:355,mass:1530,wheelRadius:0.335,gearRatios:[2.970,2.070,1.430,1.000,0.710,0.480],finalDrive:3.420,drivetrainEfficiency:0.93,torqueCurve:[{rpm:800,torque:420},{rpm:1500,torque:700},{rpm:2500,torque:900},{rpm:3000,torque:960},{rpm:3500,torque:980},{rpm:4500,torque:970},{rpm:5500,torque:880},{rpm:6200,torque:800},{rpm:6800,torque:0}],idleRpm:800,redlineRpm:6800,maxRpm:7200,shiftUpRpm:6500,shiftDownRpm:2400,cd:0.31,frontalArea:1.90,rollingResistance:0.013,airDensity:1.225,handbrakeDecel:4300,handbrakeGrip:0.992,handbrakeDriftMult:1.8,isAWD:false,botSpeedMult:0.85},
+{id:'dustun',name:'NEASUN DUSTUN SUNNI (Datsun Sunny B20)',color:0xF5F5DC,cabinColor:0x3E2723,modelUrl:'vehicle_-_nissan_datsun_sunny_truck_b20.glb',stats:{speed:42,accel:48,handling:70},bodyW:1.580,bodyH:1.380,bodyL:3.950,maxSpeedKmh:140,mass:920,wheelRadius:0.290,gearRatios:[3.650,2.180,1.450,1.000],finalDrive:4.110,drivetrainEfficiency:0.85,torqueCurve:[{rpm:800,torque:95},{rpm:1500,torque:125},{rpm:2500,torque:140},{rpm:3500,torque:135},{rpm:4500,torque:120},{rpm:5500,torque:100},{rpm:6000,torque:80},{rpm:6500,torque:0}],idleRpm:850,redlineRpm:6200,maxRpm:6500,shiftUpRpm:5800,shiftDownRpm:2000,cd:0.42,frontalArea:1.75,rollingResistance:0.018,airDensity:1.225,handbrakeDecel:3500,handbrakeGrip:0.970,handbrakeDriftMult:2.4,isAWD:false},
+{id:'soser',name:'TANTOYA SOSER 2RBO (Soarer JZ30)',color:0x4A148C,cabinColor:0x1A1A2E,modelUrl:'vehicle_-_toyota_soarer_jz30_2.5gt_twin_turbo.glb',stats:{speed:76,accel:80,handling:78},bodyW:1.820,bodyH:1.340,bodyL:4.720,maxSpeedKmh:255,mass:1580,wheelRadius:0.315,gearRatios:[3.500,2.150,1.500,1.100,0.850],finalDrive:3.600,drivetrainEfficiency:0.88,torqueCurve:[{rpm:800,torque:220},{rpm:1500,torque:310},{rpm:2500,torque:380},{rpm:3500,torque:400},{rpm:4500,torque:390},{rpm:5500,torque:360},{rpm:6200,torque:320},{rpm:6800,torque:280},{rpm:7000,torque:0}],idleRpm:800,redlineRpm:6800,maxRpm:7000,shiftUpRpm:6500,shiftDownRpm:2400,cd:0.35,frontalArea:1.95,rollingResistance:0.015,airDensity:1.225,handbrakeDecel:4000,handbrakeGrip:0.982,handbrakeDriftMult:2.0,isAWD:false},
+{id:'vrangler',name:'GIP VRANGLER (Jeep Rubicon)',color:0x2E7D32,cabinColor:0x1B1B1B,modelUrl:'vehicle_-_jeep_rubicon.glb',stats:{speed:52,accel:65,handling:58},bodyW:1.920,bodyH:1.780,bodyL:4.450,maxSpeedKmh:175,mass:2050,wheelRadius:0.375,gearRatios:[3.800,2.200,1.500,1.100,0.850],finalDrive:4.100,drivetrainEfficiency:0.85,torqueCurve:[{rpm:800,torque:320},{rpm:1500,torque:450},{rpm:2500,torque:520},{rpm:3500,torque:500},{rpm:4500,torque:460},{rpm:5500,torque:400},{rpm:6000,torque:350},{rpm:6500,torque:0}],idleRpm:750,redlineRpm:6200,maxRpm:6500,shiftUpRpm:5800,shiftDownRpm:2000,cd:0.48,frontalArea:2.40,rollingResistance:0.022,airDensity:1.225,handbrakeDecel:3800,handbrakeGrip:0.975,handbrakeDriftMult:1.6,isAWD:true},
+{id:'rex7',name:'MUZDAH REX7 (Mazda RX-7 Toretto)',color:0x111111,cabinColor:0x0D0D0D,modelUrl:'vehicle_-_mazda_rx7_dominic_toretto.glb',stats:{speed:88,accel:90,handling:92},bodyW:1.780,bodyH:1.280,bodyL:4.320,maxSpeedKmh:280,mass:1350,wheelRadius:0.310,gearRatios:[3.700,2.250,1.550,1.150,0.900],finalDrive:3.800,drivetrainEfficiency:0.90,torqueCurve:[{rpm:800,torque:180},{rpm:2000,torque:280},{rpm:3500,torque:350},{rpm:5000,torque:370},{rpm:6500,torque:360},{rpm:7500,torque:330},{rpm:8500,torque:290},{rpm:9000,torque:0}],idleRpm:900,redlineRpm:8800,maxRpm:9000,shiftUpRpm:8500,shiftDownRpm:3000,cd:0.33,frontalArea:1.85,rollingResistance:0.014,airDensity:1.225,handbrakeDecel:4200,handbrakeGrip:0.986,handbrakeDriftMult:2.1,isAWD:false},
+{id:'nosok',name:'HUNDA NOSOK (Honda NSX Liberty Walk)',color:0xFF6F00,cabinColor:0x111111,modelUrl:'vehicle_-_honda_nsx_liberty_walk.glb',stats:{speed:97,accel:95,handling:95},bodyW:1.920,bodyH:1.200,bodyL:4.500,maxSpeedKmh:335,mass:1420,wheelRadius:0.325,gearRatios:[3.200,2.100,1.500,1.150,0.900,0.720],finalDrive:3.700,drivetrainEfficiency:0.92,torqueCurve:[{rpm:800,torque:350},{rpm:1500,torque:550},{rpm:2500,torque:680},{rpm:3500,torque:720},{rpm:4500,torque:710},{rpm:5500,torque:680},{rpm:6500,torque:620},{rpm:7500,torque:550},{rpm:8200,torque:0}],idleRpm:900,redlineRpm:8000,maxRpm:8200,shiftUpRpm:7800,shiftDownRpm:2800,cd:0.32,frontalArea:1.90,rollingResistance:0.013,airDensity:1.225,handbrakeDecel:4300,handbrakeGrip:0.990,handbrakeDriftMult:1.9,isAWD:false,botSpeedMult:0.85}
 ];
 let selectedCarId='pego602';
 const sharedWheelMat=new THREE.MeshStandardMaterial({color:0x0A0A0A,roughness:0.9});
@@ -1005,14 +1010,26 @@ const rim=new THREE.Mesh(rimGeo,sharedRimMat);rim.position.set(pos.x,0.42,pos.z)
 car.userData.wheels=wheels;car.userData.frontWheels=frontWheels;
 return car;}
 /* классы / открытие / покупка */
-const CAR_CLASSES={S:['pego602','beemwa3','rigal','djmc1'],X:['supra','neasun','neasun810x','sitivies','vaiper','hunda20','hendikoup','beemwa40'],PRO:['neasun730z','lantsetm','ferurie884','korvet','porsh999','giti','komar','korvetc8']};
+const CAR_CLASSES={
+S:['pego602','beemwa3','rigal','djmc1','dustun'],
+X:['supra','neasun','neasun810x','sitivies','hunda20','hendikoup','beemwa40','soser','vrangler','rex7','neasun730z'],
+PRO:['lantsetm','ferurie884','korvet','porsh999','giti','komar','korvetc8','vaiper','nosok']
+};
 const CLASS_COLORS={S:'#00E676',X:'#4FC3F7',PRO:'#FFD600'};
 const GARAGE_ORDER=[...CAR_CLASSES.S,...CAR_CLASSES.X,...CAR_CLASSES.PRO];
 const classOf=id=>CAR_CLASSES.S.includes(id)?'S':CAR_CLASSES.X.includes(id)?'X':'PRO';
 const WINS_KEY='driftCityRaceWins';
 let raceWins=(()=>{try{return Math.max(0,parseInt(localStorage.getItem(WINS_KEY),10)||0);}catch(e){return 0;}})();
-const CAR_UNLOCK_WINS={pego602:0,beemwa3:30,djmc1:50,rigal:80,neasun810x:100,supra:111,neasun:120,sitivies:135,vaiper:180,hunda20:190,hendikoup:165,beemwa40:138,neasun730z:260,lantsetm:200,giti:288,porsh999:300,ferurie884:400,komar:200,korvetc8:333,korvet:500};
-const COIN_PRICES={pego602:0,beemwa3:45000,djmc1:65000,rigal:80000,neasun810x:100000,neasun:120000,supra:150000,sitivies:135000,vaiper:180000,hunda20:180000,hendikoup:170000,beemwa40:140000,neasun730z:550000,lantsetm:250000,giti:1000000,porsh999:600000,ferurie884:800000,komar:200000,korvetc8:1110000,korvet:1500000};
+const CAR_UNLOCK_WINS={
+pego602:0,beemwa3:30,djmc1:50,rigal:80,dustun:75,
+supra:111,neasun:120,neasun810x:100,sitivies:135,hunda20:190,hendikoup:165,beemwa40:138,soser:150,vrangler:145,rex7:232,neasun730z:260,
+lantsetm:200,giti:288,porsh999:300,ferurie884:400,komar:200,korvetc8:333,vaiper:265,nosok:320,korvet:500
+};
+const COIN_PRICES={
+pego602:0,beemwa3:45000,djmc1:65000,rigal:80000,dustun:75000,
+supra:150000,neasun:120000,neasun810x:100000,sitivies:135000,hunda20:180000,hendikoup:170000,beemwa40:140000,soser:165000,vrangler:145000,rex7:200000,neasun730z:550000,
+lantsetm:250000,giti:1000000,porsh999:600000,ferurie884:800000,komar:200000,korvetc8:1110000,vaiper:255555,nosok:650000,korvet:1500000
+};
 const OWNED_KEY='driftCityOwnedCars';
 let ownedCars=(()=>{try{return JSON.parse(localStorage.getItem(OWNED_KEY))||[];}catch(e){return[];}})();
 const saveOwnedCars=()=>{try{localStorage.setItem(OWNED_KEY,JSON.stringify(ownedCars));}catch(e){}};
@@ -1296,7 +1313,7 @@ camera.position.set(carState.posX-sinA*dist,gy+height,carState.posZ-cosA*dist);
 camTargetVec.set(carState.posX+sinA*3,gy+1.5,carState.posZ+cosA*3);
 camera.lookAt(camTargetVec);}
 
-/* ═════════ ГОНКИ (5 карт) ═════════ */
+/* ═════════ ГОНКИ (5 карт, БЕЗ ДРАГА) ═════════ */
 const RACE_MAPS=[
 {name:'КОЛЬЦО',time:90,start:{x:-100,z:0,angle:Math.PI/2},
 gates:[{x:0,z:0,axis:'x'},{x:150,z:0,axis:'x'},{x:200,z:150,axis:'z'},{x:100,z:200,axis:'x'},{x:-100,z:200,axis:'x'},{x:-200,z:120,axis:'z'},{x:-200,z:-120,axis:'z'},{x:-100,z:-200,axis:'x'},{x:100,z:-200,axis:'x'},{x:200,z:-120,axis:'z'},{x:200,z:-60,axis:'z'},{x:100,z:0,axis:'x'},{x:-100,z:0,axis:'x',finish:true}],
