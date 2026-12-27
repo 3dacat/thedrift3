@@ -6,7 +6,7 @@
 <title>DRIFT CITY — GETAWAY EDITION</title>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{--red:#FF5252;--yel:#FFEB3B;--cyan:#4FC3F7;--grn:#00E676;--gold:#FFD600;--ink:#0a0d18;--paper:#eef2fa}
+:root{--red:#FF5252;--yel:#FFEB3B;--cyan:#4FC3F7;--grn:#00E676;--gold:#FFD600;--ink:#0a0d18;--paper:#eef2fa;--shop1:#3a0a4e;--shop2:#8a1268;--shop3:#24063c}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden}
 body{background:var(--ink);font-family:'Exo 2',Arial,sans-serif;color:var(--paper);user-select:none;-webkit-user-select:none}
@@ -47,10 +47,16 @@ svg{display:block}
 .banner .b-ava{width:38px;height:38px;border-radius:11px;overflow:hidden;box-shadow:0 0 0 2px rgba(0,0,0,.35);flex:none}
 .banner .b-ava svg,.banner .b-ava img{width:100%;height:100%}
 .banner #bannerNick{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#garageUI .gname{position:absolute;top:24px;left:28px;font-size:clamp(20px,3.4vw,34px);font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 3px 12px #000;pointer-events:none}
+#garageUI .gname-row{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:16px;pointer-events:none;flex-wrap:wrap;max-width:70vw}
+#garageUI .gname{font-size:clamp(20px,3.4vw,34px);font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 3px 12px #000}
+#garageUI .gname-row>*{pointer-events:auto}
+#gTune{font-size:13px;padding:10px 16px;gap:8px;letter-spacing:2px}
+#gTune svg{width:18px;height:18px;fill:#cfd6e4}
+.tune-chips{display:flex;gap:5px}
+.tune-chips i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 8px currentColor;display:block}
 #garageUI .gclass{position:absolute;top:24px;right:28px;font-size:clamp(16px,3vw,28px);font-weight:900;letter-spacing:4px;text-shadow:0 0 18px currentColor;pointer-events:none;text-align:right}
 #garageUI .gmoney{position:absolute;top:72px;right:28px}
-#garageUI .gstats{position:absolute;top:84px;left:28px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
+#garageUI .gstats{position:absolute;top:96px;left:28px;display:flex;flex-direction:column;gap:8px;pointer-events:none}
 .gstat{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:1px;color:#cfd6e4;text-shadow:0 1px 4px #000}
 .gstat .lbl{width:64px}
 .gbar{width:150px;height:10px;background:#141b2c;border:1px solid rgba(255,255,255,.25);border-radius:6px;overflow:hidden}
@@ -94,6 +100,100 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .mbox::-webkit-scrollbar{width:10px}
 .mbox::-webkit-scrollbar-track{background:#141b2c;border-radius:5px}
 .mbox::-webkit-scrollbar-thumb{background:var(--yel);border-radius:5px}
+/* ═══ ТЮНИНГ ═══ */
+.tune-car{font-size:16px;font-weight:900;letter-spacing:1px;color:#fff;margin-bottom:6px}
+.tune-pal{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.tune-sw{position:relative;width:52px;height:52px;border-radius:14px;border:3px solid rgba(255,255,255,.2);cursor:pointer;padding:0;transition:all .15s}
+.tune-sw:hover{transform:translateY(-3px)}
+.tune-sw.on{border-color:#fff;box-shadow:0 0 16px currentColor}
+.tune-sw .own{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--grn);display:flex;align-items:center;justify-content:center}
+.tune-sw .own svg{width:11px;height:11px;fill:#04140a}
+.tune-sw .cost{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;background:#0a0d18;border:1px solid rgba(255,255,255,.3);color:var(--yel);padding:1px 6px;border-radius:6px;white-space:nowrap}
+/* ═══ МАГАЗИН ═══ */
+#shopUI{display:flex;flex-direction:column;z-index:46}
+.shop-bg{position:absolute;inset:0;background:linear-gradient(128deg,var(--shop3) 0%,var(--shop1) 34%,var(--shop2) 62%,#4a0d5e 100%)}
+.shop-bg::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 3px,transparent 3px 26px)}
+.shop-bg::after{content:'';position:absolute;inset:0;background:radial-gradient(900px 420px at 78% 8%,rgba(255,64,180,.28),transparent 70%),radial-gradient(700px 380px at 12% 96%,rgba(90,20,140,.5),transparent 70%)}
+.shop-top{position:relative;display:flex;align-items:center;justify-content:space-between;padding:16px 22px;z-index:2}
+.shop-back{display:flex;align-items:center;gap:12px;background:none;border:none;color:#fff;font-family:inherit;font-size:clamp(20px,3vw,30px);font-weight:900;letter-spacing:4px;cursor:pointer;text-shadow:0 3px 10px rgba(0,0,0,.6);transition:filter .15s}
+.shop-back:hover{filter:brightness(1.3)}
+.shop-back svg{width:30px;height:30px;fill:#fff}
+.shop-wallet{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.shop-plus{width:42px;height:42px;border-radius:11px;border:2px solid #6b4a10;background:linear-gradient(#e8b53a,#b07f18);color:#3a2606;font-size:26px;font-weight:900;cursor:pointer;line-height:1;box-shadow:0 4px 0 rgba(0,0,0,.45);transition:transform .07s,filter .15s}
+.shop-plus:hover{filter:brightness(1.12)}
+.shop-plus:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.45)}
+.shop-tabs{position:relative;display:flex;gap:10px;padding:4px 22px 14px;z-index:2;flex-wrap:wrap}
+.shop-tabs button{padding:9px 20px;font-family:inherit;font-size:14px;font-weight:900;letter-spacing:2px;color:#fff;background:linear-gradient(#20242c,#0e1014);border:2px solid #3a3f48;border-radius:8px;cursor:pointer;transition:all .15s;text-transform:uppercase}
+.shop-tabs button:hover{border-color:#8a8f98}
+.shop-tabs button.on{background:linear-gradient(#ffd93d,#f0a800);color:#1c1400;border-color:#ffe98a;box-shadow:0 0 18px rgba(255,200,0,.4)}
+.shop-body{position:relative;flex:1;overflow-y:auto;padding:6px 22px 20px;z-index:2;display:flex;gap:18px;flex-wrap:wrap;align-content:flex-start}
+.shop-body::-webkit-scrollbar{width:12px}
+.shop-body::-webkit-scrollbar-track{background:rgba(20,4,32,.6);border-radius:6px}
+.shop-body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffd93d,#f0a800);border-radius:6px;border:3px solid rgba(20,4,32,.6)}
+.shop-body::-webkit-scrollbar-thumb:hover{background:#ffe98a}
+.shop-body{scrollbar-width:thin;scrollbar-color:#f0a800 rgba(20,4,32,.6)}
+.shop-card{position:relative;width:270px;min-height:330px;display:flex;flex-direction:column;background:linear-gradient(160deg,#141419,#0a0a0e);border:2px solid var(--gold);border-radius:14px;padding:16px 16px 14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.shop-card::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(125deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
+.shop-card.plain{border-color:#3a3f48}
+.shop-card.free{border-color:var(--grn)}
+.shop-card>*{position:relative;z-index:1}
+.shop-card h3{font-size:15px;font-weight:900;letter-spacing:1px;color:#fff;text-transform:uppercase;line-height:1.35;margin-bottom:8px}
+.shop-timer{font-size:11px;font-weight:700;letter-spacing:1px;color:#FF9ECF;margin-bottom:8px}
+.shop-timer.hot{color:#FF6B6B}
+.shop-art{flex:1;display:flex;align-items:center;justify-content:center;gap:0;margin:6px 0;min-height:96px}
+.shop-art svg{filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
+.shop-art svg+svg{margin-left:-42px}
+.shop-contents{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
+.shop-contents span{font-size:12px;font-weight:700;color:#cfd6e4}
+.shop-contents span b{color:var(--yel)}
+.shop-old{font-size:12px;color:#8a8f98;text-decoration:line-through;text-align:center}
+.shop-disc{position:absolute;top:12px;right:12px;background:linear-gradient(#ff4d6d,#c9184a);color:#fff;font-size:12px;font-weight:900;padding:3px 9px;border-radius:8px;box-shadow:0 4px 12px rgba(200,20,70,.5);z-index:2}
+.shop-buy{margin-top:auto;padding:12px;font-family:inherit;font-size:15px;font-weight:900;letter-spacing:1px;color:#fff;background:linear-gradient(#2a2e36,#101216);border:2px solid #4a4f58;border-radius:9px;cursor:pointer;transition:all .15s}
+.shop-buy:hover{border-color:var(--gold);color:var(--yel)}
+.shop-buy:disabled{opacity:.5;cursor:default}
+.shop-buy.gold{background:linear-gradient(#ffd93d,#f0a800);color:#1c1400;border-color:#ffe98a}
+.shop-buy.gold:hover{filter:brightness(1.08);color:#1c1400}
+.shop-done{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--grn);font-weight:900;font-size:16px}
+.shop-done svg{width:64px;height:64px;fill:none;stroke:var(--grn);stroke-width:2.5}
+.shop-note{font-size:11px;color:#9aa6cc;text-align:center;margin-top:6px;line-height:1.5}
+.shop-bonus{position:relative;z-index:2;padding:10px 22px 16px;font-size:12px;font-weight:700;letter-spacing:1px;color:#FFD9EC;text-align:center;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.shop-empty{color:#e6c9f2;font-size:15px;font-weight:700;padding:30px 10px;letter-spacing:1px}
+.sell-row{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;background:linear-gradient(160deg,#141419,#0a0a0e);border:2px solid #3a3f48;border-radius:12px;padding:12px 14px}
+.sell-row .nm{flex:1;font-size:14px;font-weight:700;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sell-row .shop-buy{margin:0;padding:9px 16px;font-size:13px}
+/* ═══ ЛЕНТА ЕЖЕДНЕВНОЙ ГОНКИ ═══ */
+.daily-head{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.daily-streakbox{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px}
+.daily-streakbox span{font-size:10px;letter-spacing:2px;color:#9aa6cc;font-weight:700}
+.daily-streakbox b{font-size:18px;color:var(--grn);font-weight:900}
+.daily-streakbox.grow{flex:1;min-width:220px}
+.daily-streakbox.grow b{color:var(--yel)}
+.daily-track{display:flex;gap:14px;overflow-x:auto;padding:6px 4px 16px;scroll-snap-type:x proximity}
+.daily-track::-webkit-scrollbar{height:10px}
+.daily-track::-webkit-scrollbar-track{background:#141b2c;border-radius:5px}
+.daily-track::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--grn),var(--yel));border-radius:5px}
+.daily-track{scrollbar-width:thin;scrollbar-color:var(--grn) #141b2c}
+.day-card{position:relative;flex:0 0 172px;min-height:236px;border-radius:16px;border:2px solid rgba(255,255,255,.14);background:linear-gradient(160deg,#1c2440 0%,#131a30 55%,#0e1425 100%);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:16px 10px 22px;scroll-snap-align:start;transition:transform .15s,border-color .15s,box-shadow .15s}
+.day-card::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px);pointer-events:none}
+.day-card>*{position:relative;z-index:1}
+.day-card .checker{position:absolute;left:0;right:0;bottom:0;height:10px;background:repeating-conic-gradient(#dcdcdc 0% 25%,#141414 0% 50%) 0 0/10px 10px;opacity:.45;z-index:0}
+.day-card .dnum{font-size:15px;font-weight:900;letter-spacing:3px;color:var(--yel);text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.day-card .dicon{width:46px;height:46px;margin:14px 0 8px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.5))}
+.day-card .dicon svg{width:100%;height:100%}
+.day-card .damount{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:900;color:var(--yel);letter-spacing:1px}
+.coin-ico{width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe98a,#ffd600 55%,#b8860b);box-shadow:inset 0 -2px 0 rgba(0,0,0,.35),0 0 8px rgba(255,214,0,.5);display:inline-block;flex:none}
+.day-card .dstatus{margin-top:12px;font-size:9px;font-weight:900;letter-spacing:1.2px;color:#cfd6e4;text-align:center;line-height:1.6}
+.day-card .gobtn{margin-top:12px;padding:9px 16px;font-family:inherit;font-size:11px;font-weight:900;letter-spacing:1.5px;border:none;border-radius:9px;background:linear-gradient(#ffe14d,#f5b800);color:#20180a;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.55);transition:transform .07s,filter .15s}
+.day-card .gobtn:hover{filter:brightness(1.08)}
+.day-card .gobtn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.55)}
+.day-card.active{border-color:var(--grn);box-shadow:0 0 26px rgba(0,230,118,.3)}
+.day-card.active .dnum{color:var(--grn)}
+.day-card.done{border-color:rgba(0,230,118,.55)}
+.day-card.done .dstatus{color:var(--grn)}
+.day-card.locked,.day-card.tomorrow{filter:grayscale(.55) brightness(.8)}
+.day-card.tomorrow{filter:grayscale(.35) brightness(.9)}
+.day-card.tomorrow .dstatus{color:#FFD54F}
+.daily-hint{margin-top:12px;font-size:12px;color:#9aa6cc;text-align:center;letter-spacing:.5px}
 #playUI{position:fixed;inset:0;z-index:20;pointer-events:none}
 #playUI>*{pointer-events:auto}
 #playTop{position:absolute;top:18px;left:18px;display:flex;gap:12px;align-items:center}
@@ -248,6 +348,9 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
  .profile-body{padding:16px 14px 22px}
  .p-car .st{display:none}
  .p-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+ .day-card{flex:0 0 150px;min-height:220px}
+ .shop-card{width:100%;max-width:340px}
+ .shop-tabs button{font-size:12px;padding:8px 12px;letter-spacing:1px}
 }
 </style>
 </head>
@@ -267,6 +370,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <div class="bl">
     <button class="pbtn sq" id="btnGarage" title="Гараж [G]"><svg viewBox="0 0 24 24" fill="#fff"><path d="M5 11l1.5-4.5A2 2 0 018.4 5h7.2a2 2 0 011.9 1.5L19 11h1a1 1 0 011 1v5h-2a2 2 0 11-4 0H9a2 2 0 11-4 0H3v-5a1 1 0 011-1h1zm2.2 0h9.6l-1-3H8.2l-1 3z"/></svg></button>
     <button class="pbtn sq" id="btnWheel" title="Колесо фортуны"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2v7l5-5a8 8 0 00-5-2zm6.3 3.4L13 12.7h7a8 8 0 00-1.7-5.3zM12 20a8 8 0 01-8-8h7.3l5.3 5.3A8 8 0 0112 20z"/></svg></button>
+    <button class="pbtn sq" id="btnShop" title="Магазин"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 18a2 2 0 100 4 2 2 0 000-4zm10 0a2 2 0 100 4 2 2 0 000-4zM3 3h2l.7 2H21a1 1 0 01.96 1.28l-2.2 7.4A2 2 0 0117.84 15H8.1a2 2 0 01-1.96-1.6L4.2 5H3V3zm4.3 4l1.1 6h9.4l1.8-6H7.3z"/></svg></button>
   </div>
   <div class="br">
     <button class="pbtn sq" id="btnGift" title="Ежедневный бонус"><svg viewBox="0 0 24 24" fill="#fff"><path d="M20 7h-2.2A3 3 0 0012 4.2 3 3 0 006.2 7H4a1 1 0 00-1 1v3h18V8a1 1 0 00-1-1zM9 7a1 1 0 010-2c.8 0 1.6.8 2 2H9zm6 0h-2c.4-1.2 1.2-2 2-2a1 1 0 010 2zM4 13v7a1 1 0 001 1h6v-8H4zm9 8h6a1 1 0 001-1v-7h-7v8z"/></svg></button>
@@ -284,7 +388,14 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 </div>
 
 <div class="layer hidden" id="garageUI">
-  <div class="gname" id="gName">CAR</div>
+  <div class="gname-row">
+    <div class="gname" id="gName">CAR</div>
+    <button class="pbtn" id="gTune" title="Тюнинг: цвет дыма и следов">
+      <svg viewBox="0 0 24 24"><path d="M22 12l-3 1.5.5 3.3-3.2.9-1.4 3-3.3-.7L9 22l-2.4-2.4-3.2.6-1.3-3-3.1-1 .6-3.2L-2 12l3-1.5-.5-3.3 3.2-.9 1.4-3 3.3.7L11 2l2.4 2.4 3.2-.6 1.3 3 3.1 1-.6 3.2L22 12zM9 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+      <span>ТЮНИНГ</span>
+      <span class="tune-chips"><i id="tuneChipSmoke"></i><i id="tuneChipSkid"></i></span>
+    </button>
+  </div>
   <div class="gclass" id="gClass">S</div>
   <div class="panel gmoney"><span class="chip money">$</span><span class="val money" id="gMoney">0</span></div>
   <div class="gstats" id="gStats"></div>
@@ -304,6 +415,35 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
     <span class="keyhint">[A,D / ←,→] — ЛИСТАТЬ</span>
   </div>
 </div>
+
+<!-- ═══ МАГАЗИН ═══ -->
+<div class="layer hidden" id="shopUI">
+  <div class="shop-bg"></div>
+  <div class="shop-top">
+    <button class="shop-back" id="shopBack"><svg viewBox="0 0 24 24"><path d="M11.7 4L4 12l7.7 8 1.5-1.5L6.9 12l6.3-6.5L11.7 4zm7 0L11 12l7.7 8 1.5-1.5L13.9 12l6.3-6.5L18.7 4z"/></svg>МАГАЗИН</button>
+    <div class="shop-wallet"><span class="coin-ico" style="width:22px;height:22px"></span><b id="shopCoins">0</b><button class="shop-plus" id="shopPlus" title="Купить победы">+</button></div>
+  </div>
+  <div class="shop-tabs" id="shopTabs">
+    <button data-stab="bundles" class="on">НАБОРЫ</button>
+    <button data-stab="wins">ПОБЕДЫ</button>
+    <button data-stab="sell">ПРОДАЖА</button>
+    <button data-stab="free">БЕСПЛАТНО</button>
+  </div>
+  <div class="shop-body" id="shopBody"></div>
+  <div class="shop-bonus">🏆 При покупке от 250 000 монет — бонус: +1 победа за каждые 25 000 монет</div>
+</div>
+
+<!-- ═══ ТЮНИНГ ═══ -->
+<div class="modal hidden" id="mTune"><div class="mbox" style="max-width:min(660px,94vw)">
+  <button class="pbtn sq mclose" data-close="mTune"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button>
+  <h2>🔧 ТЮНИНГ</h2>
+  <div class="tune-car" id="tuneCar"></div>
+  <div class="p-sect" style="margin-top:12px">ДЫМ ИЗ-ПОД КОЛЁС · 15 000 $ за новый цвет</div>
+  <div class="tune-pal" id="tuneSmoke"></div>
+  <div class="p-sect">СЛЕДЫ ШИН · 10 000 $ за новый цвет</div>
+  <div class="tune-pal" id="tuneSkid"></div>
+  <p class="p-note" style="margin-top:14px">Купленный цвет закрепляется за этой машиной навсегда. Переключение между купленными цветами — бесплатно. Базовые цвета доступны сразу.</p>
+</div></div>
 
 <!-- ═══ ПРОФИЛЬ ИГРОКА ═══ -->
 <div class="layer hidden" id="profileUI">
@@ -350,7 +490,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <button class="topbtn" id="mode-btn">РЕЖИМ: ГОНКА</button>
   <button class="topbtn" id="race-btn">ГОНКА</button>
   <button class="topbtn" id="map-btn">КАРТА: КОЛЬЦО</button>
-  <button id="daily-btn" style="display:none">ЕЖЕДНЕВНЫЙ<br>ВЫЗОВ</button>
+  <button id="daily-btn" style="display:none">ЕЖЕДНЕВНАЯ<br>ГОНКА</button>
   <button id="home-btn" style="display:none">УСТАНОВИТЬ ДОМ</button>
   <div id="gear-box"><div class="small">RPM</div><div class="rpm-val" id="rpm-value">800</div><div class="small">GEAR</div><div class="gear-val" id="gear-value">N</div></div>
   <canvas id="minimap" width="340" height="340"></canvas>
@@ -368,7 +508,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <div class="mrow"><span>ЗВУК</span><div class="toggle on" id="tgSound"><i></i></div></div>
   <div class="mrow"><span>МИНИКАРТА</span><div class="toggle on" id="tgMap"><i></i></div></div>
   <div class="mrow"><span>СБРОС ПРОГРЕССА</span><button class="pbtn danger" id="btnReset" style="font-size:13px">СБРОСИТЬ</button></div>
-  <p style="color:#9aa6cc">Монеты, победы, машины, дом и серии хранятся в этом браузере.</p>
+  <p style="color:#9aa6cc">Монеты, победы, машины, дом, аватары, тюнинг и покупки хранятся в этом браузере.</p>
 </div></div>
 
 <div class="modal hidden" id="mHelp"><div class="mbox">
@@ -383,9 +523,11 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <p style="margin-top:10px;color:#9fe8ff">★ Свободный город: никакой полиции — только гражданский трафик и светофоры.<br>
   ★ ГОНКА: 5 карт (Кольцо, Периметр, Восьмёрка, Ралли, Шоссе), боты, призы монетами. Близкий проезд мимо NPC на 150+ км/ч даёт заряд НИТРО.<br>
   ★ ДРИФТ: наберите цель очков на дрифт-площадке за 90 с — цель растёт с каждым зачётом.<br>
+  ★ ЕЖЕДНЕВНАЯ ГОНКА: лента дней — награда растёт с серией (3 000 $ и выше). Пропустил день — серия сгорает.<br>
+  ★ ТЮНИНГ в гараже: платная смена цвета дыма (15 000 $) и следов шин (10 000 $) для каждой машины.<br>
+  ★ МАГАЗИН: ежедневный набор из двух машин со скидкой до 19:00, недельное предложение на PRO, обмен монет на победы (1 = 10 000), продажа машин за 50%, ежедневный подарок. Покупки от 250 000 $ дают бонусные победы.<br>
   ★ ДОМ: жёлтые парковочные зоны у зданий. Смена машины — только у своего дома (золотой маяк). Переезд — раз в неделю.<br>
-  ★ Машины открываются за очки побед ИЛИ покупаются за монеты. Монетки лежат на дорогах (+100) и шоссе (+250).<br>
-  ★ Никнейм меняется раз в неделю; аватар — в любой момент (премиум-аватары и загрузка фото стоят монет). Профиль можно скопировать, скачать в PDF или снять скриншотом.</p>
+  ★ Машины открываются за очки побед ИЛИ покупаются за монеты. Монетки лежат на дорогах (+100) и шоссе (+250).</p>
 </div></div>
 
 <div class="modal hidden" id="mStats"><div class="mbox">
@@ -408,13 +550,16 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <p style="margin-top:12px;font-size:12px;color:#9aa6cc">Мелкие суммы чаще, машина — 1%</p>
 </div></div>
 
-<div class="modal hidden" id="daily-modal"><div class="mbox centercol">
-  <h2 style="align-self:flex-start;color:var(--grn)">ЕЖЕДНЕВНЫЙ ВЫЗОВ</h2>
-  <p style="align-self:flex-start;color:#9aa6cc;margin-bottom:14px">Пройди гонку сегодня — продолжи серию дней. Пропустил день — ряд сгорает.</p>
-  <div class="statline" style="width:100%"><span>Текущая серия</span><b id="daily-streak">0 дней</b></div>
-  <div class="statline" style="width:100%"><span>Рекорд серии</span><b id="daily-best">0 дней</b></div>
-  <div id="daily-status" style="color:#FFD54F;margin:10px 0 20px;font-weight:700"></div>
-  <div class="btnrow"><button class="pbtn yellow" id="daily-start">СТАРТ</button><button class="pbtn" id="daily-close">ЗАКРЫТЬ</button></div>
+<div class="modal hidden" id="daily-modal"><div class="mbox" style="max-width:min(900px,94vw)">
+  <button class="pbtn sq mclose" data-close="daily-modal"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button>
+  <h2 style="color:var(--grn)">📅 ЕЖЕДНЕВНАЯ ГОНКА</h2>
+  <div class="daily-head">
+    <div class="daily-streakbox"><span>ТЕКУЩАЯ СЕРИЯ</span><b id="daily-streak">0 дней</b></div>
+    <div class="daily-streakbox"><span>РЕКОРД СЕРИИ</span><b id="daily-best">0 дней</b></div>
+    <div class="daily-streakbox grow"><span>НАГРАДА ЗА СЛЕДУЮЩИЙ ДЕНЬ</span><b id="daily-next">3 000 $</b></div>
+  </div>
+  <div class="daily-track" id="dailyTrack"></div>
+  <p class="daily-hint" id="daily-status"></p>
 </div></div>
 
 <div id="pauseUI" class="hidden">
@@ -439,27 +584,24 @@ const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const fmtCoins=n=>Math.round(n).toLocaleString('ru-RU');
 const lsGet=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v;}catch(e){return d;}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v);}catch(e){}};
+const lsJSON=(k,d)=>{try{const v=JSON.parse(lsGet(k,'null'));return v==null?d:v;}catch(e){return d;}};
 
 /* ═════════ ПРОФИЛЬ: ДАННЫЕ / I18N / АВАТАРЫ ═════════ */
 const P_WEEK=7*86400000,P_DAY=86400000;
 const PROFILE_KEY='driftCityProfile';
 const AVA_OWNED_KEY='driftCityOwnedAvatars';
-const AVATAR_UPLOAD_COST = 10000;
-const AVATAR_PREMIUM_COST = 50000;
-
+const AVATAR_UPLOAD_COST=10000,AVATAR_PREMIUM_COST=50000;
 let profile=(()=>{const def={nick:'PLAYER 1',avatar:'a0',custom:null,lang:'ru',theme:'amber',created:Date.now(),lastNick:0};
-try{const p=JSON.parse(lsGet(PROFILE_KEY,'null'));if(p&&p.nick)return{...def,...p};}catch(e){}return def;})();
+const p=lsJSON(PROFILE_KEY,null);if(p&&p.nick)return{...def,...p};return def;})();
 function saveProfile(){lsSet(PROFILE_KEY,JSON.stringify(profile));}
-
-let ownedAvatars=(()=>{try{return JSON.parse(lsGet(AVA_OWNED_KEY,'[]'))||[];}catch(e){return[];}})();
+let ownedAvatars=lsJSON(AVA_OWNED_KEY,[]);
 function saveOwnedAvatars(){lsSet(AVA_OWNED_KEY,JSON.stringify(ownedAvatars));}
 function isAvatarOwned(id){return id==='a0'||id==='a1'||id==='a2'||id==='a3'||ownedAvatars.includes(id);}
-
 let coinsCollected=+lsGet('driftCityCollected',0)||0;
 let collectedCount=+lsGet('driftCityCollectedCount',0)||0;
 let totalDrift=+lsGet('driftCityTotalDrift',0)||0;
 let driftDirty=false;
-let carLog=(()=>{try{return JSON.parse(lsGet('driftCityCarLog','{}'))||{};}catch(e){return{};}})();
+let carLog=lsJSON('driftCityCarLog',{});
 function saveCarLog(){lsSet('driftCityCarLog',JSON.stringify(carLog));}
 function logCar(id,m){carLog[id]={t:Date.now(),m};saveCarLog();}
 function profileAddDrift(d){totalDrift+=d;driftDirty=true;}
@@ -471,25 +613,25 @@ const RANKS=[[0,'Новичок','Rookie'],[25,'Гонщик','Racer'],[60,'Др
 const THEMES={amber:['#FFD600','#FF9800'],red:['#FF5252','#FF1744'],cyan:['#4FC3F7','#00E5FF'],green:['#00E676','#69F0AE']};
 const T={
 ru:{profile:'ПРОФИЛЬ ИГРОКА',tabStats:'СТАТИСТИКА',tabSettings:'НАСТРОЙКИ',tabFuncs:'ФУНКЦИИ',since:'В городе с',rank:'Ранг',next:'до ранга',maxRank:'максимальный ранг',
-balance:'Баланс монет',collected:'Собрано монет на карте',collectedHint:'шт · на сумму',earned:'Заработано за всё время',totalDrift:'Очки дрифта за всё время',best:'Лучший дрифт-заезд',wins:'Очки победы',races:'Заездов завершено',driftWins:'Дрифт-зачётов',streak:'Рекорд серии дней',carsOwned:'Машин в гараже',
-pcs:'шт',val:'на сумму',garageTitle:'ГАРАЖ И ДАТЫ ПОКУПОК',collection:'Коллекция',acquired:'Получена',mBuy:'ПОКУПКА',mWins:'ПОБЕДЫ',mWheel:'КОЛЕСО',mFree:'СТАРТ',unknown:'дата не записана',lockedLeft:'Ещё закрыто',reqWins:'побед',
+balance:'Баланс монет',collected:'Собрано монет на карте',earned:'Заработано за всё время',totalDrift:'Очки дрифта за всё время',best:'Лучший дрифт-заезд',wins:'Очки победы',races:'Заездов завершено',driftWins:'Дрифт-зачётов',streak:'Рекорд серии дней',carsOwned:'Машин в гараже',
+pcs:'шт',val:'на сумму',garageTitle:'ГАРАЖ И ДАТЫ ПОКУПОК',collection:'Коллекция',mBuy:'ПОКУПКА',mWins:'ПОБЕДЫ',mWheel:'КОЛЕСО',mFree:'СТАРТ',mShop:'МАГАЗИН',unknown:'дата не записана',lockedLeft:'Ещё закрыто',reqWins:'побед',
 statTitle:'ПОЛНАЯ СТАТИСТИКА',avaTitle:'АВАТАР',avaHint:'Базовые аватары бесплатны. Премиум — 50 000 $. Загрузка своего фото — 10 000 $.',avaUp:'Загрузить фото',avaSaved:'Аватар обновлён',avaBad:'Не удалось прочитать изображение',avaBought:'Премиум-аватар куплен!',avaNoMoney:'Недостаточно монет для покупки',
 nickTitle:'НИКНЕЙМ',nickHint:'3–16 символов: буквы, цифры, _ - пробел. Смена — раз в неделю.',nickSave:'СОХРАНИТЬ',nickOk:'Смена доступна сейчас',nickWait:'Следующая смена через',days:'дн.',nickBad:'Недопустимый никнейм (3–16 символов)',nickSaved:'Никнейм изменён!',
-langTitle:'ЯЗЫК ПРОФИЛЯ',themeTitle:'ЦВЕТ ПРОФИЛЯ',dangerTitle:'ОПАСНАЯ ЗОНА',dangerHint:'Удалит профиль, статистику, монеты, машины и дом из этого браузера.',dangerBtn:'ОБНУЛИТЬ ДАННЫЕ',dangerArm:'ТОЧНО? НАЖМИТЕ ЕЩЁ РАЗ',
-fSelect:'ВЫДЕЛИТЬ ПРОФИЛЬ',fSelectD:'Вся информация профиля выделяется на странице и копируется в буфер обмена — вставляйте куда угодно.',fSelectBtn:'ВЫДЕЛИТЬ И КОПИРОВАТЬ',
-fDownload:'СКАЧАТЬ ПРОФИЛЬ',fDownloadD:'Профиль сохраняется как PDF-документ формата A4: аватар, никнейм, вся статистика и гараж с датами.',fDownloadBtn:'СКАЧАТЬ PDF',
-fShare:'ПОДЕЛИТЬСЯ ПРОФИЛЕМ',fShareD:'Создаётся скриншот-карточка профиля (PNG). Отправьте его друзьям или сохраните на устройство.',fShareBtn:'СДЕЛАТЬ СКРИНШОТ',
-preview:'ПРЕДПРОСМОТР КАРТОЧКИ',copied:'Профиль выделен и скопирован в буфер обмена',selected:'Профиль выделен — нажмите Ctrl+C',pdfSaved:'PDF-профиль сохранён',shotSaved:'Скриншот профиля сохранён',shotTitle:'📸 СКРИНШОТ ПРОФИЛЯ',dlPng:'СКАЧАТЬ PNG',share:'ПОДЕЛИТЬСЯ',close:'ЗАКРЫТЬ',generated:'Сформировано',editNick:'Изменить никнейм',changeAva:'Сменить аватар',carLine:'Гараж',nick:'Никнейм',lvl:'прогресс ранга',free:'FREE'},
+langTitle:'ЯЗЫК ПРОФИЛЯ',themeTitle:'ЦВЕТ ПРОФИЛЯ',dangerTitle:'ОПАСНАЯ ЗОНА',dangerHint:'Удалит профиль, статистику, монеты, машины, тюнинг и покупки из этого браузера.',dangerBtn:'ОБНУЛИТЬ ДАННЫЕ',dangerArm:'ТОЧНО? НАЖМИТЕ ЕЩЁ РАЗ',
+fSelect:'ВЫДЕЛИТЬ ПРОФИЛЬ',fSelectD:'Вся информация профиля выделяется на странице и копируется в буфер обмена.',fSelectBtn:'ВЫДЕЛИТЬ И КОПИРОВАТЬ',
+fDownload:'СКАЧАТЬ ПРОФИЛЬ',fDownloadD:'Профиль сохраняется как PDF-документ A4: аватар, никнейм, статистика и гараж с датами.',fDownloadBtn:'СКАЧАТЬ PDF',
+fShare:'ПОДЕЛИТЬСЯ ПРОФИЛЕМ',fShareD:'Создаётся скриншот-карточка профиля (PNG).',fShareBtn:'СДЕЛАТЬ СКРИНШОТ',
+preview:'ПРЕДПРОСМОТР КАРТОЧКИ',copied:'Профиль выделен и скопирован',selected:'Профиль выделен — нажмите Ctrl+C',pdfSaved:'PDF-профиль сохранён',shotSaved:'Скриншот профиля сохранён',shotTitle:'📸 СКРИНШОТ ПРОФИЛЯ',dlPng:'СКАЧАТЬ PNG',share:'ПОДЕЛИТЬСЯ',close:'ЗАКРЫТЬ',generated:'Сформировано',editNick:'Изменить никнейм',changeAva:'Сменить аватар',nick:'Никнейм'},
 en:{profile:'PLAYER PROFILE',tabStats:'STATISTICS',tabSettings:'SETTINGS',tabFuncs:'FUNCTIONS',since:'Racing since',rank:'Rank',next:'to rank',maxRank:'max rank',
-balance:'Coin balance',collected:'Coins picked up on map',collectedHint:'pcs',earned:'Total money earned',totalDrift:'Lifetime drift points',best:'Best drift session',wins:'Win points',races:'Races completed',driftWins:'Drift challenges passed',streak:'Best daily streak',carsOwned:'Cars in garage',
-pcs:'pcs',val:'worth',garageTitle:'GARAGE & PURCHASE DATES',collection:'Collection',acquired:'Acquired',mBuy:'PURCHASE',mWins:'WINS',mWheel:'WHEEL',mFree:'STARTER',unknown:'date not recorded',lockedLeft:'Still locked',reqWins:'wins',
-statTitle:'FULL STATISTICS',avaTitle:'AVATAR',avaHint:'Basic avatars are free. Premium — 50,000 $. Uploading your own photo — 10,000 $.',avaUp:'Upload photo',avaSaved:'Avatar updated',avaBad:'Could not read the image',avaBought:'Premium avatar purchased!',avaNoMoney:'Not enough coins to buy',
-nickTitle:'NICKNAME',nickHint:'3–16 chars: letters, digits, _ - space. Changeable once a week.',nickSave:'SAVE',nickOk:'Change available now',nickWait:'Next change in',days:'days',nickBad:'Invalid nickname (3–16 chars)',nickSaved:'Nickname changed!',
-langTitle:'PROFILE LANGUAGE',themeTitle:'PROFILE ACCENT',dangerTitle:'DANGER ZONE',dangerHint:'Deletes profile, stats, coins, cars and home from this browser.',dangerBtn:'RESET ALL DATA',dangerArm:'SURE? CLICK AGAIN',
-fSelect:'SELECT PROFILE',fSelectD:'All profile info gets selected on the page and copied to the clipboard — paste it anywhere.',fSelectBtn:'SELECT & COPY',
-fDownload:'DOWNLOAD PROFILE',fDownloadD:'Saves the profile as an A4 PDF: avatar, nickname, full statistics and garage with dates.',fDownloadBtn:'DOWNLOAD PDF',
-fShare:'SHARE PROFILE',fShareD:'Creates a profile screenshot card (PNG). Send it to friends or save it to your device.',fShareBtn:'TAKE SCREENSHOT',
-preview:'CARD PREVIEW',copied:'Profile selected & copied to clipboard',selected:'Profile selected — press Ctrl+C',pdfSaved:'PDF profile saved',shotSaved:'Profile screenshot saved',shotTitle:'📸 PROFILE SCREENSHOT',dlPng:'DOWNLOAD PNG',share:'SHARE',close:'CLOSE',generated:'Generated',editNick:'Change nickname',changeAva:'Change avatar',carLine:'Garage',nick:'Nickname',lvl:'rank progress',free:'FREE'}
+balance:'Coin balance',collected:'Coins picked up on map',earned:'Total money earned',totalDrift:'Lifetime drift points',best:'Best drift session',wins:'Win points',races:'Races completed',driftWins:'Drift challenges passed',streak:'Best daily streak',carsOwned:'Cars in garage',
+pcs:'pcs',val:'worth',garageTitle:'GARAGE & PURCHASE DATES',collection:'Collection',mBuy:'PURCHASE',mWins:'WINS',mWheel:'WHEEL',mFree:'STARTER',mShop:'SHOP',unknown:'date not recorded',lockedLeft:'Still locked',reqWins:'wins',
+statTitle:'FULL STATISTICS',avaTitle:'AVATAR',avaHint:'Basic avatars are free. Premium — 50,000 $. Upload photo — 10,000 $.',avaUp:'Upload photo',avaSaved:'Avatar updated',avaBad:'Could not read the image',avaBought:'Premium avatar purchased!',avaNoMoney:'Not enough coins',
+nickTitle:'NICKNAME',nickHint:'3–16 chars. Changeable once a week.',nickSave:'SAVE',nickOk:'Change available now',nickWait:'Next change in',days:'days',nickBad:'Invalid nickname (3–16 chars)',nickSaved:'Nickname changed!',
+langTitle:'PROFILE LANGUAGE',themeTitle:'PROFILE ACCENT',dangerTitle:'DANGER ZONE',dangerHint:'Deletes profile, stats, coins, cars, tuning and purchases.',dangerBtn:'RESET ALL DATA',dangerArm:'SURE? CLICK AGAIN',
+fSelect:'SELECT PROFILE',fSelectD:'All profile info gets selected and copied to the clipboard.',fSelectBtn:'SELECT & COPY',
+fDownload:'DOWNLOAD PROFILE',fDownloadD:'Saves the profile as an A4 PDF.',fDownloadBtn:'DOWNLOAD PDF',
+fShare:'SHARE PROFILE',fShareD:'Creates a profile screenshot card (PNG).',fShareBtn:'TAKE SCREENSHOT',
+preview:'CARD PREVIEW',copied:'Profile selected & copied',selected:'Profile selected — press Ctrl+C',pdfSaved:'PDF profile saved',shotSaved:'Screenshot saved',shotTitle:'📸 PROFILE SCREENSHOT',dlPng:'DOWNLOAD PNG',share:'SHARE',close:'CLOSE',generated:'Generated',editNick:'Change nickname',changeAva:'Change avatar',nick:'Nickname'}
 };
 const t=k=>(T[profile.lang]||T.ru)[k]||T.ru[k]||k;
 const fmtDate=ts=>ts?new Date(ts).toLocaleDateString(profile.lang==='en'?'en-GB':'ru-RU',{day:'2-digit',month:'short',year:'numeric'}):'—';
@@ -507,23 +649,17 @@ trophy:'M7 3h10v2h4v3a5 5 0 01-5 5h-.4A6 6 0 0113 15.9V18h3v3H8v-3h3v-2.1A6 6 0 
 drift:'M4 18c4-2 5.5-8 4.5-12l3 1c1 5-1.5 10-5.5 12L4 18zm8 1c4-2 6-8 5-13l3 1c1 6-2.5 11-6.5 13L12 19z',
 skull:'M12 2a8 8 0 00-8 8c0 3 2 5 4 6v4h3v-2h2v2h3v-4c2-1 4-3 4-6a8 8 0 00-8-8zM9 12a2 2 0 110-4 2 2 0 010 4zm6 0a2 2 0 110-4 2 2 0 010 4z'};
 const AVATARS=[
-{id:'a0',c1:'#FF5252',c2:'#7a1020',icon:'car',price:0},
-{id:'a1',c1:'#FFD600',c2:'#a86a00',icon:'bolt',price:0},
-{id:'a2',c1:'#4FC3F7',c2:'#0b3f66',icon:'drift',price:0},
-{id:'a3',c1:'#00E676',c2:'#065f34',icon:'wheel',price:0},
-{id:'a4',c1:'#ff5ce1',c2:'#5c0f52',icon:'flame',price:AVATAR_PREMIUM_COST},
-{id:'a5',c1:'#7C4DFF',c2:'#2a1065',icon:'helmet',price:AVATAR_PREMIUM_COST},
-{id:'a6',c1:'#FF9800',c2:'#8a3c00',icon:'flag',price:AVATAR_PREMIUM_COST},
-{id:'a7',c1:'#00E5FF',c2:'#054b5c',icon:'star',price:AVATAR_PREMIUM_COST},
-{id:'a8',c1:'#f5f5f5',c2:'#5a6270',icon:'skull',price:AVATAR_PREMIUM_COST},
-{id:'a9',c1:'#FFD700',c2:'#7a5a10',icon:'crown',price:AVATAR_PREMIUM_COST},
-{id:'a10',c1:'#69F0AE',c2:'#0f5c46',icon:'gear',price:AVATAR_PREMIUM_COST},
-{id:'a11',c1:'#FF1744',c2:'#4a0a18',icon:'trophy',price:AVATAR_PREMIUM_COST}];
+{id:'a0',c1:'#FF5252',c2:'#7a1020',icon:'car',price:0},{id:'a1',c1:'#FFD600',c2:'#a86a00',icon:'bolt',price:0},
+{id:'a2',c1:'#4FC3F7',c2:'#0b3f66',icon:'drift',price:0},{id:'a3',c1:'#00E676',c2:'#065f34',icon:'wheel',price:0},
+{id:'a4',c1:'#ff5ce1',c2:'#5c0f52',icon:'flame',price:AVATAR_PREMIUM_COST},{id:'a5',c1:'#7C4DFF',c2:'#2a1065',icon:'helmet',price:AVATAR_PREMIUM_COST},
+{id:'a6',c1:'#FF9800',c2:'#8a3c00',icon:'flag',price:AVATAR_PREMIUM_COST},{id:'a7',c1:'#00E5FF',c2:'#054b5c',icon:'star',price:AVATAR_PREMIUM_COST},
+{id:'a8',c1:'#f5f5f5',c2:'#5a6270',icon:'skull',price:AVATAR_PREMIUM_COST},{id:'a9',c1:'#FFD700',c2:'#7a5a10',icon:'crown',price:AVATAR_PREMIUM_COST},
+{id:'a10',c1:'#69F0AE',c2:'#0f5c46',icon:'gear',price:AVATAR_PREMIUM_COST},{id:'a11',c1:'#FF1744',c2:'#4a0a18',icon:'trophy',price:AVATAR_PREMIUM_COST}];
 let avaUid=0;
 function avatarMarkup(px){
 if(profile.avatar==='custom'&&profile.custom)return `<img src="${profile.custom}" alt="" style="width:${px}px;height:${px}px;object-fit:cover;display:block">`;
-const a=AVATARS.find(v=>v.id===profile.avatar)||AVATARS[0];
-return `<svg width="${px}" height="${px}" viewBox="0 0 96 96"><defs><linearGradient id="ag${++avaUid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.c1}"/><stop offset="1" stop-color="${a.c2}"/></linearGradient></defs><rect width="96" height="96" rx="26" fill="url(#ag${avaUid})"/><rect x="3" y="3" width="90" height="90" rx="23" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><g transform="translate(24 24) scale(2)" fill="#fff" fill-opacity=".96"><path d="${AV_ICONS[a.icon]}"/></g></svg>`;}
+const a=AVATARS.find(v=>v.id===profile.avatar)||AVATARS[0];const gid='ag'+(++avaUid);
+return `<svg width="${px}" height="${px}" viewBox="0 0 96 96"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.c1}"/><stop offset="1" stop-color="${a.c2}"/></linearGradient></defs><rect width="96" height="96" rx="26" fill="url(#${gid})"/><rect x="3" y="3" width="90" height="90" rx="23" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><g transform="translate(24 24) scale(2)" fill="#fff" fill-opacity=".96"><path d="${AV_ICONS[a.icon]}"/></g></svg>`;}
 function avatarSVGString(){const a=AVATARS.find(v=>v.id===profile.avatar)||AVATARS[0];
 return `<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 96 96"><defs><linearGradient id="agx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a.c1}"/><stop offset="1" stop-color="${a.c2}"/></linearGradient></defs><rect width="96" height="96" rx="26" fill="url(#agx)"/><rect x="3" y="3" width="90" height="90" rx="23" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="2"/><g transform="translate(24 24) scale(2)" fill="#fff" fill-opacity=".96"><path d="${AV_ICONS[a.icon]}"/></g></svg>`;}
 function avatarImg(){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);
@@ -532,6 +668,24 @@ function rankInfo(w){let cur=RANKS[0],next=null;for(let i=0;i<RANKS.length;i++){
 const name=profile.lang==='en'?cur[2]:cur[1];const nextName=next?(profile.lang==='en'?next[2]:next[1]):null;
 const pct=next?clamp((w-cur[0])/(next[0]-cur[0])*100,0,100):100;return{name,next,nextName,pct};}
 function updateBanner(){$('bannerAva').innerHTML=avatarMarkup(38);$('bannerNick').textContent=profile.nick;}
+
+/* ═════════ ТЮНИНГ: ЦВЕТА ДЫМА И СЛЕДОВ (платно) ═════════ */
+const SMOKE_COST=15000,SKID_COST=10000;
+const SMOKE_DEFAULT='#c8c8c8',SKID_DEFAULT='#111111';
+let smokeColors=lsJSON('driftCitySmokeColors',{});
+let skidColors=lsJSON('driftCitySkidColors',{});
+let ownedSmoke=lsJSON('driftCityOwnedSmoke',{});
+let ownedSkid=lsJSON('driftCityOwnedSkid',{});
+Object.keys(smokeColors).forEach(id=>{ownedSmoke[id]=ownedSmoke[id]||[];if(!ownedSmoke[id].includes(smokeColors[id]))ownedSmoke[id].push(smokeColors[id]);});
+Object.keys(skidColors).forEach(id=>{ownedSkid[id]=ownedSkid[id]||[];if(!ownedSkid[id].includes(skidColors[id]))ownedSkid[id].push(skidColors[id]);});
+lsSet('driftCityOwnedSmoke',JSON.stringify(ownedSmoke));lsSet('driftCityOwnedSkid',JSON.stringify(ownedSkid));
+const SMOKE_PALETTE=[SMOKE_DEFAULT,'#ffffff','#8a8a8a','#2a2a2a','#00E676','#4FC3F7','#00E5FF','#1976D2','#7C4DFF','#ff5ce1','#FF5252','#FF9800','#FFEB3B'];
+const SKID_PALETTE=[SKID_DEFAULT,'#3a3a3a','#00E676','#4FC3F7','#00E5FF','#7C4DFF','#ff5ce1','#FF5252','#FF9800','#FFEB3B','#ffffff'];
+function getSmokeColor(id){return smokeColors[id||selectedCarId]||SMOKE_DEFAULT;}
+function getSkidColor(id){return skidColors[id||selectedCarId]||SKID_DEFAULT;}
+function ownsSmoke(id,c){return c===SMOKE_DEFAULT||(ownedSmoke[id]||[]).includes(c);}
+function ownsSkid(id,c){return c===SKID_DEFAULT||(ownedSkid[id]||[]).includes(c);}
+function saveTuning(){lsSet('driftCitySmokeColors',JSON.stringify(smokeColors));lsSet('driftCitySkidColors',JSON.stringify(skidColors));lsSet('driftCityOwnedSmoke',JSON.stringify(ownedSmoke));lsSet('driftCityOwnedSkid',JSON.stringify(ownedSkid));}
 
 /* ═════════ СЦЕНА / МИР ═════════ */
 const scene=new THREE.Scene();
@@ -553,7 +707,6 @@ sunLight.shadow.camera.top=120;sunLight.shadow.camera.bottom=-120;
 sunLight.shadow.camera.far=400;sunLight.shadow.bias=-0.001;
 scene.add(sunLight);
 scene.add(new THREE.HemisphereLight(0x8899cc,0x223344,0.5));
-
 const LAKE={x:100,z:100,rSlope:62,rBottom:56,depth:2.4};
 const RALLY={x0:-400,x1:-207,z0:-400,z1:-7,cx:-303.5,cz:-203.5,ax:70,bz:170,bed:3.5,bank:10,depth:2.2};
 function rallyDist(x,z){const u=(x-RALLY.cx)/RALLY.ax,v=(z-RALLY.cz)/RALLY.bz;const k=Math.hypot(u,v);const g=Math.hypot(u/RALLY.ax,v/RALLY.bz);return Math.abs(k-1)/Math.max(g,1e-6);}
@@ -739,18 +892,19 @@ buildingColliders.push({minX:cx-sx/2,maxX:cx+sx/2,minZ:cz-sz/2,maxZ:cz+sz/2});})
 }
 /* ═════════ ЭКОНОМИКА ═════════ */
 const COIN_KEY='driftCityCoins';
-let coins=(()=>{try{return Math.max(0,parseInt(localStorage.getItem(COIN_KEY),10)||0);}catch(e){return 0;}})();
+let coins=Math.max(0,parseInt(lsGet(COIN_KEY,'0'),10)||0);
 function saveCoins(){lsSet(COIN_KEY,String(coins));}
 const EARN_KEY='driftCityEarned';
-let totalEarned=(()=>{try{return Math.max(0,parseInt(localStorage.getItem(EARN_KEY),10)||0);}catch(e){return 0;}})();
+let totalEarned=Math.max(0,parseInt(lsGet(EARN_KEY,'0'),10)||0);
 const RACES_KEY='driftCityRaces';
-let racesDone=(()=>{try{return Math.max(0,parseInt(localStorage.getItem(RACES_KEY),10)||0);}catch(e){return 0;}})();
+let racesDone=Math.max(0,parseInt(lsGet(RACES_KEY,'0'),10)||0);
 const BESTDRIFT_KEY='driftCityBestDrift';
-let bestDrift=(()=>{try{return Math.max(0,parseInt(localStorage.getItem(BESTDRIFT_KEY),10)||0);}catch(e){return 0;}})();
+let bestDrift=Math.max(0,parseInt(lsGet(BESTDRIFT_KEY,'0'),10)||0);
 function updateCoinsUI(){
 const tc=fmtCoins(coins);
 $('menuCoins').textContent=tc;$('gMoney').textContent=tc;$('playCoins').textContent=tc;$('wheelMoney').textContent=tc;
-if(gameState==='profile'){$('pCoins').textContent=tc;}
+$('shopCoins').textContent=tc;
+if(gameState==='profile')$('pCoins').textContent=tc;
 }
 function addCoins(n,src='race'){
 coins+=n;totalEarned+=n;saveCoins();lsSet(EARN_KEY,String(totalEarned));
@@ -854,8 +1008,8 @@ head.position.set(pole.position.x,18.5,pole.position.z);head.lookAt(cx,0,cz);sce
 /* дом */
 const HOME_KEY='driftCityHome';
 const WEEK_MS=7*86400000,DAY_MS=86400000;
-let homeData=(()=>{try{const d=JSON.parse(localStorage.getItem(HOME_KEY));
-if(d&&typeof d==='object')return{x:+d.x||0,z:+d.z||0,lastMove:+d.lastMove||0,has:!!d.has};}catch(e){}
+let homeData=(()=>{const d=lsJSON(HOME_KEY,null);
+if(d&&typeof d==='object')return{x:+d.x||0,z:+d.z||0,lastMove:+d.lastMove||0,has:!!d.has};
 return{x:0,z:0,lastMove:0,has:false};})();
 function saveHome(){lsSet(HOME_KEY,JSON.stringify(homeData));}
 let homeIdx=null;
@@ -907,7 +1061,7 @@ const treeSpots=[];let ttries=0;
 const canPlaceTree=(x,z,spacing)=>{
 if(x<RALLY.x0+4||x>RALLY.x1-4||z<RALLY.z0+4||z>RALLY.z1-4)return false;
 if(Math.abs(x+200)<roadHalf+3.5)return false;
-for(const b of buildingColliders)if(x>b.minX-2.5&&x<b.maxX+2.5&&z>b.minZ-2.5&&z<b.maxZ+2.5)return false;
+for(const b of buildingColliders)if(x>b.minX-2.5&&x<b.maxX+2.5&&z>b.minZ-2.5&&z>b.maxZ+2.5)return false;
 for(const tr of treeSpots)if(Math.hypot(x-tr.x,z-tr.z)<spacing)return false;
 return true;};
 {
@@ -996,7 +1150,7 @@ buildingColliders.push({minX:sp.x-0.7*sp.s,maxX:sp.x+0.7*sp.s,minZ:sp.z-0.7*sp.s
 if(rc1.instanceColor)rc1.instanceColor.needsUpdate=true;
 if(rc2.instanceColor)rc2.instanceColor.needsUpdate=true;
 }
-/* озеро: пристань/киоски/бутик */
+/* озеро */
 {
 const addRotBox=(cx,cz,rotY,w,d)=>{
 const ex=Math.abs(Math.cos(rotY))*w/2+Math.abs(Math.sin(rotY))*d/2;
@@ -1213,6 +1367,8 @@ const CAR_DEFS=[
 {id:'nosok',name:'HUNDA NOSOK (Honda NSX Liberty Walk)',color:0xFF6F00,cabinColor:0x111111,modelUrl:'vehicle_-_honda_nsx_liberty_walk.glb',stats:{speed:97,accel:95,handling:95},bodyW:1.920,bodyH:1.200,bodyL:4.500,maxSpeedKmh:335,mass:1420,wheelRadius:0.325,gearRatios:[3.200,2.100,1.500,1.150,0.900,0.720],finalDrive:3.700,drivetrainEfficiency:0.92,torqueCurve:[{rpm:800,torque:350},{rpm:1500,torque:550},{rpm:2500,torque:680},{rpm:3500,torque:720},{rpm:4500,torque:710},{rpm:5500,torque:680},{rpm:6500,torque:620},{rpm:7500,torque:550},{rpm:8200,torque:0}],idleRpm:900,redlineRpm:8000,maxRpm:8200,shiftUpRpm:7800,shiftDownRpm:2800,cd:0.32,frontalArea:1.90,rollingResistance:0.013,airDensity:1.225,handbrakeDecel:4300,handbrakeGrip:0.990,handbrakeDriftMult:1.9,isAWD:false,botSpeedMult:0.85}
 ];
 let selectedCarId='pego602';
+const carName=id=>(CAR_DEFS.find(d=>d.id===id)||{}).name||id;
+const carColor=id=>'#'+((CAR_DEFS.find(d=>d.id===id)||{color:0x888888}).color).toString(16).padStart(6,'0');
 const sharedWheelMat=new THREE.MeshStandardMaterial({color:0x0A0A0A,roughness:0.9});
 const sharedRimMat=new THREE.MeshStandardMaterial({color:0xC0C0C0,metalness:0.95,roughness:0.15});
 const sharedDarkMat=new THREE.MeshStandardMaterial({color:0x151515,roughness:0.8});
@@ -1265,7 +1421,7 @@ const CLASS_COLORS={S:'#00E676',X:'#4FC3F7',PRO:'#FFD600'};
 const GARAGE_ORDER=[...CAR_CLASSES.S,...CAR_CLASSES.X,...CAR_CLASSES.PRO];
 const classOf=id=>CAR_CLASSES.S.includes(id)?'S':CAR_CLASSES.X.includes(id)?'X':'PRO';
 const WINS_KEY='driftCityRaceWins';
-let raceWins=(()=>{try{return Math.max(0,parseInt(localStorage.getItem(WINS_KEY),10)||0);}catch(e){return 0;}})();
+let raceWins=Math.max(0,parseInt(lsGet(WINS_KEY,'0'),10)||0);
 const CAR_UNLOCK_WINS={
 pego602:0,beemwa3:30,djmc1:50,rigal:80,dustun:75,
 supra:111,neasun:120,neasun810x:100,sitivies:135,hunda20:190,hendikoup:165,beemwa40:138,soser:150,vrangler:145,rex7:232,neasun730z:260,
@@ -1274,10 +1430,10 @@ lantsetm:200,giti:288,porsh999:300,ferurie884:400,komar:200,korvetc8:333,vaiper:
 const COIN_PRICES={
 pego602:0,beemwa3:45000,djmc1:65000,rigal:80000,dustun:75000,
 supra:150000,neasun:120000,neasun810x:100000,sitivies:135000,hunda20:180000,hendikoup:170000,beemwa40:140000,soser:165000,vrangler:145000,rex7:200000,neasun730z:550000,
-lantsetm:250000,giti:1000000,porsh999:600000,ferurie884:800000,komar:200000,korvetc8:1110000,vaiper:255555,nosok:650000,korvet:1500000
+lantsetm:250000,giti:1000000,porsh999:600000,ferurie884:800000,komar:200000,korvetc8:2000000,vaiper:255555,nosok:650000,korvet:1500000
 };
 const OWNED_KEY='driftCityOwnedCars';
-let ownedCars=(()=>{try{return JSON.parse(localStorage.getItem(OWNED_KEY))||[];}catch(e){return[];}})();
+let ownedCars=lsJSON(OWNED_KEY,[]);
 const saveOwnedCars=()=>lsSet(OWNED_KEY,JSON.stringify(ownedCars));
 const carUnlocked=id=>(COIN_PRICES[id]||0)===0||ownedCars.includes(id)||raceWins>=(CAR_UNLOCK_WINS[id]||0);
 const unlockedCount=()=>GARAGE_ORDER.filter(carUnlocked).length;
@@ -1288,31 +1444,36 @@ if(!carLog.pego602)carLog.pego602={t:profile.created,m:'free'};
 ownedCars.forEach(id=>{if(!carLog[id])carLog[id]={t:null,m:'buy'};});
 GARAGE_ORDER.forEach(id=>{if(id!=='pego602'&&!carLog[id]&&raceWins>=(CAR_UNLOCK_WINS[id]||0)&&(CAR_UNLOCK_WINS[id]||0)>0)carLog[id]={t:null,m:'wins'};});
 saveCarLog();}
-function addRaceWin(){raceWins++;lsSet(WINS_KEY,String(raceWins));logNewUnlocks('wins');updateWinsUI();}
+function addRaceWins(n){raceWins+=n;lsSet(WINS_KEY,String(raceWins));logNewUnlocks('wins');updateWinsUI();}
+function addRaceWin(){addRaceWins(1);}
 function updateWinsUI(){$('menuWins').textContent=raceWins;if(gameState==='profile')$('pWins').textContent=raceWins;refreshGarageLocks();updateGarageUI();}
 function buyCar(id){
 const price=COIN_PRICES[id]||0;
 if(price===0||carUnlocked(id)||coins<price)return false;
 coins-=price;saveCoins();ownedCars.push(id);saveOwnedCars();logCar(id,'buy');updateCoinsUI();
-toast('🚗 КУПЛЕНО: '+(CAR_DEFS.find(d=>d.id===id)||{}).name);
+toast('🚗 КУПЛЕНО: '+carName(id));
 sfx.buy();confettiBurst();refreshGarageLocks();
 return true;}
 
-/* ═════════ СЛЕДЫ ШИН И ДЫМ ═════════ */
+/* ═════════ СЛЕДЫ ШИН (цветные) И ДЫМ ═════════ */
 const MAX_SKID=2000;
 const skidPositions=new Float32Array(MAX_SKID*4*3);
+const skidColorArr=new Float32Array(MAX_SKID*4*3);
 const skidIndices=new Uint32Array(MAX_SKID*6);
 for(let i=0;i<MAX_SKID;i++){const v=i*4;
 skidIndices[i*6]=v;skidIndices[i*6+1]=v+1;skidIndices[i*6+2]=v+2;
 skidIndices[i*6+3]=v;skidIndices[i*6+4]=v+2;skidIndices[i*6+5]=v+3;}
 const skidGeo=new THREE.BufferGeometry();
 skidGeo.setAttribute('position',new THREE.BufferAttribute(skidPositions,3));
+skidGeo.setAttribute('color',new THREE.BufferAttribute(skidColorArr,3));
 skidGeo.setIndex(new THREE.BufferAttribute(skidIndices,1));
 skidGeo.setDrawRange(0,0);
-const skidMesh=new THREE.Mesh(skidGeo,new THREE.MeshBasicMaterial({color:0x000000,transparent:true,opacity:0.45,depthWrite:false,side:THREE.DoubleSide}));
+const skidMesh=new THREE.Mesh(skidGeo,new THREE.MeshBasicMaterial({color:0xffffff,vertexColors:true,transparent:true,opacity:0.55,depthWrite:false,side:THREE.DoubleSide}));
 skidMesh.frustumCulled=false;scene.add(skidMesh);
 let skidCount=0,skidHead=0;
-function addSkidMark(x,z,angle){
+const _skidCol=new THREE.Color();
+function addSkidMark(x,z,angle,hex){
+_skidCol.set(hex||getSkidColor());
 const halfLen=0.45,halfWid=0.18;
 const cos=Math.cos(angle),sin=Math.sin(angle);
 const fx=sin*halfLen,fz=cos*halfLen,rx=cos*halfWid,rz=-sin*halfWid;
@@ -1321,15 +1482,18 @@ skidPositions[i]=x-fx-rx;skidPositions[i+1]=skidY;skidPositions[i+2]=z-fz-rz;
 skidPositions[i+3]=x-fx+rx;skidPositions[i+4]=skidY;skidPositions[i+5]=z-fz+rz;
 skidPositions[i+6]=x+fx+rx;skidPositions[i+7]=skidY;skidPositions[i+8]=z+fz+rz;
 skidPositions[i+9]=x+fx-rx;skidPositions[i+10]=skidY;skidPositions[i+11]=z+fz-rz;
+for(let k=0;k<4;k++){skidColorArr[i+k*3]=_skidCol.r;skidColorArr[i+k*3+1]=_skidCol.g;skidColorArr[i+k*3+2]=_skidCol.b;}
 skidHead=(skidHead+1)%MAX_SKID;skidCount=Math.min(skidCount+1,MAX_SKID);
-skidGeo.attributes.position.needsUpdate=true;skidGeo.setDrawRange(0,skidCount*6);}
+skidGeo.attributes.position.needsUpdate=true;skidGeo.attributes.color.needsUpdate=true;
+skidGeo.setDrawRange(0,skidCount*6);}
 function clearSkidMarks(){skidCount=0;skidHead=0;skidGeo.setDrawRange(0,0);}
 const smokeParticles=[];
 const smokeGeo=new THREE.SphereGeometry(0.4,8,8);
 const smokeMat=new THREE.MeshBasicMaterial({color:0xcccccc,transparent:true,opacity:0.6,depthWrite:false});
-function spawnSmoke(x,z){
+function spawnSmoke(x,z,color){
 if(smokeParticles.length>100)return;
 const smoke=new THREE.Mesh(smokeGeo,smokeMat.clone());
+smoke.material.color.set(color||getSmokeColor());
 smoke.position.set(x+(Math.random()-0.5),0.2,z+(Math.random()-0.5));
 smoke.userData={life:1.0,vy:1.5+Math.random(),vx:(Math.random()-0.5)*0.5,vz:(Math.random()-0.5)*0.5};
 scene.add(smoke);smokeParticles.push(smoke);}
@@ -1559,14 +1723,18 @@ if(shouldDrawSkid){
 const rearL_local={x:-0.9,z:-1.4},rearR_local={x:0.9,z:-1.4};
 const rearL_world={x:carState.posX+nCos*rearL_local.x+nSin*rearL_local.z,z:carState.posZ-nSin*rearL_local.x+nCos*rearL_local.z};
 const rearR_world={x:carState.posX+nCos*rearR_local.x+nSin*rearR_local.z,z:carState.posZ-nSin*rearR_local.x+nCos*rearR_local.z};
+const skidHex=getSkidColor();
 [rearL_world,rearR_world].forEach((pos,i)=>{
 if(lastSkidPositions[i]){
 const dx=pos.x-lastSkidPositions[i].x,dz=pos.z-lastSkidPositions[i].z;
 if(Math.sqrt(dx*dx+dz*dz)>0.25){
-addSkidMark((pos.x+lastSkidPositions[i].x)/2,(pos.z+lastSkidPositions[i].z)/2,Math.atan2(dx,dz));
+addSkidMark((pos.x+lastSkidPositions[i].x)/2,(pos.z+lastSkidPositions[i].z)/2,Math.atan2(dx,dz),skidHex);
 lastSkidPositions[i]={x:pos.x,z:pos.z};}}
 else lastSkidPositions[i]={x:pos.x,z:pos.z};});
-if(finalSpeed>10&&Math.random()<0.4){spawnSmoke(rearL_world.x,rearL_world.z);spawnSmoke(rearR_world.x,rearR_world.z);}
+if(finalSpeed>10&&Math.random()<0.4){
+const sc=getSmokeColor();
+spawnSmoke(rearL_world.x,rearL_world.z,sc);
+spawnSmoke(rearR_world.x,rearR_world.z,sc);}
 }else{lastSkidPositions[0]=null;lastSkidPositions[1]=null;}
 car.position.set(carState.posX,getGroundY(carState.posX,carState.posZ),carState.posZ);
 car.rotation.y=carState.angle;
@@ -1792,14 +1960,18 @@ raceArrow.visible=false;raceHudEl.classList.remove('active');}
 function finishRace(success){
 cancelRace();flushDrift();
 racesDone++;lsSet(RACES_KEY,String(racesDone));
+const pend=dailyPending;dailyPending=null;
 let dailyNote='';
 if(success&&raceState.isDaily){
 const key=dailyDateKey(0);
 if(dailyData.lastDone!==key){
 dailyData.streak=(dailyData.lastDone===dailyDateKey(-1))?dailyData.streak+1:1;
 dailyData.lastDone=key;dailyData.best=Math.max(dailyData.best,dailyData.streak);
-saveDaily();updateDailyUI();}
-dailyNote=' | Вызов пройден: ряд '+dailyData.streak+' '+pluralDays(dailyData.streak)+'!';}
+saveDaily();updateDailyUI();
+const rw=pend?pend.reward:dailyReward(dailyData.streak);
+addCoins(rw,'race');
+dailyNote=' | ДЕНЬ '+dailyData.streak+' ПРОЙДЕН: +'+fmtCoins(rw)+' $';}
+else dailyNote='';}
 if(raceState.mode==='drift'){
 const pts=Math.round(carState.driftScore);
 if(pts>bestDrift){bestDrift=pts;lsSet(BESTDRIFT_KEY,String(bestDrift));}
@@ -1871,7 +2043,7 @@ if(left>0)raceBtn.textContent='ЗАКРЫТО: '+Math.ceil(left/1000);
 else if(raceBtn.textContent!=='ГОНКА')raceBtn.textContent='ГОНКА';},300);
 let raceMode='race';
 const DRIFT_TARGET=3000,DRIFT_STEP=1500,DRIFT_TIME=90,DRIFT_KEY='driftCityDriftWins';
-let driftWins=(()=>{try{return Math.max(0,parseInt(localStorage.getItem(DRIFT_KEY),10)||0);}catch(e){return 0;}})();
+let driftWins=Math.max(0,parseInt(lsGet(DRIFT_KEY,'0'),10)||0);
 const currentDriftTarget=()=>DRIFT_TARGET+driftWins*DRIFT_STEP;
 const modeBtn=$('mode-btn'),mapBtn=$('map-btn');
 modeBtn.addEventListener('click',()=>{
@@ -1925,32 +2097,63 @@ const[cxm,czm]=mmXY(carState.posX,carState.posZ);
 mmCtx.save();mmCtx.translate(cxm,czm);mmCtx.rotate(Math.PI-carState.angle);
 mmCtx.fillStyle='#ffffff';mmCtx.beginPath();mmCtx.moveTo(0,-11);mmCtx.lineTo(7,8);mmCtx.lineTo(-7,8);mmCtx.closePath();mmCtx.fill();mmCtx.restore();}
 
-/* ═════════ ЕЖЕДНЕВНЫЙ ВЫЗОВ ═════════ */
+/* ═════════ ЕЖЕДНЕВНАЯ ГОНКА: ЛЕНТА ДНЕЙ ═════════ */
 const DAILY_KEY='driftCityDaily';
 function dailyDateKey(offsetDays=0){const d=new Date();d.setDate(d.getDate()+offsetDays);
 return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
 function pluralDays(n){const m10=n%10,m100=n%100;
 if(m10===1&&m100!==11)return'день';if(m10>=2&&m10<=4&&(m100<12||m100>14))return'дня';return'дней';}
-let dailyData=(()=>{try{const d=JSON.parse(localStorage.getItem(DAILY_KEY));
-if(d&&typeof d==='object')return{lastDone:d.lastDone||null,streak:d.streak||0,best:d.best||0};}catch(e){}
+let dailyData=(()=>{const d=lsJSON(DAILY_KEY,null);
+if(d&&typeof d==='object')return{lastDone:d.lastDone||null,streak:d.streak||0,best:d.best||0};
 return{lastDone:null,streak:0,best:0};})();
 function saveDaily(){lsSet(DAILY_KEY,JSON.stringify(dailyData));}
 if(dailyData.lastDone&&dailyData.lastDone!==dailyDateKey(0)&&dailyData.lastDone!==dailyDateKey(-1)){dailyData.streak=0;saveDaily();}
+function dailyReward(d){return Math.min(25000,Math.round((3000+(d-1)*750)/250)*250);}
+let dailyPending=null;
 const dailyBtn=$('daily-btn'),dailyModalEl=$('daily-modal');
+const ICO_LOCK='<svg viewBox="0 0 24 24" fill="#8a93ad"><path d="M12 2a5 5 0 00-5 5v3H6a2 2 0 00-2 2v8a2 2 0 002 2h12a2 2 0 002-2v-8a2 2 0 00-2-2h-1V7a5 5 0 00-5-5zm-3 8V7a3 3 0 016 0v3H9z"/></svg>';
+const ICO_TROPHY='<svg viewBox="0 0 24 24" fill="#FFD600"><path d="M7 3h10v2h4v3a5 5 0 01-5 5h-.4A6 6 0 0113 15.9V18h3v3H8v-3h3v-2.1A6 6 0 018.4 13H8a5 5 0 01-5-5V5h4V3zM5 7v1a3 3 0 003 3V7H5zm14 0h-3v4a3 3 0 003-3V7z"/></svg>';
+const ICO_CHECK='<svg viewBox="0 0 24 24" fill="#00E676"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg>';
+const COIN='<span class="coin-ico"></span>';
+function renderDailyTrack(){
+const track=$('dailyTrack');if(!track)return;
+const done=dailyData.lastDone===dailyDateKey(0);
+const st=dailyData.streak;
+const startDay=done?Math.max(1,st):st+1;
+let html='';
+for(let i=0;i<7;i++){
+const d=startDay+i;
+let state='locked',status='ЗАВЕРШИТЕ ДЕНЬ '+(d-1),icon=ICO_LOCK;
+if(done&&d===st){state='done';status='ПРОЙДЕНО СЕГОДНЯ';icon=ICO_CHECK;}
+else if(!done&&d===st+1){state='active';status='';icon=ICO_TROPHY;}
+else if(d===(done?st+1:st+2)){state='tomorrow';status='ОТКРОЕТСЯ ЗАВТРА';icon=ICO_LOCK;}
+html+='<div class="day-card '+state+'"><div class="dnum">ДЕНЬ '+d+'</div><div class="dicon">'+icon+'</div>'+
+'<div class="damount">'+COIN+fmtCoins(dailyReward(d))+'</div>'+
+(state==='active'?'<button class="gobtn">ГОНИ СЕЙЧАС</button>':'<div class="dstatus">'+status+'</div>')+
+'<div class="checker"></div></div>';}
+track.innerHTML=html;
+track.querySelectorAll('.gobtn').forEach(b=>b.onclick=()=>startDailyRace());
+track.scrollLeft=0;}
 function updateDailyUI(){
 const doneToday=dailyData.lastDone===dailyDateKey(0);
 dailyBtn.style.display=doneToday?'none':'block';
 $('daily-streak').textContent=dailyData.streak+' '+pluralDays(dailyData.streak);
 $('daily-best').textContent=dailyData.best+' '+pluralDays(dailyData.best);
-$('daily-status').textContent=doneToday?'Сегодня пройдено — возвращайся завтра':'Сегодня ещё не пройдено';}
-dailyBtn.addEventListener('click',()=>{updateDailyUI();dailyModalEl.classList.remove('hidden');sfx.ui();});
-$('daily-close').addEventListener('click',()=>dailyModalEl.classList.add('hidden'));
-$('daily-start').addEventListener('click',async()=>{
+$('daily-next').textContent=fmtCoins(dailyReward(dailyData.streak+1))+' $';
+$('daily-status').textContent=doneToday
+?'Сегодня пройдено — следующий день ленты откроется завтра. Серия сохранена!'
+:'Награда растёт с каждым днём серии — не пропускай дни, иначе серия сгорит!';
+if(!dailyModalEl.classList.contains('hidden'))renderDailyTrack();}
+async function startDailyRace(){
 const left=raceLockUntil-Date.now();
-if(left>0){showRaceMsg('Гонка закрыта: попытка через '+Math.ceil(left/1000)+' с',2.5);dailyModalEl.classList.add('hidden');return;}
-if(!car)return;
-dailyModalEl.classList.add('hidden');
-await buildRaceBots();startRace(true);});
+if(left>0){showRaceMsg('Гонка закрыта: попытка через '+Math.ceil(left/1000)+' с',2.5);hideLayer('daily-modal');return;}
+if(gameState!=='play'||!car){hideLayer('daily-modal');return;}
+raceMode='race';modeBtn.textContent='РЕЖИМ: ГОНКА';mapBtn.style.opacity='1';
+dailyPending={day:dailyData.streak+1,reward:dailyReward(dailyData.streak+1)};
+hideLayer('daily-modal');
+showRaceMsg('ЕЖЕДНЕВНАЯ ГОНКА · ДЕНЬ '+dailyPending.day+' · НАГРАДА '+fmtCoins(dailyPending.reward)+' $',2.5);
+await buildRaceBots();startRace(true);}
+dailyBtn.addEventListener('click',()=>{updateDailyUI();renderDailyTrack();showLayer('daily-modal');sfx.ui();});
 updateDailyUI();
 
 /* ═════════ ДОМ ═════════ */
@@ -2075,11 +2278,12 @@ let gameState='menu';
 let garageReturn='menu';
 const showLayer=id=>$(id).classList.remove('hidden');
 const hideLayer=id=>$(id).classList.add('hidden');
-const anyModal=()=>['mSettings','mHelp','mStats','mWheel','daily-modal','mShot'].some(id=>!$(id).classList.contains('hidden'));
+const anyModal=()=>['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune'].some(id=>!$(id).classList.contains('hidden'));
 function syncUI(){
 $('menuUI').classList.toggle('hidden',gameState!=='menu');
 $('garageUI').classList.toggle('hidden',gameState!=='garage');
 $('profileUI').classList.toggle('hidden',gameState!=='profile');
+$('shopUI').classList.toggle('hidden',gameState!=='shop');
 $('playUI').classList.toggle('hidden',gameState!=='play');
 $('pauseUI').classList.toggle('hidden',gameState!=='pause');
 minimapEl.style.display=showMinimap?'block':'none';}
@@ -2141,6 +2345,12 @@ if(!garageBuilt)return;
 for(const c of garageCars){const locked=!carUnlocked(c.id);
 for(const r of c.mats){r.m.transparent=locked?true:r.tr;r.m.opacity=locked?0.35:r.op;r.m.needsUpdate=true;}
 c.ring.material.emissiveIntensity=locked?0.12:0.4;}}
+function updateTuneChips(){
+const id=GARAGE_ORDER[garageTarget];
+const s=getSmokeColor(id),k=getSkidColor(id);
+const cs=$('tuneChipSmoke'),ck=$('tuneChipSkid');
+cs.style.background=s;cs.style.color=s;
+ck.style.background=k;ck.style.color=k;}
 function updateGarageUI(){
 if(!garageBuilt)return;
 const c=garageCars[garageTarget];if(!c)return;
@@ -2162,7 +2372,8 @@ else{b.textContent='НУЖНО '+fmtCoins(price)+' $';b.disabled=true;
 $('gLockReq').textContent='🔒 или откроется за '+req+' '+pluralWins(req)+' (есть '+raceWins+')';}
 $('gLeft').disabled=garageTarget<=0;
 $('gRight').disabled=garageTarget>=GARAGE_ORDER.length-1;
-garageCars.forEach((cc,i)=>{cc.ring.material.emissiveIntensity=i===garageTarget?(carUnlocked(cc.id)?1.2:0.5):(carUnlocked(cc.id)?0.4:0.12);});}
+garageCars.forEach((cc,i)=>{cc.ring.material.emissiveIntensity=i===garageTarget?(carUnlocked(cc.id)?1.2:0.5):(carUnlocked(cc.id)?0.4:0.12);});
+updateTuneChips();}
 async function openGarage(ret){
 garageReturn=ret;initAudio();
 if(!garageBuilt){
@@ -2214,7 +2425,39 @@ $('gRight').onclick=()=>garageNav(1);
 $('gHome').onclick=closeGarage;
 $('gAction').onclick=garageActivate;
 
-/* ═════════ КОЛЕСО ФОРТУНЫ ═════════ */
+/* ═════════ ТЮНИНГ: UI ═════════ */
+function renderTunePal(el,palette,id,kind){
+const active=kind==='smoke'?getSmokeColor(id):getSkidColor(id);
+const cost=kind==='smoke'?SMOKE_COST:SKID_COST;
+el.innerHTML=palette.map(c=>{
+const owned=kind==='smoke'?ownsSmoke(id,c):ownsSkid(id,c);
+const on=c===active;
+return `<button class="tune-sw${on?' on':''}" data-col="${c}" data-kind="${kind}" style="background:${c};color:${c}">
+${owned&&!on?'<span class="own"><svg viewBox="0 0 24 24"><path d="M9 16.2L4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4L9 16.2z"/></svg></span>':''}
+${!owned?`<span class="cost">${fmtCoins(cost)} $</span>`:''}</button>`;}).join('');}
+function renderTune(){
+const id=GARAGE_ORDER[garageTarget];
+$('tuneCar').textContent=carName(id);
+renderTunePal($('tuneSmoke'),SMOKE_PALETTE,id,'smoke');
+renderTunePal($('tuneSkid'),SKID_PALETTE,id,'skid');}
+$('gTune').onclick=()=>{renderTune();showLayer('mTune');sfx.ui();};
+document.querySelectorAll('#mTune .tune-pal').forEach(el=>el.addEventListener('click',e=>{
+const b=e.target.closest('[data-col]');if(!b)return;
+const id=GARAGE_ORDER[garageTarget];
+const c=b.dataset.col,kind=b.dataset.kind;
+const cost=kind==='smoke'?SMOKE_COST:SKID_COST;
+const owned=kind==='smoke'?ownsSmoke(id,c):ownsSkid(id,c);
+if(!owned){
+if(coins<cost){toast('НЕДОСТАТОЧНО МОНЕТ ('+fmtCoins(cost)+' $)');sfx.deny();return;}
+coins-=cost;saveCoins();updateCoinsUI();
+if(kind==='smoke'){ownedSmoke[id]=ownedSmoke[id]||[];ownedSmoke[id].push(c);}
+else{ownedSkid[id]=ownedSkid[id]||[];ownedSkid[id].push(c);}
+sfx.buy();confettiBurst();toast('🎨 Цвет куплен за '+fmtCoins(cost)+' $');
+}
+if(kind==='smoke')smokeColors[id]=c;else skidColors[id]=c;
+saveTuning();renderTune();updateTuneChips();
+if(!owned)sfx.ui();else sfx.nav();}));
+ /* ═════════ КОЛЕСО ФОРТУНЫ ═════════ */
 const WHEEL=[
 {label:'1000',type:'money',value:1000,color:'#2a5a2a',w:350},
 {label:'2500',type:'money',value:2500,color:'#2a4a6a',w:250},
@@ -2256,18 +2499,199 @@ const p=WHEEL[idx];
 if(p.type==='money'){addCoins(p.value,'wheel');$('wheelResult').textContent='ВЫПАЛО: '+fmtCoins(p.value)+' $!';sfx.win();confettiBurst();}
 else{const locked=GARAGE_ORDER.filter(id=>!carUnlocked(id));
 if(locked.length){const won=locked[Math.floor(Math.random()*locked.length)];
-ownedCars.push(won);saveOwnedCars();logCar(won,'wheel');refreshGarageLocks();
-$('wheelResult').textContent='🚗 '+(CAR_DEFS.find(d=>d.id===won)||{}).name+' РАЗБЛОКИРОВАН!';
+ownedCars.push(won);saveOwnedCars();logCar(won,'wheel');refreshGarageLocks();updateGarageUI();
+$('wheelResult').textContent='🚗 '+carName(won)+' РАЗБЛОКИРОВАН!';
 sfx.buy();confettiBurst();}
 else{addCoins(50000,'wheel');$('wheelResult').textContent='ВСЕ МАШИНЫ ОТКРЫТЫ! +50 000 $';sfx.win();}}}
 drawWheel();}
 $('btnSpin').onclick=spinWheel;
 $('btnWheelBack').onclick=()=>{if(!wheelSpinning)hideLayer('mWheel');};
+function openWheel(){initAudio();drawWheel();updateCoinsUI();$('wheelResult').textContent='';showLayer('mWheel');sfx.ui();}
+
+/* ═════════ МАГАЗИН ═════════ */
+let shopTab='bundles';
+const GIFT_KEY='driftCityLastGift';
+const WIN_PACKS=[{n:1,cost:10000},{n:5,cost:50000},{n:10,cost:100000},{n:25,cost:250000}];
+function seededRand(seed){let s=2166136261;for(let i=0;i<seed.length;i++){s^=seed.charCodeAt(i);s=Math.imul(s,16777619);}
+return()=>{s=Math.imul(s^(s>>>15),2246822519);s=Math.imul(s^(s>>>13),3266489917);return((s^=s>>>16)>>>0)/4294967296;};}
+function dailyDeal(){
+const key=dailyDateKey(0);
+let d=lsJSON('driftCityShopDaily',null);
+if(!d||d.date!==key){
+const rnd=seededRand('daily'+key);
+let pool=CAR_CLASSES.X.filter(id=>!carUnlocked(id));
+if(pool.length<2)pool=pool.concat(CAR_CLASSES.S.filter(id=>id!=='pego602'&&!carUnlocked(id)));
+if(pool.length<2)pool=CAR_CLASSES.X.concat(CAR_CLASSES.S.filter(id=>id!=='pego602'));
+const iA=Math.floor(rnd()*pool.length);let iB=Math.floor(rnd()*pool.length);if(iB===iA)iB=(iB+1)%pool.length;
+const cars=[pool[iA],pool[iB]];
+const base=cars.reduce((s,id)=>s+(COIN_PRICES[id]||0),0);
+const price=Math.max(10000,Math.round(base*0.85/10000)*10000);
+d={date:key,cars,base,price,bought:false};
+lsSet('driftCityShopDaily',JSON.stringify(d));}
+return d;}
+function weekKey(){const d=new Date();const jan1=new Date(d.getFullYear(),0,1);
+return d.getFullYear()+'-W'+Math.ceil((((d-jan1)/86400000)+jan1.getDay()+1)/7);}
+function weeklyDeal(){
+const key=weekKey();
+let d=lsJSON('driftCityShopWeekly',null);
+if(!d||d.week!==key){
+const rnd=seededRand('weekly'+key);
+let pool=CAR_CLASSES.PRO.filter(id=>!carUnlocked(id));
+if(!pool.length)pool=CAR_CLASSES.PRO.concat(CAR_CLASSES.X).filter(id=>!carUnlocked(id));
+if(!pool.length)pool=CAR_CLASSES.PRO.slice();
+const car=pool[Math.floor(rnd()*pool.length)];
+const base=COIN_PRICES[car]||0;
+const price=Math.max(50000,Math.round(base*0.87/50000)*50000);
+d={week:key,car,base,price,bought:false};
+lsSet('driftCityShopWeekly',JSON.stringify(d));}
+return d;}
+function dailyDealExpired(){const e=new Date();e.setHours(19,0,0,0);return Date.now()>e.getTime();}
+function weekEndLeft(){const d=new Date();const daysLeft=(7-d.getDay())%7;
+return new Date(d.getFullYear(),d.getMonth(),d.getDate()+daysLeft+1,0,0,0,0).getTime()-Date.now();}
+function fmtHMS(ms){ms=Math.max(0,ms);const s=Math.floor(ms/1000);
+return String(Math.floor(s/3600)).padStart(2,'0')+':'+String(Math.floor(s/60)%60).padStart(2,'0')+':'+String(s%60).padStart(2,'0');}
+function shopSpend(cost){
+coins-=cost;saveCoins();updateCoinsUI();
+let bonus=0;
+if(cost>=250000){bonus=Math.floor(cost/25000);if(bonus>0)addRaceWins(bonus);}
+return bonus;}
+function bundleCost(d){
+const missing=d.cars.filter(id=>!carUnlocked(id));
+if(!missing.length)return null;
+if(missing.length===d.cars.length)return d.price;
+const mb=missing.reduce((s,id)=>s+(COIN_PRICES[id]||0),0);
+return Math.max(5000,Math.round(d.price*mb/d.base/1000)*1000);}
+function buyDailyBundle(){
+const d=dailyDeal();
+if(d.bought){toast('Набор уже куплен сегодня');sfx.deny();return;}
+if(dailyDealExpired()){toast('Предложение истекло — новое завтра');sfx.deny();return;}
+const cost=bundleCost(d);
+if(cost===null){toast('Обе машины уже в гараже');sfx.deny();return;}
+if(coins<cost){toast('НЕДОСТАТОЧНО МОНЕТ');sfx.deny();return;}
+const bonus=shopSpend(cost);
+d.cars.filter(id=>!carUnlocked(id)).forEach(id=>{ownedCars.push(id);logCar(id,'shop');});
+saveOwnedCars();d.bought=true;lsSet('driftCityShopDaily',JSON.stringify(d));
+refreshGarageLocks();updateGarageUI();renderShop();confettiBurst();sfx.buy();
+toast('🛒 Набор куплен!'+(bonus?' Бонус: +'+bonus+' '+pluralWins(bonus):''));}
+function buyWeekly(){
+const d=weeklyDeal();
+if(d.bought){toast('Предложение уже куплено');sfx.deny();return;}
+if(carUnlocked(d.car)){toast('Машина уже в гараже');sfx.deny();return;}
+if(coins<d.price){toast('НЕДОСТАТОЧНО МОНЕТ');sfx.deny();return;}
+const bonus=shopSpend(d.price);
+ownedCars.push(d.car);saveOwnedCars();logCar(d.car,'shop');
+d.bought=true;lsSet('driftCityShopWeekly',JSON.stringify(d));
+refreshGarageLocks();updateGarageUI();renderShop();confettiBurst();sfx.buy();
+toast('🛒 '+carName(d.car)+' куплен!'+(bonus?' Бонус: +'+bonus+' '+pluralWins(bonus):''));}
+function buyWinPack(p){
+if(coins<p.cost){toast('НЕДОСТАТОЧНО МОНЕТ');sfx.deny();return;}
+const bonus=shopSpend(p.cost);
+addRaceWins(p.n);
+renderShop();confettiBurst();sfx.buy();
+toast('🏆 +'+p.n+' '+pluralWins(p.n)+(bonus?' и бонус +'+bonus:''));}
+function sellCar(id){
+if(!ownedCars.includes(id)){toast('Продать можно только купленную машину');sfx.deny();return;}
+if(selectedCarId===id){toast('Сначала выберите другую машину в гараже');sfx.deny();return;}
+const refund=Math.round((COIN_PRICES[id]||0)*0.5/1000)*1000;
+ownedCars=ownedCars.filter(c=>c!==id);saveOwnedCars();
+addCoins(refund,'sell');
+refreshGarageLocks();updateGarageUI();renderShop();sfx.coin();
+toast('💸 Продано: '+carName(id)+' · +'+fmtCoins(refund)+' $');}
+function claimGift(){
+const today=new Date().toDateString();
+const last=lsGet(GIFT_KEY,'');
+if(last===today){toast('БОНУС УЖЕ ПОЛУЧЕН СЕГОДНЯ');sfx.deny();return false;}
+lsSet(GIFT_KEY,today);
+addCoins(2500,'gift');toast('🎁 ЕЖЕДНЕВНЫЙ БОНУС +2500 $');sfx.buy();confettiBurst();
+return true;}
+function carSVG(color){return `<svg viewBox="0 0 120 48" width="150" height="60"><path d="M8 34 C12 24 24 19 36 18 L48 11 C60 7 76 7 86 11 L98 18 C110 20 114 26 115 32 L115 37 L8 37 Z" fill="${color}"/><path d="M50 17 L58 12 C66 9 76 9 84 12 L92 17 Z" fill="#0e1420" opacity=".85"/><circle cx="32" cy="37" r="8" fill="#0a0a0a"/><circle cx="32" cy="37" r="3.5" fill="#c0c0c0"/><circle cx="92" cy="37" r="8" fill="#0a0a0a"/><circle cx="92" cy="37" r="3.5" fill="#c0c0c0"/></svg>`;}
+function renderShop(){
+$('shopCoins').textContent=fmtCoins(coins);
+const body=$('shopBody');
+if(shopTab==='bundles'){
+const d=dailyDeal(),w=weeklyDeal();
+const dCost=bundleCost(d);
+const dExp=dailyDealExpired();
+const wOwned=carUnlocked(w.car);
+body.innerHTML=
+`<div class="shop-card">
+<div class="shop-disc">-${Math.round((1-d.price/d.base)*100)}%</div>
+<h3>Ежедневный набор</h3>
+<div class="shop-timer${dExp?' hot':''}" id="shopDailyTimer"></div>
+<div class="shop-art">${d.cars.map(id=>carSVG(carColor(id))).join('')}</div>
+<div class="shop-contents">${d.cars.map(id=>`<span>• <b>${carName(id)}</b></span>`).join('')}</div>
+<div class="shop-old">${fmtCoins(d.base)} $</div>
+<button class="shop-buy gold" id="buyBundle" ${(d.bought||dExp||dCost===null)?'disabled':''}>${d.bought?'КУПЛЕНО СЕГОДНЯ':dExp?'ИСТЕКЛО':dCost===null?'УЖЕ В ГАРАЖЕ':'КУПИТЬ · '+fmtCoins(dCost)+' $'}</button>
+<div class="shop-note">Успейте до 19:00! Набор меняется каждый день.</div>
+</div>
+<div class="shop-card">
+<div class="shop-disc">-${Math.round((1-w.price/w.base)*100)}%</div>
+<h3>Недельное предложение</h3>
+<div class="shop-timer" id="shopWeeklyTimer"></div>
+<div class="shop-art">${carSVG(carColor(w.car))}</div>
+<div class="shop-contents"><span>• <b>${carName(w.car)}</b> · класс ${classOf(w.car)}</span></div>
+<div class="shop-old">${fmtCoins(w.base)} $</div>
+<button class="shop-buy gold" id="buyWeekly" ${(w.bought||wOwned)?'disabled':''}>${w.bought?'КУПЛЕНО':wOwned?'УЖЕ В ГАРАЖЕ':'КУПИТЬ · '+fmtCoins(w.price)+' $'}</button>
+<div class="shop-note">Действует до конца недели.</div>
+</div>`;
+const bb=$('buyBundle');if(bb&&!bb.disabled)bb.onclick=buyDailyBundle;
+const bw=$('buyWeekly');if(bw&&!bw.disabled)bw.onclick=buyWeekly;
+updateShopTimers();
+}else if(shopTab==='wins'){
+body.innerHTML=WIN_PACKS.map((p,i)=>`<div class="shop-card plain">
+<h3>${p.n} ${pluralWins(p.n).toUpperCase()}</h3>
+<div class="shop-art"><svg viewBox="0 0 24 24" width="86" height="86" fill="#FFD600"><path d="M7 3h10v2h4v3a5 5 0 01-5 5h-.4A6 6 0 0113 15.9V18h3v3H8v-3h3v-2.1A6 6 0 018.4 13H8a5 5 0 01-5-5V5h4V3zM5 7v1a3 3 0 003 3V7H5zm14 0h-3v4a3 3 0 003-3V7z"/></svg></div>
+<div class="shop-contents"><span>1 победа = 10 000 монет</span>${p.cost>=250000?'<span><b>БОНУС: +'+Math.floor(p.cost/25000)+' побед</b> за покупку от 250 000</span>':''}</div>
+<button class="shop-buy" data-wp="${i}">ОБМЕНЯТЬ · ${fmtCoins(p.cost)} $</button></div>`).join('');
+body.querySelectorAll('[data-wp]').forEach(b=>b.onclick=()=>buyWinPack(WIN_PACKS[+b.dataset.wp]));
+}else if(shopTab==='sell'){
+if(!ownedCars.length){body.innerHTML='<div class="shop-empty">Пока нечего продавать: купленных машин нет. Машины, открытые за победы или колесо, продаже не подлежат.</div>';return;}
+body.innerHTML=ownedCars.map(id=>{
+const refund=Math.round((COIN_PRICES[id]||0)*0.5/1000)*1000;
+return `<div class="sell-row">${carSVG(carColor(id)).replace('width="150" height="60"','width="96" height="38"')}
+<span class="nm">${carName(id)} · ${classOf(id)}</span>
+<button class="shop-buy" data-sell="${id}" ${selectedCarId===id?'disabled':''}>${selectedCarId===id?'АКТИВНА':'ПРОДАТЬ · '+fmtCoins(refund)+' $'}</button></div>`;}).join('')+
+'<div class="shop-empty" style="width:100%;padding:8px 4px">Возврат — 50% от цены покупки. Активную машину продать нельзя.</div>';
+body.querySelectorAll('[data-sell]').forEach(b=>b.onclick=()=>sellCar(b.dataset.sell));
+}else{
+const today=new Date().toDateString();
+const got=lsGet(GIFT_KEY,'')===today;
+body.innerHTML=
+`<div class="shop-card free">
+<h3>Ежедневный подарок</h3>
+<div class="shop-art"><svg viewBox="0 0 24 24" width="86" height="86" fill="#00E676"><path d="M20 7h-2.2A3 3 0 0012 4.2 3 3 0 006.2 7H4a1 1 0 00-1 1v3h18V8a1 1 0 00-1-1zM9 7a1 1 0 010-2c.8 0 1.6.8 2 2H9zm6 0h-2c.4-1.2 1.2-2 2-2a1 1 0 010 2zM4 13v7a1 1 0 001 1h6v-8H4zm9 8h6a1 1 0 001-1v-7h-7v8z"/></svg></div>
+<div class="shop-contents"><span><b>+2 500 $</b> каждый день</span></div>
+${got?'<div class="shop-done"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12.5l2.6 2.6L16 9.5"/></svg>Получено</div>':'<button class="shop-buy gold" id="claimGiftBtn">ЗАБРАТЬ БЕСПЛАТНО</button>'}
+</div>
+<div class="shop-card free">
+<h3>Колесо фортуны</h3>
+<div class="shop-art"><svg viewBox="0 0 24 24" width="86" height="86" fill="#4FC3F7"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm0 2v7l5-5a8 8 0 00-5-2zm6.3 3.4L13 12.7h7a8 8 0 00-1.7-5.3zM12 20a8 8 0 01-8-8h7.3l5.3 5.3A8 8 0 0112 20z"/></svg></div>
+<div class="shop-contents"><span>Крутите за 5 000 $ — вплоть до машины</span></div>
+<button class="shop-buy" id="shopWheelBtn">ОТКРЫТЬ КОЛЕСО</button>
+</div>`;
+const cg=$('claimGiftBtn');if(cg)cg.onclick=()=>{if(claimGift())renderShop();};
+$('shopWheelBtn').onclick=()=>{hideLayer('shopUI');gameState='menu';syncUI();openWheel();};
+}}
+function updateShopTimers(){
+const dtEl=$('shopDailyTimer'),wtEl=$('shopWeeklyTimer');
+if(dtEl){
+if(dailyDealExpired())dtEl.textContent='ПРЕДЛОЖЕНИЕ ИСТЕКЛО · новое завтра';
+else{const e=new Date();e.setHours(19,0,0,0);dtEl.textContent='УСПЕЙТЕ ДО 19:00 · '+fmtHMS(e.getTime()-Date.now());}}
+if(wtEl){const ms=weekEndLeft();
+wtEl.textContent='ДО КОНЦА НЕДЕЛИ · '+Math.floor(ms/P_DAY)+' дн. '+fmtHMS(ms%P_DAY);}}
+setInterval(()=>{if(gameState==='shop'&&shopTab==='bundles')updateShopTimers();},1000);
+function openShop(){if(gameState!=='menu')return;initAudio();gameState='shop';clearKeys();renderShop();syncUI();sfx.ui();}
+function closeShop(){gameState='menu';clearKeys();syncUI();sfx.nav();}
+$('btnShop').onclick=openShop;
+$('shopBack').onclick=closeShop;
+$('shopPlus').onclick=()=>{shopTab='wins';document.querySelectorAll('#shopTabs button').forEach(b=>b.classList.toggle('on',b.dataset.stab==='wins'));renderShop();sfx.ui();};
+document.querySelectorAll('#shopTabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.stab;document.querySelectorAll('#shopTabs button').forEach(x=>x.classList.toggle('on',x===b));renderShop();sfx.nav();});
 
 /* ═════════ ПРОФИЛЬ: UI / ЭКСПОРТ ═════════ */
 let profileTab='stats';
 const pBody=$('pBody'),shell=$('profileShell');
 function applyTheme(){const th=THEMES[profile.theme]||THEMES.amber;shell.style.setProperty('--pac',th[0]);shell.style.setProperty('--pac2',th[1]);}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function statsSnap(){return{balance:coins,collected:coinsCollected,collectedCount,earned:totalEarned,totalDrift:Math.floor(totalDrift),best:bestDrift,wins:raceWins,races:racesDone,driftWins,streak:dailyData.best,cars:unlockedCount(),total:GARAGE_ORDER.length};}
 function statRows(){const s=statsSnap();return[
 {k:'balance',v:fmtCoins(s.balance)+' $',c:'#00E676'},
@@ -2280,12 +2704,11 @@ function statRows(){const s=statsSnap();return[
 {k:'driftWins',v:fmtCoins(s.driftWins),c:'#ff5ce1'},
 {k:'streak',v:s.streak+' '+pluralDays(s.streak),c:'#00E5FF'},
 {k:'carsOwned',v:s.cars+' / '+s.total,c:'#FF5252'}];}
-function methodLabel(m){return t(m==='buy'?'mBuy':m==='wins'?'mWins':m==='wheel'?'mWheel':'mFree');}
+function methodLabel(m){return t(m==='buy'?'mBuy':m==='wins'?'mWins':m==='wheel'?'mWheel':m==='shop'?'mShop':'mFree');}
 function carRowsData(){return GARAGE_ORDER.filter(carUnlocked).map(id=>{const d=CAR_DEFS.find(c=>c.id===id);const lg=carLog[id]||{t:null,m:'buy'};
 return{id,name:d.name,cls:classOf(id),color:'#'+d.color.toString(16).padStart(6,'0'),stats:d.stats,date:lg.t?fmtDate(lg.t):t('unknown'),method:methodLabel(lg.m)};});}
 function summaryLine(){const s=statsSnap();const r=rankInfo(s.wins);
 return `<div class="p-summary"><span>${t('nick')}: <b>${escapeHtml(profile.nick)}</b></span><span>${t('rank')}: <b>${r.name}</b></span><span>${t('wins')}: <b>${s.wins}</b></span><span>${t('balance')}: <b>${fmtCoins(s.balance)} $</b></span><span>${t('carsOwned')}: <b>${s.cars}/${s.total}</b></span></div>`;}
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
 function renderProfile(){
 applyTheme();
 $('pAva').innerHTML=avatarMarkup(96);
@@ -2358,10 +2781,8 @@ sfx.buy();confettiBurst();toast(t('avaBought'));
 }else{toast(t('avaNoMoney'));sfx.deny();}
 }});
 $('avaUp').onclick=()=>{
-if(coins>=AVATAR_UPLOAD_COST){
-$('avaFile').click();
-}else{toast(t('avaNoMoney')+' (10 000 $)');sfx.deny();}
-};
+if(coins>=AVATAR_UPLOAD_COST){$('avaFile').click();}
+else{toast(t('avaNoMoney')+' ('+fmtCoins(AVATAR_UPLOAD_COST)+' $)');sfx.deny();}};
 $('avaFile').onchange=e=>{
 const f=e.target.files&&e.target.files[0];if(!f)return;
 if(coins<AVATAR_UPLOAD_COST){toast(t('avaNoMoney'));sfx.deny();e.target.value='';return;}
@@ -2373,7 +2794,7 @@ const cx2=cv.getContext('2d');const sc=Math.max(128/im.width,128/im.height);
 const w=im.width*sc,h=im.height*sc;
 cx2.drawImage(im,(128-w)/2,(128-h)/2,w,h);
 profile.custom=cv.toDataURL('image/jpeg',0.85);profile.avatar='custom';
-saveProfile();updateBanner();renderProfile();sfx.buy();confettiBurst();toast(t('avaSaved')+' (-10 000 $)');};
+saveProfile();updateBanner();renderProfile();sfx.buy();confettiBurst();toast(t('avaSaved')+' (−'+fmtCoins(AVATAR_UPLOAD_COST)+' $)');};
 im.onerror=()=>{toast(t('avaBad'));sfx.deny();coins+=AVATAR_UPLOAD_COST;saveCoins();updateCoinsUI();};
 im.src=rd.result;};
 rd.readAsDataURL(f);e.target.value='';};
@@ -2574,15 +2995,9 @@ $('stEarn').textContent=fmtCoins(totalEarned)+' $';
 $('stCars').textContent=unlockedCount()+'/'+GARAGE_ORDER.length;
 $('stStreak').textContent=dailyData.best+' '+pluralDays(dailyData.best);
 showLayer('mStats');sfx.ui();};
-const GIFT_KEY='driftCityLastGift';
-$('btnGift').onclick=()=>{
-const today=new Date().toDateString();
-const last=lsGet(GIFT_KEY,'');
-if(last===today){toast('БОНУС УЖЕ ПОЛУЧЕН СЕГОДНЯ');sfx.deny();return;}
-lsSet(GIFT_KEY,today);
-addCoins(2500,'gift');toast('🎁 ЕЖЕДНЕВНЫЙ БОНУС +2500 $');sfx.buy();confettiBurst();};
+$('btnGift').onclick=()=>claimGift();
 $('btnGarage').onclick=()=>openGarage('menu');
-$('btnWheel').onclick=()=>{initAudio();drawWheel();updateCoinsUI();$('wheelResult').textContent='';showLayer('mWheel');sfx.ui();};
+$('btnWheel').onclick=openWheel;
 $('btnStart').onclick=openProfile;
 $('btnPause').onclick=togglePause;
 $('btnGaragePlay').onclick=garageGate;
@@ -2592,18 +3007,22 @@ document.querySelectorAll('.mclose').forEach(b=>b.onclick=()=>hideLayer(b.datase
 ['mSettings','mHelp','mStats'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))hideLayer(id);}));
 $('mWheel').addEventListener('click',e=>{if(e.target===$('mWheel')&&!wheelSpinning)hideLayer('mWheel');});
 $('daily-modal').addEventListener('click',e=>{if(e.target===$('daily-modal'))hideLayer('daily-modal');});
+$('mTune').addEventListener('click',e=>{if(e.target===$('mTune'))hideLayer('mTune');});
 
 /* ═════════ КЛАВИАТУРА / КЛИКИ ═════════ */
 addEventListener('keydown',e=>{
 if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
 initAudio();
-if(anyModal()){if(e.code==='Escape'&&!wheelSpinning)['mSettings','mHelp','mStats','mWheel','daily-modal','mShot'].forEach(id=>{if(id==='mShot')$('shotClose').click();else hideLayer(id);});return;}
+if(anyModal()){if(e.code==='Escape'&&!wheelSpinning)['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune'].forEach(id=>{if(id==='mShot')$('shotClose').click();else hideLayer(id);});return;}
 if(e.code==='KeyM'){toggleSound();return;}
 if(gameState==='profile'){
 if(e.code==='Escape'||e.code==='KeyP')closeProfile();
 else if(e.code==='Digit1')setTab('stats');
 else if(e.code==='Digit2')setTab('settings');
 else if(e.code==='Digit3')setTab('funcs');
+return;}
+if(gameState==='shop'){
+if(e.code==='Escape')closeShop();
 return;}
 switch(gameState){
 case'menu':
@@ -2656,7 +3075,7 @@ updateGarage(dt,globalT);
 renderer.render(garageScene,garageCam);}
 else{
 if(gameState==='play'){updatePhysics(dt);updateRace(dt);updateCamera();updateHUD(dt);}
-else if(gameState==='menu'||gameState==='profile')menuOrbit();
+else if(gameState==='menu'||gameState==='profile'||gameState==='shop')menuOrbit();
 if(gameState!=='pause'){updateNPCs(dt);updateTrafficLights(dt);}
 renderer.render(scene,camera);}
 updateConfetti(dt);
