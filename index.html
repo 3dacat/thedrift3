@@ -47,10 +47,11 @@ svg{display:block}
 .banner .b-ava{width:38px;height:38px;border-radius:11px;overflow:hidden;box-shadow:0 0 0 2px rgba(0,0,0,.35);flex:none}
 .banner .b-ava svg,.banner .b-ava img{width:100%;height:100%}
 .banner #bannerNick{max-width:230px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#garageUI .gname-row{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:16px;pointer-events:none;flex-wrap:wrap;max-width:70vw}
-#garageUI .gname{font-size:clamp(20px,3.4vw,34px);font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 3px 12px #000}
+/* гараж: имя машины и кнопка тюнинга ВСЕГДА на одной линии */
+#garageUI .gname-row{position:absolute;top:24px;left:28px;display:flex;align-items:center;gap:16px;pointer-events:none;flex-wrap:nowrap;max-width:calc(100vw - 300px)}
+#garageUI .gname{font-size:clamp(20px,3.4vw,34px);font-weight:900;letter-spacing:2px;color:#fff;text-shadow:0 3px 12px #000;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #garageUI .gname-row>*{pointer-events:auto}
-#gTune{font-size:13px;padding:10px 16px;gap:8px;letter-spacing:2px}
+#gTune{flex:none;font-size:13px;padding:10px 16px;gap:8px;letter-spacing:2px}
 #gTune svg{width:18px;height:18px;fill:#cfd6e4}
 .tune-chips{display:flex;gap:5px}
 .tune-chips i{width:14px;height:14px;border-radius:50%;box-shadow:0 0 8px currentColor;display:block}
@@ -88,6 +89,9 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .centercol{display:flex;flex-direction:column;align-items:center}
 .btnrow{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .bigtitle{font-size:clamp(26px,4.4vw,40px);font-weight:900;letter-spacing:5px;margin-bottom:14px;text-align:center}
+/* подтверждение покупки */
+.cf-body{font-size:15px;line-height:1.9;color:#dfe6ff;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--yel);border-radius:12px;padding:14px 18px;margin-bottom:20px;width:100%}
+.cf-body b{color:var(--yel)}
 .wheel-wrap{position:relative;width:260px;height:260px;margin:12px auto}
 #wheelCanvas{width:260px;height:260px}
 .wheel-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--red);filter:drop-shadow(0 2px 3px #000);z-index:2}
@@ -100,7 +104,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .mbox::-webkit-scrollbar{width:10px}
 .mbox::-webkit-scrollbar-track{background:#141b2c;border-radius:5px}
 .mbox::-webkit-scrollbar-thumb{background:var(--yel);border-radius:5px}
-/* ═══ ТЮНИНГ ═══ */
+/* тюнинг */
 .tune-car{font-size:16px;font-weight:900;letter-spacing:1px;color:#fff;margin-bottom:6px}
 .tune-pal{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
 .tune-sw{position:relative;width:52px;height:52px;border-radius:14px;border:3px solid rgba(255,255,255,.2);cursor:pointer;padding:0;transition:all .15s}
@@ -109,7 +113,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .tune-sw .own{position:absolute;top:-6px;right:-6px;width:18px;height:18px;border-radius:50%;background:var(--grn);display:flex;align-items:center;justify-content:center}
 .tune-sw .own svg{width:11px;height:11px;fill:#04140a}
 .tune-sw .cost{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:9px;font-weight:900;background:#0a0d18;border:1px solid rgba(255,255,255,.3);color:var(--yel);padding:1px 6px;border-radius:6px;white-space:nowrap}
-/* ═══ МАГАЗИН ═══ */
+/* магазин */
 #shopUI{display:flex;flex-direction:column;z-index:46}
 .shop-bg{position:absolute;inset:0;background:linear-gradient(128deg,var(--shop3) 0%,var(--shop1) 34%,var(--shop2) 62%,#4a0d5e 100%)}
 .shop-bg::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(115deg,rgba(255,255,255,.045) 0 3px,transparent 3px 26px)}
@@ -130,7 +134,6 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .shop-body::-webkit-scrollbar{width:12px}
 .shop-body::-webkit-scrollbar-track{background:rgba(20,4,32,.6);border-radius:6px}
 .shop-body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#ffd93d,#f0a800);border-radius:6px;border:3px solid rgba(20,4,32,.6)}
-.shop-body::-webkit-scrollbar-thumb:hover{background:#ffe98a}
 .shop-body{scrollbar-width:thin;scrollbar-color:#f0a800 rgba(20,4,32,.6)}
 .shop-card{position:relative;width:270px;min-height:330px;display:flex;flex-direction:column;background:linear-gradient(160deg,#141419,#0a0a0e);border:2px solid var(--gold);border-radius:14px;padding:16px 16px 14px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.55)}
 .shop-card::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(125deg,rgba(255,255,255,.035) 0 2px,transparent 2px 14px);pointer-events:none}
@@ -140,7 +143,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .shop-card h3{font-size:15px;font-weight:900;letter-spacing:1px;color:#fff;text-transform:uppercase;line-height:1.35;margin-bottom:8px}
 .shop-timer{font-size:11px;font-weight:700;letter-spacing:1px;color:#FF9ECF;margin-bottom:8px}
 .shop-timer.hot{color:#FF6B6B}
-.shop-art{flex:1;display:flex;align-items:center;justify-content:center;gap:0;margin:6px 0;min-height:96px}
+.shop-art{flex:1;display:flex;align-items:center;justify-content:center;margin:6px 0;min-height:96px}
 .shop-art svg{filter:drop-shadow(0 8px 14px rgba(0,0,0,.6))}
 .shop-art svg+svg{margin-left:-42px}
 .shop-contents{display:flex;flex-direction:column;gap:3px;margin-bottom:10px}
@@ -161,7 +164,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .sell-row{display:flex;align-items:center;gap:12px;width:100%;max-width:640px;background:linear-gradient(160deg,#141419,#0a0a0e);border:2px solid #3a3f48;border-radius:12px;padding:12px 14px}
 .sell-row .nm{flex:1;font-size:14px;font-weight:700;color:#fff;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .sell-row .shop-buy{margin:0;padding:9px 16px;font-size:13px}
-/* ═══ ЛЕНТА ЕЖЕДНЕВНОЙ ГОНКИ ═══ */
+/* лента ежедневной гонки */
 .daily-head{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .daily-streakbox{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 16px;display:flex;flex-direction:column;gap:2px}
 .daily-streakbox span{font-size:10px;letter-spacing:2px;color:#9aa6cc;font-weight:700}
@@ -172,7 +175,6 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .daily-track::-webkit-scrollbar{height:10px}
 .daily-track::-webkit-scrollbar-track{background:#141b2c;border-radius:5px}
 .daily-track::-webkit-scrollbar-thumb{background:linear-gradient(90deg,var(--grn),var(--yel));border-radius:5px}
-.daily-track{scrollbar-width:thin;scrollbar-color:var(--grn) #141b2c}
 .day-card{position:relative;flex:0 0 172px;min-height:236px;border-radius:16px;border:2px solid rgba(255,255,255,.14);background:linear-gradient(160deg,#1c2440 0%,#131a30 55%,#0e1425 100%);overflow:hidden;display:flex;flex-direction:column;align-items:center;padding:16px 10px 22px;scroll-snap-align:start;transition:transform .15s,border-color .15s,box-shadow .15s}
 .day-card::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 14px,transparent 14px 28px);pointer-events:none}
 .day-card>*{position:relative;z-index:1}
@@ -230,7 +232,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 #race-msg{position:fixed;top:35%;left:50%;transform:translate(-50%,-50%);font-size:clamp(26px,5vw,52px);font-weight:900;color:var(--yel);text-shadow:0 0 30px rgba(255,235,59,.7),0 3px 8px rgba(0,0,0,.8);pointer-events:none;opacity:0;transition:opacity .25s;z-index:70;letter-spacing:3px;white-space:nowrap;text-align:center}
 #race-msg.active{opacity:1}
 #pauseUI{position:fixed;inset:0;z-index:50;background:rgba(5,8,18,.72);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center}
-/* ═══ ПРОФИЛЬ ═══ */
+/* профиль */
 #profileUI{display:flex;align-items:center;justify-content:center;z-index:45}
 .p-scrim{position:absolute;inset:0;background:rgba(5,8,18,.82);backdrop-filter:blur(10px)}
 .profile-shell{--pac:#FFD600;--pac2:#FF9800;position:relative;width:min(1060px,94vw);height:min(88vh,860px);display:flex;flex-direction:column;background:linear-gradient(160deg,#161e33 0%,#101627 55%,#0c1120 100%);border:2px solid rgba(255,255,255,.2);border-radius:22px;box-shadow:0 24px 80px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--pac) 14%,transparent);overflow:hidden}
@@ -260,12 +262,10 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .p-tab svg{width:20px;height:20px;fill:currentColor}
 .p-tab:hover{color:#fff;border-color:color-mix(in srgb,var(--pac) 60%,transparent)}
 .p-tab.on{color:#0a0d18;background:linear-gradient(180deg,var(--pac),var(--pac2));border-color:var(--pac);box-shadow:0 -6px 24px color-mix(in srgb,var(--pac) 30%,transparent)}
-.profile-body{flex:1;overflow-y:auto;padding:22px 30px 28px;border-top:2px solid color-mix(in srgb,var(--pac) 55%,transparent);position:relative;z-index:1;user-select:text;-webkit-user-select:text}
+.profile-body{flex:1;overflow-y:auto;padding:22px 30px 28px;border-top:2px solid color-mix(in srgb,var(--pac) 55%,transparent);position:relative;z-index:1;user-select:text;-webkit-user-select:text;scrollbar-width:thin;scrollbar-color:var(--pac) #10162a}
 .profile-body::-webkit-scrollbar{width:12px}
 .profile-body::-webkit-scrollbar-track{background:#10162a;border-radius:6px}
 .profile-body::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--pac),var(--pac2));border-radius:6px;border:3px solid #10162a}
-.profile-body::-webkit-scrollbar-thumb:hover{background:var(--pac)}
-.profile-body{scrollbar-width:thin;scrollbar-color:var(--pac) #10162a}
 .profile-body ::selection{background:var(--pac);color:#0a0d18}
 .p-summary{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;font-weight:700;letter-spacing:1px;color:#cfd6e4;padding:10px 14px;margin-bottom:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-left:4px solid var(--pac);border-radius:10px}
 .p-summary b{color:var(--pac)}
@@ -340,6 +340,9 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
  #minimap{right:200px;width:140px;height:140px}
  #speedometer{width:140px;height:140px}#speed-value{font-size:34px}
  #mode-btn{left:18px;top:70px}#map-btn{left:calc(50% + 90px)}
+ #garageUI .gname-row{max-width:calc(100vw - 150px)}
+ #garageUI .gname{font-size:clamp(15px,4.4vw,22px)}
+ #gTune{padding:8px 12px;font-size:11px;letter-spacing:1px}
  .p-head{flex-wrap:wrap;padding:20px 64px 14px 18px;gap:14px}
  .p-balance{flex-direction:row}
  .p-tabs{padding:12px 14px 0;gap:8px}
@@ -390,8 +393,8 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 <div class="layer hidden" id="garageUI">
   <div class="gname-row">
     <div class="gname" id="gName">CAR</div>
-    <button class="pbtn" id="gTune" title="Тюнинг: цвет дыма и следов">
-      <svg viewBox="0 0 24 24"><path d="M22 12l-3 1.5.5 3.3-3.2.9-1.4 3-3.3-.7L9 22l-2.4-2.4-3.2.6-1.3-3-3.1-1 .6-3.2L-2 12l3-1.5-.5-3.3 3.2-.9 1.4-3 3.3.7L11 2l2.4 2.4 3.2-.6 1.3 3 3.1 1-.6 3.2L22 12zM9 8a4 4 0 100 8 4 4 0 000-8z"/></svg>
+    <button class="pbtn" id="gTune" title="Тюнинг: цвет дыма и следов (платно)">
+      <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
       <span>ТЮНИНГ</span>
       <span class="tune-chips"><i id="tuneChipSmoke"></i><i id="tuneChipSkid"></i></span>
     </button>
@@ -400,11 +403,11 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <div class="panel gmoney"><span class="chip money">$</span><span class="val money" id="gMoney">0</span></div>
   <div class="gstats" id="gStats"></div>
   <button class="pbtn sq garrow left" id="gLeft"><svg viewBox="0 0 24 24" fill="#fff"><path d="M15.5 4l-8 8 8 8 1.5-1.5-6.5-6.5 6.5-6.5z"/></svg></button>
-  <button class="pbtn sq garrow right" id="gRight"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8.5 4l8 8-8 8L7 18.5l6.5-6.5L7 5.5z"/></svg></button>
+  <button class="pbtn sq garrow right" id="gRight"><svg viewBox="0 0 24 24" fill="#fff"><path d="M8.5 4l8 8-8 8L7 18.5 6.5-6.5L7 5.5z"/></svg></button>
   <div class="gaction">
     <button class="pbtn yellow" id="gAction">ВЫБРАТЬ</button>
     <span id="gLockReq"></span>
-    <span class="keyhint" id="gActionHint">[ENTER] ИЛИ КЛИК ПО МАШИНЕ</span>
+    <span class="keyhint" id="gActionHint">[ENTER] ИЛИ КЛИК ПО МАШИНЕ · ПОКУПКА С ПОДТВЕРЖДЕНИЕМ</span>
   </div>
   <div class="ghome">
     <button class="pbtn sq" id="gHome"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg></button>
@@ -416,12 +419,11 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   </div>
 </div>
 
-<!-- ═══ МАГАЗИН ═══ -->
 <div class="layer hidden" id="shopUI">
   <div class="shop-bg"></div>
   <div class="shop-top">
     <button class="shop-back" id="shopBack"><svg viewBox="0 0 24 24"><path d="M11.7 4L4 12l7.7 8 1.5-1.5L6.9 12l6.3-6.5L11.7 4zm7 0L11 12l7.7 8 1.5-1.5L13.9 12l6.3-6.5L18.7 4z"/></svg>МАГАЗИН</button>
-    <div class="shop-wallet"><span class="coin-ico" style="width:22px;height:22px"></span><b id="shopCoins">0</b><button class="shop-plus" id="shopPlus" title="Купить победы">+</button></div>
+    <div class="shop-wallet"><span class="coin-ico" style="width:22px;height:22px"></span><b id="shopCoins">0</b><button class="shop-plus" id="shopPlus" title="Обменять монеты на победы">+</button></div>
   </div>
   <div class="shop-tabs" id="shopTabs">
     <button data-stab="bundles" class="on">НАБОРЫ</button>
@@ -433,7 +435,6 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <div class="shop-bonus">🏆 При покупке от 250 000 монет — бонус: +1 победа за каждые 25 000 монет</div>
 </div>
 
-<!-- ═══ ТЮНИНГ ═══ -->
 <div class="modal hidden" id="mTune"><div class="mbox" style="max-width:min(660px,94vw)">
   <button class="pbtn sq mclose" data-close="mTune"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button>
   <h2>🔧 ТЮНИНГ</h2>
@@ -442,10 +443,15 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <div class="tune-pal" id="tuneSmoke"></div>
   <div class="p-sect">СЛЕДЫ ШИН · 10 000 $ за новый цвет</div>
   <div class="tune-pal" id="tuneSkid"></div>
-  <p class="p-note" style="margin-top:14px">Купленный цвет закрепляется за этой машиной навсегда. Переключение между купленными цветами — бесплатно. Базовые цвета доступны сразу.</p>
+  <p class="p-note" style="margin-top:14px">Купленный цвет закрепляется за этой машиной навсегда. Переключение между купленными — бесплатно. Базовые цвета доступны сразу.</p>
 </div></div>
 
-<!-- ═══ ПРОФИЛЬ ИГРОКА ═══ -->
+<div class="modal hidden" id="mConfirm"><div class="mbox centercol" style="max-width:460px">
+  <h2 id="cfTitle" style="align-self:flex-start">ПОДТВЕРЖДЕНИЕ</h2>
+  <div class="cf-body" id="cfText"></div>
+  <div class="btnrow"><button class="pbtn yellow" id="cfYes">ПОДТВЕРДИТЬ</button><button class="pbtn" id="cfNo">ОТМЕНА</button></div>
+</div></div>
+
 <div class="layer hidden" id="profileUI">
   <div class="p-scrim" id="pScrim"></div>
   <div class="profile-shell" id="profileShell">
@@ -521,12 +527,12 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
     <li><kbd>P</kbd> / кнопка с ником — профиль игрока: статистика, настройки, экспорт</li>
   </ul>
   <p style="margin-top:10px;color:#9fe8ff">★ Свободный город: никакой полиции — только гражданский трафик и светофоры.<br>
-  ★ ГОНКА: 5 карт (Кольцо, Периметр, Восьмёрка, Ралли, Шоссе), боты, призы монетами. Близкий проезд мимо NPC на 150+ км/ч даёт заряд НИТРО.<br>
-  ★ ДРИФТ: наберите цель очков на дрифт-площадке за 90 с — цель растёт с каждым зачётом.<br>
+  ★ ГОНКА: 5 карт, боты, призы монетами. Близкий проезд мимо NPC на 150+ км/ч даёт заряд НИТРО.<br>
+  ★ ДРИФТ: наберите цель очков на площадке за 90 с — цель растёт с каждым зачётом.<br>
   ★ ЕЖЕДНЕВНАЯ ГОНКА: лента дней — награда растёт с серией (3 000 $ и выше). Пропустил день — серия сгорает.<br>
   ★ ТЮНИНГ в гараже: платная смена цвета дыма (15 000 $) и следов шин (10 000 $) для каждой машины.<br>
-  ★ МАГАЗИН: ежедневный набор из двух машин со скидкой до 19:00, недельное предложение на PRO, обмен монет на победы (1 = 10 000), продажа машин за 50%, ежедневный подарок. Покупки от 250 000 $ дают бонусные победы.<br>
-  ★ ДОМ: жёлтые парковочные зоны у зданий. Смена машины — только у своего дома (золотой маяк). Переезд — раз в неделю.<br>
+  ★ МАГАЗИН: ежедневный набор из двух машин со скидкой до 19:00, недельное предложение на PRO, обмен монет на победы (1 = 10 000), продажа машин за 50%, ежедневный подарок. Любая покупка машины требует подтверждения. Покупки от 250 000 $ дают бонусные победы.<br>
+  ★ ДОМ: жёлтые парковочные зоны у зданий. Смена машины — только у своего дома. Переезд — раз в неделю.<br>
   ★ Машины открываются за очки побед ИЛИ покупаются за монеты. Монетки лежат на дорогах (+100) и шоссе (+250).</p>
 </div></div>
 
@@ -618,7 +624,7 @@ pcs:'шт',val:'на сумму',garageTitle:'ГАРАЖ И ДАТЫ ПОКУП�
 statTitle:'ПОЛНАЯ СТАТИСТИКА',avaTitle:'АВАТАР',avaHint:'Базовые аватары бесплатны. Премиум — 50 000 $. Загрузка своего фото — 10 000 $.',avaUp:'Загрузить фото',avaSaved:'Аватар обновлён',avaBad:'Не удалось прочитать изображение',avaBought:'Премиум-аватар куплен!',avaNoMoney:'Недостаточно монет для покупки',
 nickTitle:'НИКНЕЙМ',nickHint:'3–16 символов: буквы, цифры, _ - пробел. Смена — раз в неделю.',nickSave:'СОХРАНИТЬ',nickOk:'Смена доступна сейчас',nickWait:'Следующая смена через',days:'дн.',nickBad:'Недопустимый никнейм (3–16 символов)',nickSaved:'Никнейм изменён!',
 langTitle:'ЯЗЫК ПРОФИЛЯ',themeTitle:'ЦВЕТ ПРОФИЛЯ',dangerTitle:'ОПАСНАЯ ЗОНА',dangerHint:'Удалит профиль, статистику, монеты, машины, тюнинг и покупки из этого браузера.',dangerBtn:'ОБНУЛИТЬ ДАННЫЕ',dangerArm:'ТОЧНО? НАЖМИТЕ ЕЩЁ РАЗ',
-fSelect:'ВЫДЕЛИТЬ ПРОФИЛЬ',fSelectD:'Вся информация профиля выделяется на странице и копируется в буфер обмена.',fSelectBtn:'ВЫДЕЛИТЬ И КОПИРОВАТЬ',
+fSelect:'ВЫДЕЛИТЬ ПРОФИЛЬ',fSelectD:'Вся информация профиля выделяется и копируется в буфер обмена.',fSelectBtn:'ВЫДЕЛИТЬ И КОПИРОВАТЬ',
 fDownload:'СКАЧАТЬ ПРОФИЛЬ',fDownloadD:'Профиль сохраняется как PDF-документ A4: аватар, никнейм, статистика и гараж с датами.',fDownloadBtn:'СКАЧАТЬ PDF',
 fShare:'ПОДЕЛИТЬСЯ ПРОФИЛЕМ',fShareD:'Создаётся скриншот-карточка профиля (PNG).',fShareBtn:'СДЕЛАТЬ СКРИНШОТ',
 preview:'ПРЕДПРОСМОТР КАРТОЧКИ',copied:'Профиль выделен и скопирован',selected:'Профиль выделен — нажмите Ctrl+C',pdfSaved:'PDF-профиль сохранён',shotSaved:'Скриншот профиля сохранён',shotTitle:'📸 СКРИНШОТ ПРОФИЛЯ',dlPng:'СКАЧАТЬ PNG',share:'ПОДЕЛИТЬСЯ',close:'ЗАКРЫТЬ',generated:'Сформировано',editNick:'Изменить никнейм',changeAva:'Сменить аватар',nick:'Никнейм'},
@@ -2273,12 +2279,12 @@ fxCtx.save();fxCtx.translate(p.x,p.y);fxCtx.rotate(p.rot);
 fxCtx.globalAlpha=Math.max(0,Math.min(1,p.life));fxCtx.fillStyle=p.c;fxCtx.fillRect(-4,-3,8,6);fxCtx.restore();}
 confetti=confetti.filter(p=>p.life>0&&p.y<innerHeight+30);}
 
-/* ═════════ СОСТОЯНИЯ / МЕНЮ / ГАРАЖ ═════════ */
+/* ═════════ СОСТОЯНИЯ / МЕНЮ / ГАРАЖ-КАРУСЕЛЬ ═════════ */
 let gameState='menu';
 let garageReturn='menu';
 const showLayer=id=>$(id).classList.remove('hidden');
 const hideLayer=id=>$(id).classList.add('hidden');
-const anyModal=()=>['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune'].some(id=>!$(id).classList.contains('hidden'));
+const anyModal=()=>['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mConfirm'].some(id=>!$(id).classList.contains('hidden'));
 function syncUI(){
 $('menuUI').classList.toggle('hidden',gameState!=='menu');
 $('garageUI').classList.toggle('hidden',gameState!=='garage');
@@ -2356,6 +2362,7 @@ if(!garageBuilt)return;
 const c=garageCars[garageTarget];if(!c)return;
 const def=c.def,cls=classOf(c.id),owned=carUnlocked(c.id),sel=selectedCarId===c.id;
 $('gName').textContent=def.name+(owned?'':' 🔒');
+$('gName').title=def.name;
 $('gClass').textContent='КЛАСС '+cls;$('gClass').style.color=CLASS_COLORS[cls];
 $('gMoney').textContent=fmtCoins(coins);
 $('gCount').textContent=unlockedCount()+'/'+GARAGE_ORDER.length;
@@ -2374,30 +2381,16 @@ $('gLeft').disabled=garageTarget<=0;
 $('gRight').disabled=garageTarget>=GARAGE_ORDER.length-1;
 garageCars.forEach((cc,i)=>{cc.ring.material.emissiveIntensity=i===garageTarget?(carUnlocked(cc.id)?1.2:0.5):(carUnlocked(cc.id)?0.4:0.12);});
 updateTuneChips();}
-async function openGarage(ret){
-garageReturn=ret;initAudio();
-if(!garageBuilt){
-if(!garageBuilding){toast('Загрузка гаража...');garageBuilding=buildGarageScene();}
-await garageBuilding;}
-refreshGarageLocks();
-garageTarget=Math.max(0,GARAGE_ORDER.indexOf(selectedCarId));
-garagePos=garageTarget;
-updateGarageUI();
-gameState='garage';clearKeys();syncUI();sfx.ui();}
-async function closeGarage(){
-await ensureCar();
-if(garageReturn==='play'){gameState='play';}
-else gameState='menu';
-clearKeys();syncUI();sfx.nav();}
-function garageNav(d){
-const n=clamp(garageTarget+d,0,GARAGE_ORDER.length-1);
-if(n!==garageTarget){garageTarget=n;updateGarageUI();sfx.nav();}}
+/* покупка машины из гаража — ВСЕГДА с подтверждением */
 function garageActivate(){
 const c=garageCars[garageTarget];if(!c)return;
 if(carUnlocked(c.id)){
 if(selectedCarId!==c.id){selectedCarId=c.id;toast('ВЫБРАНО: '+c.def.name);confettiBurst();sfx.buy();}
 }else if(coins>=(COIN_PRICES[c.id]||0)){
-if(buyCar(c.id)){selectedCarId=c.id;toast('🚗 '+c.def.name+' КУПЛЕН И ВЫБРАН!');}
+const price=COIN_PRICES[c.id]||0;
+askConfirm('ПОДТВЕРЖДЕНИЕ ПОКУПКИ',
+`Машина: <b>${c.def.name}</b><br>Класс: <b>${classOf(c.id)}</b><br>Цена: <b>${fmtCoins(price)} $</b><br>Баланс после покупки: <b>${fmtCoins(coins-price)} $</b>`,
+()=>{if(buyCar(c.id)){selectedCarId=c.id;toast('🚗 '+c.def.name+' КУПЛЕН И ВЫБРАН!');}updateGarageUI();});
 }else{toast('НЕДОСТАТОЧНО МОНЕТ');sfx.deny();return;}
 updateGarageUI();}
 function updateGarage(dt,t2){
@@ -2424,6 +2417,37 @@ $('gLeft').onclick=()=>garageNav(-1);
 $('gRight').onclick=()=>garageNav(1);
 $('gHome').onclick=closeGarage;
 $('gAction').onclick=garageActivate;
+/* ═══ КОНЕЦ ЧАСТИ 1 — продолжение (часть 2) клеится сразу после этой строки ═══ */
+ /* ═════════ ГАРАЖ: ОТКРЫТИЕ / ЗАКРЫТИЕ / ЛИСТАНИЕ ═════════ */
+async function openGarage(ret){
+garageReturn=ret;initAudio();
+if(!garageBuilt){
+if(!garageBuilding){toast('Загрузка гаража...');garageBuilding=buildGarageScene();}
+await garageBuilding;}
+refreshGarageLocks();
+garageTarget=Math.max(0,GARAGE_ORDER.indexOf(selectedCarId));
+garagePos=garageTarget;
+updateGarageUI();
+gameState='garage';clearKeys();syncUI();sfx.ui();}
+async function closeGarage(){
+await ensureCar();
+gameState=(garageReturn==='play')?'play':'menu';
+clearKeys();syncUI();sfx.nav();}
+function garageNav(d){
+const n=clamp(garageTarget+d,0,GARAGE_ORDER.length-1);
+if(n!==garageTarget){garageTarget=n;updateGarageUI();sfx.nav();}}
+
+/* ═════════ ПОДТВЕРЖДЕНИЕ ПОКУПОК ═════════ */
+let confirmCb=null;
+function askConfirm(title,html,onYes){
+$('cfTitle').textContent=title;
+$('cfText').innerHTML=html;
+confirmCb=onYes;
+showLayer('mConfirm');sfx.ui();}
+function closeConfirm(){hideLayer('mConfirm');confirmCb=null;}
+$('cfYes').onclick=()=>{const cb=confirmCb;closeConfirm();if(cb)cb();};
+$('cfNo').onclick=()=>{closeConfirm();sfx.nav();};
+$('mConfirm').addEventListener('click',e=>{if(e.target===$('mConfirm'))closeConfirm();});
 
 /* ═════════ ТЮНИНГ: UI ═════════ */
 function renderTunePal(el,palette,id,kind){
@@ -2452,12 +2476,12 @@ if(coins<cost){toast('НЕДОСТАТОЧНО МОНЕТ ('+fmtCoins(cost)+' $)
 coins-=cost;saveCoins();updateCoinsUI();
 if(kind==='smoke'){ownedSmoke[id]=ownedSmoke[id]||[];ownedSmoke[id].push(c);}
 else{ownedSkid[id]=ownedSkid[id]||[];ownedSkid[id].push(c);}
-sfx.buy();confettiBurst();toast('🎨 Цвет куплен за '+fmtCoins(cost)+' $');
-}
+sfx.buy();confettiBurst();toast('🎨 Цвет куплен за '+fmtCoins(cost)+' $');}
 if(kind==='smoke')smokeColors[id]=c;else skidColors[id]=c;
 saveTuning();renderTune();updateTuneChips();
-if(!owned)sfx.ui();else sfx.nav();}));
- /* ═════════ КОЛЕСО ФОРТУНЫ ═════════ */
+if(owned)sfx.nav();}));
+
+/* ═════════ КОЛЕСО ФОРТУНЫ ═════════ */
 const WHEEL=[
 {label:'1000',type:'money',value:1000,color:'#2a5a2a',w:350},
 {label:'2500',type:'money',value:2500,color:'#2a4a6a',w:250},
@@ -2568,27 +2592,37 @@ if(dailyDealExpired()){toast('Предложение истекло — ново
 const cost=bundleCost(d);
 if(cost===null){toast('Обе машины уже в гараже');sfx.deny();return;}
 if(coins<cost){toast('НЕДОСТАТОЧНО МОНЕТ');sfx.deny();return;}
+const bonusNote=cost>=250000?'<br>🏆 Бонус: +'+Math.floor(cost/25000)+' '+pluralWins(Math.floor(cost/25000)):'';
+askConfirm('ПОДТВЕРЖДЕНИЕ ПОКУПКИ',
+`<b>ЕЖЕДНЕВНЫЙ НАБОР</b><br>${d.cars.map(id=>'• '+carName(id)).join('<br>')}<br>Цена: <b>${fmtCoins(cost)} $</b> · Баланс после: <b>${fmtCoins(coins-cost)} $</b>${bonusNote}`,
+()=>{
+if(coins<cost){toast('НЕДОСТАТОЧНО МОНЕТ');sfx.deny();return;}
 const bonus=shopSpend(cost);
 d.cars.filter(id=>!carUnlocked(id)).forEach(id=>{ownedCars.push(id);logCar(id,'shop');});
 saveOwnedCars();d.bought=true;lsSet('driftCityShopDaily',JSON.stringify(d));
 refreshGarageLocks();updateGarageUI();renderShop();confettiBurst();sfx.buy();
-toast('🛒 Набор куплен!'+(bonus?' Бонус: +'+bonus+' '+pluralWins(bonus):''));}
+toast('🛒 Набор куплен!'+(bonus?' Бонус: +'+bonus+' '+pluralWins(bonus):''));});}
 function buyWeekly(){
 const d=weeklyDeal();
-if(d.bought){toast('Предложение уже куплено');sfx.deny();return;}
+if(d.bought){toast('Предложение уже куплено на этой неделе');sfx.deny();return;}
 if(carUnlocked(d.car)){toast('Машина уже в гараже');sfx.deny();return;}
 if(coins<d.price){toast('НЕДОСТАТОЧНО МОНЕТ');sfx.deny();return;}
+const bonusNote=d.price>=250000?'<br>🏆 Бонус: +'+Math.floor(d.price/25000)+' '+pluralWins(Math.floor(d.price/25000)):'';
+askConfirm('ПОДТВЕРЖДЕНИЕ ПОКУПКИ',
+`<b>НЕДЕЛЬНОЕ ПРЕДЛОЖЕНИЕ</b><br>• ${carName(d.car)} · класс ${classOf(d.car)}<br>Цена: <b>${fmtCoins(d.price)} $</b> · Баланс после: <b>${fmtCoins(coins-d.price)} $</b>${bonusNote}`,
+()=>{
+if(coins<d.price||carUnlocked(d.car)){toast('Покупка недоступна');sfx.deny();return;}
 const bonus=shopSpend(d.price);
 ownedCars.push(d.car);saveOwnedCars();logCar(d.car,'shop');
 d.bought=true;lsSet('driftCityShopWeekly',JSON.stringify(d));
 refreshGarageLocks();updateGarageUI();renderShop();confettiBurst();sfx.buy();
-toast('🛒 '+carName(d.car)+' куплен!'+(bonus?' Бонус: +'+bonus+' '+pluralWins(bonus):''));}
+toast('🛒 '+carName(d.car)+' куплен!'+(bonus?' Бонус: +'+bonus+' '+pluralWins(bonus):''));});}
 function buyWinPack(p){
 if(coins<p.cost){toast('НЕДОСТАТОЧНО МОНЕТ');sfx.deny();return;}
 const bonus=shopSpend(p.cost);
 addRaceWins(p.n);
 renderShop();confettiBurst();sfx.buy();
-toast('🏆 +'+p.n+' '+pluralWins(p.n)+(bonus?' и бонус +'+bonus:''));}
+toast('🏆 +'+p.n+' '+pluralWins(p.n)+(bonus?' и бонус +'+bonus+' '+pluralWins(bonus):''));}
 function sellCar(id){
 if(!ownedCars.includes(id)){toast('Продать можно только купленную машину');sfx.deny();return;}
 if(selectedCarId===id){toast('Сначала выберите другую машину в гараже');sfx.deny();return;}
@@ -2670,8 +2704,7 @@ ${got?'<div class="shop-done"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r
 <button class="shop-buy" id="shopWheelBtn">ОТКРЫТЬ КОЛЕСО</button>
 </div>`;
 const cg=$('claimGiftBtn');if(cg)cg.onclick=()=>{if(claimGift())renderShop();};
-$('shopWheelBtn').onclick=()=>{hideLayer('shopUI');gameState='menu';syncUI();openWheel();};
-}}
+$('shopWheelBtn').onclick=()=>{gameState='menu';syncUI();openWheel();};}}
 function updateShopTimers(){
 const dtEl=$('shopDailyTimer'),wtEl=$('shopWeeklyTimer');
 if(dtEl){
@@ -3013,7 +3046,13 @@ $('mTune').addEventListener('click',e=>{if(e.target===$('mTune'))hideLayer('mTun
 addEventListener('keydown',e=>{
 if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
 initAudio();
-if(anyModal()){if(e.code==='Escape'&&!wheelSpinning)['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune'].forEach(id=>{if(id==='mShot')$('shotClose').click();else hideLayer(id);});return;}
+if(anyModal()){
+if(e.code==='Escape'&&!wheelSpinning)
+['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mConfirm'].forEach(id=>{
+if(id==='mShot')$('shotClose').click();
+else if(id==='mConfirm')closeConfirm();
+else hideLayer(id);});
+return;}
 if(e.code==='KeyM'){toggleSound();return;}
 if(gameState==='profile'){
 if(e.code==='Escape'||e.code==='KeyP')closeProfile();
