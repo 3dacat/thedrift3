@@ -3089,8 +3089,7 @@ $('btnShop').onclick=openShop;
 $('shopBack').onclick=closeShop;
 $('shopPlus').onclick=()=>{shopTab='wins';document.querySelectorAll('#shopTabs button').forEach(b=>b.classList.toggle('on',b.dataset.stab==='wins'));renderShop();sfx.ui();};
 document.querySelectorAll('#shopTabs button').forEach(b=>b.onclick=()=>{shopTab=b.dataset.stab;document.querySelectorAll('#shopTabs button').forEach(x=>x.classList.toggle('on',x===b));renderShop();sfx.nav();});
-'Ваша машина: <b>'+carName(selectedCarId)+'</b> · класс <b style="color:'+CLASS_COLORS[curCls]+'">'+curCls+'</b> · выбран уровень <b>'+campLevel+'</b> (нужен класс <b style="color:'+CLASS_COLORS[campClassFor(campLevel)]+'">'+campClassFor(campLevel)+'</b>)';
- /* ═════════ ПРОФИЛЬ: UI / ЭКСПОРТ (характеристики — с учётом прокачки) ═════════ */
+/* ═════════ ПРОФИЛЬ: UI / ЭКСПОРТ (характеристики — с учётом прокачки) ═════════ */
 let profileTab='stats';
 const pBody=$('pBody'),shell=$('profileShell');
 function applyTheme(){const th=THEMES[profile.theme]||THEMES.amber;shell.style.setProperty('--pac',th[0]);shell.style.setProperty('--pac2',th[1]);}
