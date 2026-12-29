@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DRIFT CITY — GETAWAY EDITION</title>
+<title>Drift City - 8.12 company strike</title>
 <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
 :root{--red:#FF5252;--yel:#FFEB3B;--cyan:#4FC3F7;--grn:#00E676;--gold:#FFD600;--ink:#0a0d18;--paper:#eef2fa;--shop1:#3a0a4e;--shop2:#8a1268;--shop3:#24063c}
@@ -100,6 +100,19 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .upg-stat .us-val b{color:var(--yel);font-size:18px}
 .upg-stat .us-lvl{font-size:11px;font-weight:900;color:var(--grn);background:rgba(0,230,118,.12);border:1px solid rgba(0,230,118,.4);padding:2px 8px;border-radius:7px}
 .upg-stat .pbtn{margin-left:auto;font-size:12px;padding:10px 14px}
+.cp-sect{font-size:13px;font-weight:900;letter-spacing:1px;color:#dfe6ff;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--cyan);border-radius:12px;padding:10px 14px;margin:12px 0 8px}
+.cp-sect b{color:var(--yel)}
+.cp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
+.cp-lvl{position:relative;text-align:left;font-family:inherit;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:10px 12px;cursor:pointer;color:#dfe6ff;transition:border-color .15s,filter .15s,transform .07s}
+.cp-lvl:hover{border-color:var(--cyan);filter:brightness(1.18)}
+.cp-lvl:active{transform:translateY(2px)}
+.cp-lvl.done{border-color:rgba(0,230,118,.6)}
+.cp-lvl.cur{border-color:var(--yel);box-shadow:0 0 14px rgba(255,214,0,.35)}
+.cp-lvl.locked{opacity:.45;cursor:default}
+.cp-lvl.locked:hover{border-color:rgba(255,255,255,.16);filter:none}
+.cp-num{font-size:16px;font-weight:900;letter-spacing:1px;color:#fff}
+.cp-cls{display:inline-block;font-size:10px;font-weight:900;letter-spacing:1px;padding:1px 7px;border-radius:7px;background:rgba(255,255,255,.08);margin-left:6px;vertical-align:2px}
+.cp-info{font-size:11px;font-weight:700;color:#9aa6cc;margin-top:6px;line-height:1.6}
 .wheel-wrap{position:relative;width:260px;height:260px;margin:12px auto}
 #wheelCanvas{width:260px;height:260px}
 .wheel-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:13px solid transparent;border-right:13px solid transparent;border-top:24px solid var(--red);filter:drop-shadow(0 2px 3px #000);z-index:2}
@@ -457,7 +470,15 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <div class="tune-car" id="upgCar"></div>
   <div class="upg-head" id="upgHead"></div>
   <div id="upgRows"></div>
-  <p class="p-note" style="margin-top:12px">+1 к характеристике за уровень. Цена следующей прокачки этой же характеристики ×1.25. Эффект: СКОР +3 км/ч за уровень · РАЗГОН +2.5% тяги за уровень · УПР +2% остроты руля и +0.1% сцепления за уровень. Максимум 20 уровней на характеристику.</p>
+  <p class="p-note" style="margin-top:12px">+1 к характеристике за уровень. Цена следующей прокачки этой же характеристики ×1.25. Эффект: СКОР +3 км/ч за уровень · РАЗГОН +2.5% тяги за уровень · УПР +2% остроты руля и +0.1% сцепления за уровень. Максимум 5 уровней на характеристику.</p>
+</div></div>
+
+<div class="modal hidden" id="mCampaign"><div class="mbox" style="max-width:min(780px,94vw)">
+  <button class="pbtn sq mclose" data-close="mCampaign"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button>
+  <h2>🏁 КАМПАНИЯ</h2>
+  <div class="upg-head" id="cpHead"></div>
+  <div id="cpBody"></div>
+  <p class="p-note" style="margin-top:12px">30 уровней: 1–10 — только на машине класса S, 11–20 — только на X, 21–30 — только на PRO. Соперники — случайные машины того же класса, а не клоны вашей. Награда за уровень растёт от 6 767 $; в полную сумму можно получить только при первом прохождении (повтор — 25%). За каждые пройденные 10 уровней — приз 150 000 $, а за всю кампанию — Honda NoSoK!</p>
 </div></div>
 
 <div class="modal hidden" id="mConfirm"><div class="mbox centercol" style="max-width:460px">
@@ -544,8 +565,9 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
   <p style="margin-top:10px;color:#9fe8ff">★ Свободный город: никакой полиции — только гражданский трафик и светофоры.<br>
   ★ ГОНКА: 5 карт, боты, призы монетами. Близкий проезд мимо NPC на 150+ км/ч даёт заряд НИТРО.<br>
   ★ ДРИФТ: кнопкой КАРТА выбирается ПЛОЩАДКА (цель очков за 90 с) или КОЛЬЦО (12 000 очков за круг без касания краёв; успех = +1 победа и +8 000 монет).<br>
+  ★ КАМПАНИЯ: 30 уровней (кнопка ПРОСМОТР). 1–10 — класс S, 11–20 — класс X, 21–30 — класс PRO. Соперники — случайные машины класса уровня. Награда от 6 767 $ (в полную сумму — только за первое прохождение, повтор — 25%). За каждые 10 уровней — приз 150 000 $, за всю кампанию — Honda NoSoK!<br>
   ★ ЕЖЕДНЕВНАЯ ГОНКА: лента дней — награда растёт с серией (3 000 $ и выше). Пропустил день — серия сгорает.<br>
-  ★ ПРОКАЧКА в гараже: +1 к СКОР/РАЗГОН/УПР за монеты; цены по классам (S 1500/1300/1000, X 2500/2300/2000, PRO 3500/3300/3000), каждая следующая прокачка характеристики ×1.25.<br>
+  ★ ПРОКАЧКА в гараже: +1 к СКОР/РАЗГОН/УПР за монеты; цены по классам (S 1500/1300/1000, X 2500/2300/2000, PRO 3500/3300/3000), каждая следующая прокачка характеристики ×1.25, максимум 5 уровней на характеристику.<br>
   ★ ТЮНИНГ в гараже: платная смена цвета дыма (15 000 $) и следов шин (10 000 $) для каждой машины.<br>
   ★ МАГАЗИН: ежедневный набор из двух машин со скидкой до 19:00, недельное предложение на PRO, обмен монет на победы (1 = 10 000), продажа машин за 50%, ежедневный подарок. Любая покупка машины требует подтверждения. Покупки от 250 000 $ дают бонусные победы.<br>
   ★ ДОМ: жёлтые парковочные зоны у зданий. Смена машины — только у своего дома. Переезд — раз в неделю.<br>
@@ -713,7 +735,7 @@ function saveTuning(){lsSet('driftCitySmokeColors',JSON.stringify(smokeColors));
 const UPG_KEY='driftCityUpgrades';
 let upgrades=lsJSON(UPG_KEY,{});
 function saveUpgrades(){lsSet(UPG_KEY,JSON.stringify(upgrades));}
-const UPG_MAX=20;
+const UPG_MAX=5;
 const UPG_BASE={
 S:{speed:1500,accel:1300,handling:1000},
 X:{speed:2500,accel:2300,handling:2000},
@@ -1844,7 +1866,7 @@ wps:[{x:0,z:418},{x:418,z:418},{x:418,z:-418},{x:-418,z:-418},{x:-418,z:418},{x:
 let currentMapIdx=0;
 function raceMap(){return RACE_MAPS[currentMapIdx];}
 const raceHudEl=$('race-hud'),raceTimeEl=$('race-time'),raceCpEl=$('race-cp'),raceBestEl=$('race-best'),raceMsgEl=$('race-msg'),raceBtn=$('race-btn');
-const raceState={active:false,phase:'idle',countdown:0,timeLeft:0,totalTime:90,cp:0,best:null,mapIdx:0,nitro:0,nitroActive:0,mode:'race'};
+const raceState={active:false,phase:'idle',countdown:0,timeLeft:0,totalTime:90,cp:0,best:null,mapIdx:0,nitro:0,nitroActive:0,mode:'race',campaignLevel:null};
 let raceLockUntil=0;
 function buildGateSet(gates){
 const gatePoleGeo=new THREE.CylinderGeometry(0.18,0.18,5,8);
@@ -1926,7 +1948,7 @@ b.x=st.x+sx*3.5-fx*BOT_GRID[i].d;b.z=st.z+sz*3.5-fz*BOT_GRID[i].d;
 b.angle=st.angle;b.speed=0;b.wp=1;b.finished=false;b.finishTime=null;
 b.model.visible=true;b.model.position.set(b.x,0,b.z);b.model.rotation.y=b.angle;});}
 function updateRaceBots(dt){
-if(!raceState.active||raceState.phase!=='run'||raceState.mode!=='race')return;
+if(!raceState.active||raceState.phase!=='run'||(raceState.mode!=='race'&&raceState.mode!=='campaign'))return;
 const wps=RACE_MAPS[raceState.mapIdx].wps;if(!wps.length)return;
 const elapsed=raceState.totalTime-raceState.timeLeft;
 for(const b of raceBots){
@@ -1965,10 +1987,12 @@ raceGates.forEach((g,i)=>{
 if(i<raceState.cp){g.beamMat.emissive.setHex(0x555555);g.beamMat.emissiveIntensity=0.15;}
 else if(i===raceState.cp){g.beamMat.emissive.setHex(g.finish?0xff2222:0xffee00);g.beamMat.emissiveIntensity=1.3;}
 else{g.beamMat.emissive.setHex(0x00ff88);g.beamMat.emissiveIntensity=0.15;}});}
-function startRace(daily=false){
+function startRace(daily=false,opts={}){
 if(!car)return;
-raceState.mapIdx=currentMapIdx;raceState.isDaily=daily;raceState.mode='race';
-const map=raceMap();const st=map.start;
+const mapIdx=(opts.mapIdx!==undefined)?opts.mapIdx:currentMapIdx;
+raceState.mapIdx=mapIdx;raceState.isDaily=daily;raceState.mode=opts.mode||'race';
+raceState.campaignLevel=(raceState.mode==='campaign')?(opts.level||1):null;
+const map=RACE_MAPS[mapIdx];const st=map.start;
 const sx=Math.cos(st.angle),sz=-Math.sin(st.angle);
 carState.posX=st.x-sx*3.5;carState.posZ=st.z-sz*3.5;
 carState.velocityX=0;carState.velocityZ=0;carState.angle=st.angle;carState.angularVelocity=0;
@@ -1977,10 +2001,10 @@ carState.driftScore=0;carState.driftCombo=1;carState.isDrifting=false;
 clearSkidMarks();lastSkidPositions[0]=null;lastSkidPositions[1]=null;
 raceState.active=true;raceState.phase='countdown';raceState.countdown=3.0;raceState.cp=0;
 raceState.totalTime=map.time;raceState.timeLeft=map.time;raceState.nitro=0;raceState.nitroActive=0;
-raceGates=raceGateSets[currentMapIdx];
+raceGates=raceGateSets[mapIdx];
 raceGateSets.forEach(set=>set.forEach(g=>g.group.visible=false));
 raceGates.forEach(g=>g.group.visible=true);
-barrierSets.forEach(g=>g.visible=false);barrierSets[currentMapIdx].visible=true;
+barrierSets.forEach(g=>g.visible=false);barrierSets[mapIdx].visible=true;
 resetRaceBots(map);
 if(map.rally)raceBots.forEach(b=>b.model.visible=false);
 updateGateVisuals();
@@ -2092,6 +2116,29 @@ showRaceMsg('ДРИФТ ЗАЧТЁН! '+pts+' очков! Следующая ц�
 else{raceLockUntil=Date.now()+60000;
 showRaceMsg('Набрано '+pts+' из '+currentDriftTarget()+'. Заезд закрыт на минуту',4);}
 return;}
+if(raceState.mode==='campaign'){
+const n=raceState.campaignLevel||1;
+if(!success){raceLockUntil=Date.now()+60000;
+showRaceMsg('ВРЕМЯ ВЫШЛО! Уровень '+n+' закрыт на минуту',4);return;}
+const t2=raceState.totalTime-raceState.timeLeft;
+const lost=raceBots.some(b=>b.finished&&b.finishTime!==null&&b.finishTime<t2);
+if(lost){raceLockUntil=Date.now()+60000;
+showRaceMsg('ФИНИШ! '+t2.toFixed(1)+' c — ВЫ НЕ ПЕРВЫЙ. Уровень закрыт на минуту',4);return;}
+const first=!campaignLevelDone(n);
+if(first){campaign.done.push(n);saveCampaign();}
+const pay=first?campaignReward(n):Math.round(campaignReward(n)*CAMPAIGN_REPEAT);
+addCoins(pay,'race');
+let note='КАМПАНИЯ · УРОВЕНЬ '+n+' ПРОЙДЕН! +'+fmtCoins(pay)+' $'+(first?'':' (повтор — 25%)');
+for(let g=1;g<=3;g++){
+const from=(g-1)*10+1;
+const allDone=Array.from({length:10},(_,k)=>from+k).every(campaignLevelDone);
+if(allDone&&!campaign.claimed.includes(g)){campaign.claimed.push(g);saveCampaign();
+addCoins(CAMPAIGN_PRIZE,'race');note+=' | 🎁 ПРИЗ ЗА '+g*10+' УРОВНЕЙ: +'+fmtCoins(CAMPAIGN_PRIZE)+' $';}}
+if(campaign.done.length>=CAMPAIGN_TOTAL&&!campaign.final){campaign.final=true;saveCampaign();
+if(!ownedCars.includes('nosok')){ownedCars.push('nosok');saveOwnedCars();logCar('nosok','campaign');refreshGarageLocks();updateGarageUI();
+note+=' | 🏆 КАМПАНИЯ ЗАВЕРШЕНА! ПОЛУЧЕН HONDA NOSOK!';}
+else{addCoins(100000,'race');note+=' | 🏆 КАМПАНИЯ ЗАВЕРШЕНА! NOSOK уже в гараже: компенсация +100 000 $';}}
+showRaceMsg(note,6);sfx.win();return;}
 if(success){
 const t2=raceState.totalTime-raceState.timeLeft;
 if(raceState.best===null||t2<raceState.best){raceState.best=t2;raceBestEl.textContent='Рекорд: '+t2.toFixed(1)+' c';}
@@ -2172,30 +2219,105 @@ if(left>0){showRaceMsg('Гонка закрыта: попытка через '+M
 if(raceMode==='drift'){
 if(driftMap==='pad')startDriftRace();else startDriftRing();
 return;}
+if(raceMode==='campaign'){await startCampaignRace(campaignNextLevel());return;}
 await buildRaceBots();startRace();});
 setInterval(()=>{const left=raceLockUntil-Date.now();
 if(left>0)raceBtn.textContent='ЗАКРЫТО: '+Math.ceil(left/1000);
-else if(raceBtn.textContent!=='ГОНКА')raceBtn.textContent='ГОНКА';},300);
+else{const want=raceMode==='campaign'?('УРОВЕНЬ '+campaignNextLevel()):'ГОНКА';
+if(raceBtn.textContent!==want)raceBtn.textContent=want;}},300);
 let raceMode='race';
 let driftMap='pad'; // в режиме ДРИФТ карта выбирается: ПЛОЩАДКА или КОЛЬЦО
 const DRIFT_TARGET=3000,DRIFT_STEP=1500,DRIFT_TIME=90,DRIFT_KEY='driftCityDriftWins';
 let driftWins=Math.max(0,parseInt(lsGet(DRIFT_KEY,'0'),10)||0);
 const currentDriftTarget=()=>DRIFT_TARGET+driftWins*DRIFT_STEP;
 const modeBtn=$('mode-btn'),mapBtn=$('map-btn');
-const MODE_LIST=['race','drift'];
-const MODE_LABEL={race:'ГОНКА',drift:'ДРИФТ'};
+const MODE_LIST=['race','drift','campaign'];
+const MODE_LABEL={race:'ГОНКА',drift:'ДРИФТ',campaign:'КАМПАНИЯ'};
 function driftMapName(){return driftMap==='pad'?'ПЛОЩАДКА':'КОЛЬЦО';}
 modeBtn.addEventListener('click',()=>{
 if(raceState.active)return;
 raceMode=MODE_LIST[(MODE_LIST.indexOf(raceMode)+1)%MODE_LIST.length];
 modeBtn.textContent='РЕЖИМ: '+MODE_LABEL[raceMode];
-mapBtn.textContent=raceMode==='drift'?('КАРТА: '+driftMapName()):('КАРТА: '+raceMap().name);
+mapBtn.textContent=raceMode==='campaign'?'ПРОСМОТР':(raceMode==='drift'?('КАРТА: '+driftMapName()):('КАРТА: '+raceMap().name));
 mapBtn.style.opacity='1';sfx.ui();});
 mapBtn.addEventListener('click',()=>{
 if(raceState.active)return;
+if(raceMode==='campaign'){renderCampaign();showLayer('mCampaign');sfx.ui();return;}
 if(raceMode==='drift'){driftMap=driftMap==='pad'?'ring':'pad';mapBtn.textContent='КАРТА: '+driftMapName();}
 else{currentMapIdx=(currentMapIdx+1)%RACE_MAPS.length;mapBtn.textContent='КАРТА: '+raceMap().name;}
 sfx.ui();});
+
+/* ═════════ КАМПАНИЯ: 30 уровней ═════════ */
+const CAMPAIGN_KEY='driftCityCampaign';
+let campaign=lsJSON(CAMPAIGN_KEY,{done:[],claimed:[],final:false});
+if(!Array.isArray(campaign.done))campaign.done=[];
+if(!Array.isArray(campaign.claimed))campaign.claimed=[];
+function saveCampaign(){lsSet(CAMPAIGN_KEY,JSON.stringify(campaign));}
+const CAMPAIGN_TOTAL=30,CAMPAIGN_PRIZE=150000,CAMPAIGN_REPEAT=0.25;
+const CAMPAIGN_REWARD_BASE=6767;
+const CAMPAIGN_MAPS=[0,1,2,4]; // КОЛЬЦО → ПЕРИМЕТР → ВОСЬМЁРКА → ШОССЕ (РАЛЛИ без ботов — пропущена)
+const CAMPAIGN_GROUP_CLASS=n=>n<=10?'S':n<=20?'X':'PRO';
+const campaignReward=n=>Math.round(CAMPAIGN_REWARD_BASE*Math.pow(1.05,n-1));
+const campaignLevelDone=n=>campaign.done.includes(n);
+const campaignLevelUnlocked=n=>n===1||campaign.done.includes(n-1);
+const campaignNextLevel=()=>{for(let n=1;n<=CAMPAIGN_TOTAL;n++)if(campaignLevelUnlocked(n)&&!campaignLevelDone(n))return n;return CAMPAIGN_TOTAL;};
+const CAMPAIGN_BOT_COLORS=[0xFF9800,0x9C27B0,0x00BCD4];
+async function buildCampaignBots(n){
+const cls=CAMPAIGN_GROUP_CLASS(n);
+let pool=CAR_DEFS.filter(d=>classOf(d.id)===cls&&d.id!==selectedCarId);
+if(!pool.length)pool=CAR_DEFS.filter(d=>classOf(d.id)===cls);
+const shuffled=pool.slice().sort(()=>Math.random()-0.5);
+raceBots.forEach(b=>scene.remove(b.model));raceBots.length=0;
+const base=0.70+0.009*(n-1);
+for(let i=0;i<3;i++){
+const bd=shuffled[i%shuffled.length];
+const mult=Math.min(0.96,base-0.05*i);
+const maxMs=bd.maxSpeedKmh/3.6*(bd.botSpeedMult||1)*mult;
+const model=await buildCarModel({...bd,color:CAMPAIGN_BOT_COLORS[i],cabinColor:0x111111});
+if(model.userData.isGLB){const tint=new THREE.Color(CAMPAIGN_BOT_COLORS[i]);
+model.traverse(o=>{if(o.isMesh&&o.material){o.material=o.material.clone();if(o.material.color)o.material.color.lerp(tint,0.65);}});}
+model.visible=false;scene.add(model);
+raceBots.push({name:bd.name.split(' (')[0],color:CAMPAIGN_BOT_COLORS[i],cabinColor:0x111111,mult,maxSpeed:maxMs,model,x:0,z:0,angle:0,speed:0,wp:1,finished:false,finishTime:null});}}
+async function startCampaignRace(n){
+if(!car||n<1||n>CAMPAIGN_TOTAL)return;
+const left=raceLockUntil-Date.now();
+if(left>0){showRaceMsg('Заезд закрыт: попытка через '+Math.ceil(left/1000)+' с',2.5);return;}
+const need=CAMPAIGN_GROUP_CLASS(n);
+if(classOf(selectedCarId)!==need){showRaceMsg('Уровень '+n+' доступен только на машине класса '+need,3.5);sfx.deny();return;}
+if(!campaignLevelUnlocked(n)){showRaceMsg('Уровень '+n+' закрыт — сначала пройдите предыдущий',3.5);sfx.deny();return;}
+await buildCampaignBots(n);
+const mapIdx=CAMPAIGN_MAPS[(n-1)%CAMPAIGN_MAPS.length];
+showRaceMsg('КАМПАНИЯ · УРОВЕНЬ '+n+' · НАГРАДА '+fmtCoins(campaignReward(n))+' $',3);
+startRace(false,{mapIdx,mode:'campaign',level:n});}
+function renderCampaign(){
+const selCls=classOf(selectedCarId);
+$('cpHead').innerHTML='Прогресс: <b>'+campaign.done.length+' / '+CAMPAIGN_TOTAL+'</b> · Текущая машина: <b style="color:'+CLASS_COLORS[selCls]+'">'+carName(selectedCarId)+' ('+selCls+')</b>';
+let html='';
+for(let g=1;g<=3;g++){
+const from=(g-1)*10+1,to=g*10,cls=CAMPAIGN_GROUP_CLASS(from);
+const doneCnt=Array.from({length:10},(_,k)=>from+k).filter(campaignLevelDone).length;
+const claimed=campaign.claimed.includes(g);
+const match=selCls===cls;
+const prize=claimed?'✅ ПРИЗ ПОЛУЧЕН':(doneCnt===10?'ПРИЗ ГОТОВ — завершите уровень':'('+doneCnt+'/10)');
+html+='<div class="cp-sect" style="border-left-color:'+CLASS_COLORS[cls]+'"><b>УРОВНИ '+from+'–'+to+' · КЛАСС '+cls+(match?'':' · нужна машина класса '+cls)+'</b> — приз '+fmtCoins(CAMPAIGN_PRIZE)+' $ · '+prize+'</div>';
+html+='<div class="cp-grid">';
+for(let nn=from;nn<=to;nn++){
+const done=campaignLevelDone(nn),unl=campaignLevelUnlocked(nn);
+const cur=unl&&!done&&nn===campaignNextLevel();
+const lockCls=done?'done':(unl?'':' locked')+(cur?' cur':'');
+html+=`<button class="cp-lvl ${lockCls}" data-lvl="${nn}">
+<div class="cp-num">УР. ${nn}<span class="cp-cls" style="color:${CLASS_COLORS[cls]}">${cls}</span></div>
+<div class="cp-info">${fmtCoins(campaignReward(nn))} $${done?' · ✅ пройден (повтор 25%)':(unl?'':' · 🔒 закрыт')}</div>
+</button>`;}
+html+='</div>';}
+html+='<div class="cp-sect" style="border-left-color:#FF6F00"><b>🏆 ФИНАЛ: HONDA NOSOK</b> — '+(campaign.final?'получен!':'пройдите все 30 уровней')+'</div>';
+$('cpBody').innerHTML=html;
+$('cpBody').querySelectorAll('.cp-lvl').forEach(b=>b.onclick=()=>{
+const nn=parseInt(b.dataset.lvl,10);
+if(!campaignLevelUnlocked(nn)){toast('Уровень закрыт — пройдите предыдущий');sfx.deny();return;}
+if(classOf(selectedCarId)!==CAMPAIGN_GROUP_CLASS(nn)){toast('Нужна машина класса '+CAMPAIGN_GROUP_CLASS(nn));sfx.deny();return;}
+hideLayer('mCampaign');
+startCampaignRace(nn);});}
 
 /* ═════════ МИНИКАРТА ═════════ */
 const minimapEl=$('minimap');
@@ -2418,7 +2540,7 @@ let gameState='menu';
 let garageReturn='menu';
 const showLayer=id=>$(id).classList.remove('hidden');
 const hideLayer=id=>$(id).classList.add('hidden');
-const anyModal=()=>['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mUpg','mConfirm'].some(id=>!$(id).classList.contains('hidden'));
+const anyModal=()=>['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mUpg','mCampaign','mConfirm'].some(id=>!$(id).classList.contains('hidden'));
 function syncUI(){
 $('menuUI').classList.toggle('hidden',gameState!=='menu');
 $('garageUI').classList.toggle('hidden',gameState!=='garage');
@@ -2634,7 +2756,7 @@ $('mTune').addEventListener('click',e=>{if(e.target===$('mTune'))hideLayer('mTun
 /* ═════════ ПРОКАЧКА: UI и покупка уровней ═════════ */
 function buyUpgrade(id,stat){
 const lv=upgLevels(id)[stat]||0;
-if(lv>=UPG_MAX){toast('ДОСТИГНУТ МАКСИМУМ ПРОКАЧКИ (20)');sfx.deny();return;}
+if(lv>=UPG_MAX){toast('ДОСТИГНУТ МАКСИМУМ ПРОКАЧКИ (5)');sfx.deny();return;}
 const cost=upgCost(id,stat);
 if(coins<cost){toast('НЕДОСТАТОЧНО МОНЕТ ('+fmtCoins(cost)+' $)');sfx.deny();return;}
 coins-=cost;saveCoins();updateCoinsUI();
@@ -3218,6 +3340,7 @@ $('btnPauseMenu').onclick=quitToMenu;
 document.querySelectorAll('.mclose').forEach(b=>b.onclick=()=>hideLayer(b.dataset.close));
 ['mSettings','mHelp','mStats'].forEach(id=>$(id).addEventListener('click',e=>{if(e.target===$(id))hideLayer(id);}));
 $('mWheel').addEventListener('click',e=>{if(e.target===$('mWheel')&&!wheelSpinning)hideLayer('mWheel');});
+$('mCampaign').addEventListener('click',e=>{if(e.target===$('mCampaign'))hideLayer('mCampaign');});
 $('daily-modal').addEventListener('click',e=>{if(e.target===$('daily-modal'))hideLayer('daily-modal');});
 
 /* ═════════ КЛАВИАТУРА / КЛИКИ ═════════ */
@@ -3226,7 +3349,7 @@ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.p
 initAudio();
 if(anyModal()){
 if(e.code==='Escape'&&!wheelSpinning)
-['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mUpg','mConfirm'].forEach(id=>{
+['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mUpg','mCampaign','mConfirm'].forEach(id=>{
 if(id==='mShot')$('shotClose').click();
 else if(id==='mConfirm')closeConfirm();
 else hideLayer(id);});
