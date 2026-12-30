@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>qwqeqe - Филиал DC</title>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#FF5252;--yel:#FFEB3B;--cyan:#4FC3F7;--grn:#00E676;--gold:#FFD600;--ink:#0a0d18;--paper:#eef2fa}
+*{margin:0;padding:0;box-sizing:border-box}
+body{min-height:100vh;background:radial-gradient(1100px 500px at 70% -10%,rgba(255,214,0,.09),transparent 60%),radial-gradient(900px 500px at 10% 110%,rgba(79,195,247,.10),transparent 60%),var(--ink);color:var(--paper);font-family:'Exo 2',Arial,sans-serif;user-select:none;-webkit-user-select:none}
+.wrap{max-width:860px;margin:0 auto;padding:26px 18px 60px}
+.head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:6px}
+.logo{width:54px;height:54px;border-radius:14px;flex:none;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#FFD600,#FF9800);box-shadow:0 6px 0 rgba(0,0,0,.5),0 14px 30px rgba(0,0,0,.45);font-size:24px}
+h1{font-size:clamp(22px,4vw,34px);font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,#FFD600,#4FC3F7);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;white-space:nowrap}
+.sub{font-size:13px;letter-spacing:2px;color:#9aa6cc;margin:2px 0 22px 68px}
+.cards{display:grid;grid-template-columns:1fr;gap:16px}
+.card{background:linear-gradient(#1b2338,#121828);border:2px solid rgba(255,255,255,.2);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.5);padding:20px 22px}
+.card h2{font-size:15px;font-weight:900;letter-spacing:3px;color:var(--yel);margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.card h2 .dot{width:10px;height:10px;border-radius:3px;background:var(--gold);box-shadow:0 0 10px rgba(255,214,0,.7);flex:none}
+.rows{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:10px 14px;font-size:14px;font-weight:700;color:#cfd6e4}
+.srow b{color:#fff;font-size:16px;font-weight:900}
+.srow b.money{color:var(--grn)}.srow b.win{color:var(--yel)}.srow b.cars{color:var(--cyan)}.srow b.camp{color:#FF9ECF}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;background:linear-gradient(#232d44,#161d30);border:2px solid rgba(255,255,255,.28);border-radius:14px;box-shadow:0 5px 0 rgba(0,0,0,.55),0 12px 26px rgba(0,0,0,.45);color:var(--paper);font-family:inherit;font-weight:700;font-size:15px;letter-spacing:1px;padding:14px 26px;transition:transform .07s,filter .15s,border-color .15s;text-decoration:none}
+.pbtn:hover{filter:brightness(1.25);border-color:var(--cyan)}
+.pbtn:active{transform:translateY(4px);box-shadow:0 1px 0 rgba(0,0,0,.55),0 6px 14px rgba(0,0,0,.4)}
+.pbtn.gold{background:linear-gradient(#ffe14d,#f5b800);color:#20180a;border-color:#fff3c4}
+.pbtn.grn{background:linear-gradient(#00e676,#00a854);color:#04140a;border-color:#b9f6ca}
+.pbtn.red{background:linear-gradient(#e05555,#b23030);border-color:#ffb4b4}
+.pbtn:disabled{filter:grayscale(.7) brightness(.65);cursor:default;transform:none}
+.note{font-size:12.5px;line-height:1.8;color:#9aa6cc;margin-top:12px}
+.note b{color:var(--yel)}
+.drop{border:2px dashed rgba(255,255,255,.3);border-radius:14px;padding:26px 18px;text-align:center;color:#9aa6cc;font-size:14px;font-weight:700;letter-spacing:1px;transition:border-color .15s,background .15s;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--cyan);background:rgba(79,195,247,.07)}
+.drop .big{font-size:30px;display:block;margin-bottom:8px}
+.prev{margin-top:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,214,0,.4);border-radius:14px;padding:16px 18px}
+.prev h3{font-size:14px;font-weight:900;letter-spacing:2px;color:var(--gold);margin-bottom:10px}
+.badge{display:inline-block;font-size:11px;font-weight:900;letter-spacing:1px;padding:3px 10px;border-radius:8px;background:rgba(0,230,118,.14);border:1px solid rgba(0,230,118,.5);color:var(--grn);margin-left:8px;vertical-align:2px}
+.warnbox{background:rgba(255,82,82,.1);border:1px solid rgba(255,82,82,.55);border-radius:14px;padding:14px 16px;color:#ffb4b4;font-size:13.5px;line-height:1.8;font-weight:700;margin-bottom:16px}
+.okbox{background:rgba(0,230,118,.1);border:1px solid rgba(0,230,118,.55);border-radius:14px;padding:14px 16px;color:#a5f3c6;font-size:13.5px;line-height:1.8;font-weight:700;margin-bottom:16px}
+.steps{counter-reset:st;padding:0;list-style:none;margin-top:6px}
+.steps li{counter-increment:st;display:flex;gap:12px;align-items:flex-start;font-size:13.5px;line-height:1.75;color:#cfd6e4;margin:10px 0}
+.steps li::before{content:counter(st);flex:none;width:26px;height:26px;border-radius:9px;background:linear-gradient(#ffe14d,#f5b800);color:#20180a;font-weight:900;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 0 rgba(0,0,0,.5)}
+.mono{font-family:Consolas,Menlo,monospace;background:rgba(255,255,255,.07);border-radius:7px;padding:1px 7px;color:var(--gold);font-size:12.5px}
+.hidden{display:none!important}
+.foot{margin-top:26px;text-align:center;font-size:11.5px;letter-spacing:2px;color:#5b6580}
+@media(max-width:560px){.rows{grid-template-columns:1fr}.sub{margin-left:0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head"><div class="logo">📦</div><h1>QWQEQE — ФИЛИАЛ DC</h1></div>
+  <div class="sub">СЕРВИС СОХРАНЕНИЯ И ПЕРЕНОСА АККАУНТА DRIFT CITY · ФОРМАТ .RNP3</div>
+
+  <div id="warnBanner" class="warnbox hidden"></div>
+  <div id="okBanner" class="okbox hidden"></div>
+
+  <div class="cards">
+    <div class="card">
+      <h2><span class="dot"></span>АККАУНТ НА ЭТОМ УСТРОЙСТВЕ</h2>
+      <div class="rows" id="sumRows"></div>
+      <div class="note" id="keyCount"></div>
+      <div class="btnrow">
+        <button class="pbtn" id="btnRefresh">↺ ОБНОВИТЬ</button>
+        <button class="pbtn gold" id="btnSave">💾 СОХРАНИТЬ НА КОМПЬЮТЕР (.RNP3)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>ПЕРЕНОС НА ДРУГОЕ УСТРОЙСТВО</h2>
+      <div class="drop" id="drop">
+        <span class="big">📄</span>
+        Перетащите файл <b style="color:var(--gold)">.rnp3</b> сюда — или нажмите, чтобы выбрать
+        <input type="file" id="fileInput" accept=".rnp3,application/json" class="hidden">
+      </div>
+      <div id="preview" class="prev hidden"></div>
+      <div class="note">Файл <span class="mono">.rnp3</span> создан этим сервисом. Применение заменит <b>все данные DRIFT CITY</b> на этом устройстве данными из файла.</div>
+    </div>
+
+    <div class="card">
+      <h2><span class="dot"></span>КАК ЭТО РАБОТАЕТ</h2>
+      <ol class="steps">
+        <li>На устройстве, где вы играли: откройте эту страницу в <b>том же браузере</b>, нажмите «Сохранить на компьютер» — получите файл <span class="mono">.rnp3</span> с аккаунтом.</li>
+        <li>Перенесите файл на другое устройство (почта, мессенджер, флешка — как угодно).</li>
+        <li>На другом устройстве: откройте эту страницу рядом с игрой, загрузите файл <span class="mono">.rnp3</span> и нажмите «Заменить данные». Затем обновите страницу игры (F5) — аккаунт на месте.</li>
+      </ol>
+      <div class="note" id="compatNote"><b>Важно:</b> страница читает данные игры из этого же браузера. Открывайте <span class="mono">qwqeqe.html</span> рядом с файлом игры <span class="mono">drift-city.html</span> (в Chrome / Edge достаточно положить их в одну папку). Если игра запущена с сайта — эта страница должна быть открыта с того же сайта.</div>
+    </div>
+  </div>
+
+  <div class="foot">QWQEQE · ФИЛИАЛ DC · ФОРМАТ RNP3 v1</div>
+</div>
+
+<script>
+const PREFIX='driftCity';
+const $=id=>document.getElementById(id);
+function ls(){try{const s=window.localStorage;s.setItem('__qwqeqe_probe','1');s.removeItem('__qwqeqe_probe');return s;}catch(e){return null;}}
+function showWarn(msg){const b=$('warnBanner');b.textContent=msg;b.classList.remove('hidden');}
+function showOk(msg){const b=$('okBanner');b.textContent=msg;b.classList.remove('hidden');clearTimeout(showOk._t);showOk._t=setTimeout(()=>b.classList.add('hidden'),12000);}
+function hideBanners(){$('warnBanner').classList.add('hidden');$('okBanner').classList.add('hidden');}
+function collectKeys(){const s=ls();if(!s)return[];const out=[];for(let i=0;i<s.length;i++){const k=s.key(i);if(k&&k.indexOf(PREFIX)===0)out.push(k);}return out;}
+function num(data,k){const n=parseInt(data[k],10);return isNaN(n)?0:n;}
+function json(data,k,d){try{return JSON.parse(data[k]||d)||d;}catch(e){return d;}}
+function summary(data){
+const cars=(json(data,'driftCityOwnedCars','[]')).length;
+const camp=(json(data,'driftCityCampaign','{}'));
+const done=(camp.done||[]).length;
+const upg=(json(data,'driftCityUpgrades','{}'));
+let lv=0;Object.keys(upg).forEach(c=>{const u=upg[c]||{};lv+=(u.speed||0)+(u.accel||0)+(u.handling||0);});
+return{coins:num(data,'driftCityCoins'),wins:num(data,'driftCityRaceWins'),races:num(data,'driftCityRaces'),
+cars,campDone:done,upgLv:lv,earned:num(data,'driftCityEarned'),promos:(json(data,'driftCityPromos','[]')).length};}
+const fmt=n=>Math.round(n).toLocaleString('ru-RU');
+function renderSummary(){
+hideBanners();
+const s=ls();
+if(!s){showWarn('⚠ Браузер не даёт доступ к локальным данным (localStorage). Откройте эту страницу в Chrome или Edge из той же папки, где лежит drift-city.html, либо с того же сайта, что и игра.');
+$('sumRows').innerHTML='';$('keyCount').textContent='';$('btnSave').disabled=true;return;}
+$('btnSave').disabled=false;
+const keys=collectKeys();
+const data={};keys.forEach(k=>{data[k]=s.getItem(k);});
+const sm=summary(data);
+$('sumRows').innerHTML=
+`<div class="srow"><span>МОНЕТЫ</span><b class="money">${fmt(sm.coins)} $</b></div>
+<div class="srow"><span>ПОБЕДЫ</span><b class="win">${fmt(sm.wins)}</b></div>
+<div class="srow"><span>ЗАЕЗДОВ</span><b>${fmt(sm.races)}</b></div>
+<div class="srow"><span>КУПЛЕНО МАШИН</span><b class="cars">${sm.cars}</b></div>
+<div class="srow"><span>КАМПАНИЯ</span><b class="camp">${sm.campDone} / 30</b></div>
+<div class="srow"><span>УРОВНИ ПРОКАЧКИ</span><b>${sm.upgLv}</b></div>
+<div class="srow"><span>ЗАРАБОТАНО ВСЕГО</span><b class="money">${fmt(sm.earned)} $</b></div>
+<div class="srow"><span>ПРОМОКОДОВ АКТИВНО</span><b>${sm.promos}</b></div>`;
+$('keyCount').innerHTML=keys.length?('Найдено ключей данных игры: <b>'+keys.length+'</b>'+(keys.length===0?' — сначала поиграйте в DRIFT CITY в этом браузере.':'')):'Данные игры не найдены: поиграйте в DRIFT CITY в этом браузере, затем вернитесь сюда.';
+if(keys.length===0&&!window.__compatShown){window.__compatShown=true;
+showWarn('⚠ Данные DRIFT CITY не найдены в этом браузере. Страница и игра должны быть открыты из одного источника: положите qwqeqe.html в ту же папку, что и drift-city.html, и откройте обе в Chrome / Edge.');}
+}
+function buildExport(){
+const keys=collectKeys();const data={};const s=ls();
+keys.forEach(k=>{data[k]=s.getItem(k);});
+return{format:'RNP3',version:1,app:'DRIFT CITY — GETAWAY EDITION',service:'qwqeqe - Филиал DC',created:new Date().toISOString(),count:keys.length,data};}
+function download(){
+hideBanners();
+if(!ls()){renderSummary();return;}
+const obj=buildExport();
+if(obj.count===0){showWarn('⚠ Сохранять нечего: в этом браузере ещё нет данных DRIFT CITY. Поиграйте, затем сохраните.');return;}
+const blob=new Blob([JSON.stringify(obj,null,2)],{type:'application/json'});
+const a=document.createElement('a');const d=new Date();const p=n=>String(n).padStart(2,'0');
+a.href=URL.createObjectURL(blob);
+a.download='qwqeqe_DRIFT-CITY_'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'_'+p(d.getHours())+'-'+p(d.getMinutes())+'.rnp3';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+showOk('✔ Файл сохранён на компьютер. Перенесите его на другое устройство и откройте там qwqeqe - Филиал DC.');}
+let pending=null;
+function showPreview(obj){
+hideBanners();pending=obj;
+const sm=summary(obj.data);
+const cur=collectKeys().length;
+$('preview').innerHTML=
+`<h3>ПРОВЕРЬТЕ ФАЙЛ <span class="badge">RNP3 v${obj.version}</span></h3>
+<div class="rows">
+<div class="srow"><span>СОЗДАН</span><b>${new Date(obj.created).toLocaleString('ru-RU')}</b></div>
+<div class="srow"><span>КЛЮЧЕЙ В ФАЙЛЕ</span><b>${obj.count}</b></div>
+<div class="srow"><span>МОНЕТЫ</span><b class="money">${fmt(sm.coins)} $</b></div>
+<div class="srow"><span>ПОБЕДЫ</span><b class="win">${fmt(sm.wins)}</b></div>
+<div class="srow"><span>КУПЛЕНО МАШИН</span><b class="cars">${sm.cars}</b></div>
+<div class="srow"><span>КАМПАНИЯ</span><b class="camp">${sm.campDone} / 30</b></div>
+</div>
+<div class="note" style="color:#ffb4b4">⚠ Применение сотрёт текущие данные DRIFT CITY на этом устройстве (ключей сейчас: ${cur}) и заменит их данными из файла.</div>
+<div class="btnrow"><button class="pbtn grn" id="btnApply">✔ ЗАМЕНИТЬ ДАННЫЕ НА ЭТОМ УСТРОЙСТВЕ</button><button class="pbtn" id="btnCancel">ОТМЕНА</button></div>`;
+$('preview').classList.remove('hidden');
+$('btnApply').onclick=applyData;
+$('btnCancel').onclick=()=>{pending=null;$('preview').classList.add('hidden');};}
+function applyData(){
+if(!pending)return;
+const s=ls();if(!s){showWarn('⚠ Нет доступа к localStorage — применить невозможно. Откройте страницу в Chrome / Edge из папки игры.');return;}
+collectKeys().forEach(k=>s.removeItem(k));
+let n=0;Object.keys(pending.data).forEach(k=>{if(k.indexOf(PREFIX)===0){s.setItem(k,String(pending.data[k]));n++;}});
+const sm=summary(pending.data);
+pending=null;$('preview').classList.add('hidden');$('fileInput').value='';
+showOk('✔ Данные обновлены: '+n+' ключей. Монеты: '+fmt(sm.coins)+' $ · победы: '+fmt(sm.wins)+' · машин: '+sm.cars+'. Теперь откройте страницу игры и обновите её (F5) — аккаунт перенесён.');
+renderSummary();}
+function showError(m){showWarn(m);}
+function handleFile(f){
+if(!f)return;
+hideBanners();
+const r=new FileReader();
+r.onload=()=>{try{
+const obj=JSON.parse(r.result);
+if(!obj||obj.format!=='RNP3'||!obj.data||typeof obj.data!=='object')throw new Error('format');
+if(obj.count!==Object.keys(obj.data).length)obj.count=Object.keys(obj.data).length;
+showPreview(obj);
+}catch(e){showError('✖ Это не файл .rnp3 (или он повреждён). Нужен файл, созданный кнопкой «Сохранить на компьютер» на устройстве с аккаунтом.');}};
+r.readAsText(f);}
+$('btnSave').onclick=download;
+$('btnRefresh').onclick=renderSummary;
+const dz=$('drop'),fi=$('fileInput');
+dz.onclick=()=>fi.click();
+fi.onchange=()=>handleFile(fi.files[0]);
+['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over');}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over');}));
+dz.addEventListener('drop',e=>{const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)handleFile(f);});
+renderSummary();
+</script>
+</body>
+</html>
