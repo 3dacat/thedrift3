@@ -351,6 +351,15 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 .p-prevwrap{display:flex;justify-content:center;padding:10px}
 .p-prevwrap canvas{width:min(300px,70vw);border-radius:14px;border:2px solid rgba(255,255,255,.2);box-shadow:0 16px 44px rgba(0,0,0,.55)}
 #shotImg{max-width:100%;max-height:56vh;border-radius:12px;border:2px solid rgba(255,255,255,.2);margin-bottom:16px}
+#creditBtn{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:5;font-size:13px;font-weight:700;letter-spacing:2px;color:#cfd6e4;text-shadow:0 1px 6px #000;cursor:pointer;padding:9px 16px;border-radius:12px;background:rgba(12,17,30,.6);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);transition:color .15s,border-color .15s,filter .15s;white-space:nowrap}
+#creditBtn:hover{color:#fff;border-color:var(--cyan);filter:brightness(1.25)}
+.credit-text{font-size:14px;line-height:1.9;color:#dfe6ff;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-left:4px solid var(--cyan);border-radius:12px;padding:14px 18px;margin-bottom:18px}
+.credit-text a{color:var(--cyan);text-decoration:none;border-bottom:1px dashed rgba(79,195,247,.6)}
+.credit-text a:hover{color:#fff;border-bottom-color:#fff}
+.credit-links{display:flex;flex-direction:column;gap:10px}
+.credit-link{display:flex;align-items:center;gap:12px;padding:12px 16px;background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.16);border-radius:12px;color:#fff;font-size:14px;font-weight:700;letter-spacing:.5px;text-decoration:none;transition:all .15s}
+.credit-link:hover{border-color:var(--cyan);filter:brightness(1.15);transform:translateY(-2px)}
+.credit-link svg{width:22px;height:22px;flex:none}
 @media(max-width:900px){
  .panel{font-size:14px;padding:8px 12px}
  .pbtn.sq{width:48px;height:48px}.pbtn.sq svg{width:22px;height:22px}
@@ -377,6 +386,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
  .shop-tabs button{font-size:12px;padding:8px 12px;letter-spacing:1px}
  .upg-stat .us-name{width:100%}
  .upg-stat .pbtn{margin-left:0;width:100%}
+ #creditBtn{top:14px;font-size:11px;letter-spacing:1px;padding:7px 12px}
 }
 </style>
 </head>
@@ -384,6 +394,7 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
 <div id="vignette"></div>
 
 <div class="layer" id="menuUI">
+  <div id="creditBtn" title="Об авторах машин">Cars by Thcyrax</div>
   <div class="tl">
     <button class="pbtn sq" id="btnSettings" title="Настройки"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9 4l-2.1 1.6.3 2.6-2.5.9-1.2 2.3-2.6-.4L12 21l-1.9-2-2.6.4-1.2-2.3-2.5-.9.3-2.6L2 12l2.1-1.6-.3-2.6 2.5-.9L7.5 4.6l2.6.4L12 3l1.9 2 2.6-.4 1.2 2.3 2.5.9-.3 2.6L22 12z"/></svg></button>
     <button class="pbtn sq" id="btnHelp" title="Как играть"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm.1 15.5a1.2 1.2 0 110-2.4 1.2 1.2 0 010 2.4zm1.6-6.1c-.7.5-.8.8-.8 1.6v.4h-1.9v-.6c0-1.3.4-2 1.4-2.7.8-.6 1.2-1 1.2-1.7 0-.8-.6-1.3-1.5-1.3-1 0-1.6.6-1.7 1.6H8.4c.1-2 1.5-3.3 3.6-3.3 2.1 0 3.5 1.2 3.5 3 0 1.2-.6 2-1.8 3z"/></svg></button>
@@ -618,6 +629,26 @@ kbd{background:#1a2440;border:1px solid #000;border-bottom:3px solid #000;border
     <p style="margin-top:14px;font-size:12px;color:#9aa6cc">ESC — продолжить</p>
   </div>
 </div>
+
+<div class="modal hidden" id="mCredit"><div class="mbox">
+  <button class="pbtn sq mclose" data-close="mCredit"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.4 5L5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg></button>
+  <h2 style="color:var(--cyan)">CARS BY THCYRAX</h2>
+  <p class="credit-text">All vehicles from this game are from Thcyrax is licensed under Creative Commons Attribution (<a href="http://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">http://creativecommons.org/licenses/by/4.0/</a>)</p>
+  <div class="credit-links">
+    <a class="credit-link" href="https://www.instagram.com/kitsuneverso" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><line x1="17.6" y1="6.4" x2="17.61" y2="6.4"/></svg>
+      Instagram — kitsuneverso
+    </a>
+    <a class="credit-link" href="https://www.instagram.com/thcyrax/" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5"/><circle cx="12" cy="12" r="4.2"/><line x1="17.6" y1="6.4" x2="17.61" y2="6.4"/></svg>
+      Instagram — thcyrax
+    </a>
+    <a class="credit-link" href="https://x.com/thcyrax" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="#e8edf5"><path d="M17.53 3H20.5l-6.52 7.45L21.63 21h-5.98l-4.68-6.12L5.46 21H2.5l6.98-7.97L2.37 3h6.13l4.23 5.59L17.53 3zm-1.05 16.2h1.65L7.62 4.7H5.85l10.63 14.5z"/></svg>
+      X (Twitter) — thcyrax
+    </a>
+  </div>
+</div></div>
 
 <canvas id="fxCanvas"></canvas>
 <div id="toasts"></div>
@@ -873,47 +904,16 @@ specs.push({x:bx,z:bz,w:bw,d:bd,h:bh,v:Math.floor(Math.random()*facadeVariants.l
 specs.forEach(s=>buildingColliders.push({minX:s.x-s.w/2,maxX:s.x+s.w/2,minZ:s.z-s.d/2,maxZ:s.z+s.d/2}));
 const bGeo=new THREE.BoxGeometry(1,1,1);
 let cityMeshes=[];
-function buildCityHouses(houseTexs){
+function buildCityHouses(){
 cityMeshes.forEach(m=>scene.remove(m));cityMeshes=[];
 const groups=[];
-if(houseTexs&&houseTexs.length){
-const buckets=new Map();
-specs.forEach(s=>{const ti=Math.floor(Math.random()*houseTexs.length);
-if(!buckets.has(ti))buckets.set(ti,[]);buckets.get(ti).push(s);});
-buckets.forEach((list,ti)=>{groups.push({list,mat:new THREE.MeshStandardMaterial({map:houseTexs[ti],roughness:0.85,metalness:0.1})});});
-}else{
 facadeVariants.forEach((texs,vi)=>{const list=specs.filter(s=>s.v===vi);if(!list.length)return;
-groups.push({list,mat:new THREE.MeshStandardMaterial({map:texs.map,emissiveMap:texs.emissive,emissive:0xffffff,emissiveIntensity:0.55,roughness:0.85,metalness:0.1})});});}
+groups.push({list,mat:new THREE.MeshStandardMaterial({map:texs.map,emissiveMap:texs.emissive,emissive:0xffffff,emissiveIntensity:0.55,roughness:0.85,metalness:0.1})});});
 const mat4=new THREE.Matrix4(),pos=new THREE.Vector3(),quat=new THREE.Quaternion(),scl=new THREE.Vector3();
 groups.forEach(g=>{const inst=new THREE.InstancedMesh(bGeo,g.mat,g.list.length);
 g.list.forEach((s,i)=>{pos.set(s.x,s.h/2,s.z);scl.set(s.w,s.h,s.d);mat4.compose(pos,quat,scl);inst.setMatrixAt(i,mat4);});
 inst.instanceMatrix.needsUpdate=true;inst.castShadow=true;inst.receiveShadow=true;scene.add(inst);cityMeshes.push(inst);});}
-buildCityHouses(null);
-/* текстуры домов из папки textures/: список файлов в textures/houses.json
-либо автопоиск house1.png ... house40.png/jpg/jpeg/webp; каждому дому — случайная картинка */
-function houseImageUsable(img){
-try{const c=document.createElement('canvas');c.width=4;c.height=4;
-const g=c.getContext('2d');g.drawImage(img,0,0,4,4);g.getImageData(0,0,1,1);return true;}catch(e){return false;}}
-function loadHouseTextures(cb){
-const loadOne=(url,ok,fail)=>{const img=new Image();
-img.onload=()=>{if(!houseImageUsable(img)){fail();return;}
-const tex=new THREE.Texture(img);tex.colorSpace=THREE.SRGBColorSpace;
-tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.anisotropy=4;tex.needsUpdate=true;ok(tex);};
-img.onerror=fail;img.src=url;};
-const finish=cands=>{let left=cands.length;const found=[];let done=false;
-const maybe=()=>{if(!done&&left<=0){done=true;if(found.length)cb(found);}};
-if(!left){maybe();return;}
-cands.forEach(url=>{loadOne(url,tex=>{
-const base=url.replace(/\.\w+$/,'');
-if(!found.some(t=>t.__base===base)){tex.__base=base;found.push(tex);}
-left--;maybe();},()=>{left--;maybe();});});};
-fetch('textures/houses.json').then(r=>{if(!r.ok)throw 0;return r.json();})
-.then(list=>{if(!Array.isArray(list)||!list.length)throw 0;
-finish(list.map(f=>'textures/'+String(f).replace(/^\/+/, '')));})
-.catch(()=>{const cands=[];
-for(let i=1;i<=40;i++)['png','jpg','jpeg','webp'].forEach(ext=>cands.push('textures/house'+i+'.'+ext));
-finish(cands);});}
-loadHouseTextures(texs=>{if(texs&&texs.length)buildCityHouses(texs);});
+buildCityHouses();
 }
 }
 const homeSpots=[];
@@ -2597,7 +2597,7 @@ let gameState='menu';
 let garageReturn='menu';
 const showLayer=id=>$(id).classList.remove('hidden');
 const hideLayer=id=>$(id).classList.add('hidden');
-const anyModal=()=>['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mUpg','mCampaign','mConfirm'].some(id=>!$(id).classList.contains('hidden'));
+const anyModal=()=>['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mUpg','mCampaign','mConfirm','mCredit'].some(id=>!$(id).classList.contains('hidden'));
 function syncUI(){
 $('menuUI').classList.toggle('hidden',gameState!=='menu');
 $('garageUI').classList.toggle('hidden',gameState!=='garage');
@@ -3430,6 +3430,8 @@ document.querySelectorAll('.mclose').forEach(b=>b.onclick=()=>hideLayer(b.datase
 $('mWheel').addEventListener('click',e=>{if(e.target===$('mWheel')&&!wheelSpinning)hideLayer('mWheel');});
 $('mCampaign').addEventListener('click',e=>{if(e.target===$('mCampaign'))hideLayer('mCampaign');});
 $('daily-modal').addEventListener('click',e=>{if(e.target===$('daily-modal'))hideLayer('daily-modal');});
+$('creditBtn').onclick=()=>{showLayer('mCredit');sfx.ui();};
+$('mCredit').addEventListener('click',e=>{if(e.target===$('mCredit'))hideLayer('mCredit');});
 
 /* ═════════ КЛАВИАТУРА / КЛИКИ ═════════ */
 addEventListener('keydown',e=>{
@@ -3440,7 +3442,7 @@ if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.p
 initAudio();
 if(anyModal()){
 if(e.code==='Escape'&&!wheelSpinning)
-['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mUpg','mCampaign','mConfirm'].forEach(id=>{
+['mSettings','mHelp','mStats','mWheel','daily-modal','mShot','mTune','mUpg','mCampaign','mConfirm','mCredit'].forEach(id=>{
 if(id==='mShot')$('shotClose').click();
 else if(id==='mConfirm')closeConfirm();
 else hideLayer(id);});
